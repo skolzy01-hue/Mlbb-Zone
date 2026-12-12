@@ -3,7 +3,7 @@ package com.kuzey.mlbbzone.auth
 import android.content.Context
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
@@ -16,9 +16,9 @@ object AuthRepository {
     suspend fun signInWithGoogle(context: Context): Result<Unit> = runCatching {
         val webClientId = context.getString(R.string.default_web_client_id)
 
-        val googleOption = GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(webClientId)
+        // GetSignInWithGoogleOption: cihazda hesap yoksa "Google hesabı ekle" akışını açar.
+        // GetGoogleIdOption cihazda hesap yokken "No credentials available" hatası verir.
+        val googleOption = GetSignInWithGoogleOption.Builder(webClientId)
             .build()
 
         val request = GetCredentialRequest.Builder()
