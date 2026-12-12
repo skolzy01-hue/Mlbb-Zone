@@ -38,18 +38,17 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.kuzey.mlbbzone.data.GameData
 import com.kuzey.mlbbzone.data.Hero
 import com.kuzey.mlbbzone.data.HeroRole
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HeroesScreen(modifier: Modifier = Modifier) {
+fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: List<String>) {
     var selectedRole by remember { mutableStateOf<HeroRole?>(null) }
     var selectedLane by remember { mutableStateOf<String?>(null) }
     var openHero by remember { mutableStateOf<Hero?>(null) }
 
-    val heroes = GameData.heroes.filter { hero ->
+    val heroes = allHeroes.filter { hero ->
         (selectedRole == null || hero.role == selectedRole) &&
             (selectedLane == null || selectedLane in hero.lanes)
     }
@@ -79,7 +78,7 @@ fun HeroesScreen(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)
         ) {
-            items(GameData.allLanes) { lane ->
+            items(lanes) { lane ->
                 FilterChip(
                     selected = selectedLane == lane,
                     onClick = { selectedLane = if (selectedLane == lane) null else lane },

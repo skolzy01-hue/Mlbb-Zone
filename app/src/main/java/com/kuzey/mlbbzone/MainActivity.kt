@@ -34,6 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.google.firebase.auth.FirebaseAuth
+import androidx.compose.runtime.produceState
+import com.kuzey.mlbbzone.data.DataRepository
 import com.kuzey.mlbbzone.ui.HeroesScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
 import com.kuzey.mlbbzone.ui.LoginScreen
@@ -60,6 +62,7 @@ private fun App() {
     var themeMode by remember { mutableStateOf(ThemeMode.SYSTEM) }
     var tab by remember { mutableStateOf(Tab.HEROES) }
     var signedIn by remember { mutableStateOf(FirebaseAuth.getInstance().currentUser != null) }
+    val content by produceState(DataRepository.fallback) { value = DataRepository.load() }
 
     val dark = when (themeMode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -95,8 +98,8 @@ private fun App() {
         ) { padding ->
             val modifier = Modifier.padding(padding).fillMaxSize()
             when (tab) {
-                Tab.HEROES -> HeroesScreen(modifier)
-                Tab.ITEMS -> ItemsScreen(modifier)
+                Tab.HEROES -> HeroesScreen(modifier, content.heroes, content.lanes)
+                Tab.ITEMS -> ItemsScreen(modifier, content.items)
                 Tab.SOCIAL -> Box(modifier, contentAlignment = Alignment.Center) {
                     Text("Sosyal bölüm yakında")
                 }

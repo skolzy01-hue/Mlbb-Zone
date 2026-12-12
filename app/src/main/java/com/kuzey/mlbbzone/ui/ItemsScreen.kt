@@ -33,11 +33,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.kuzey.mlbbzone.data.GameData
 import com.kuzey.mlbbzone.data.Item
 
 @Composable
-fun ItemsScreen(modifier: Modifier = Modifier) {
+fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
     var openItem by remember { mutableStateOf<Item?>(null) }
 
     Column(modifier.padding(16.dp)) {
@@ -53,7 +52,7 @@ fun ItemsScreen(modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(GameData.items, key = { it.name }) { item ->
+            items(allItems, key = { it.name }) { item ->
                 ItemTile(item = item, onClick = { openItem = item })
             }
         }
