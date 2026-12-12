@@ -5,9 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.MenuBook
@@ -23,24 +27,24 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
-import androidx.compose.runtime.produceState
 import com.kuzey.mlbbzone.data.DataRepository
 import com.kuzey.mlbbzone.ui.HeroesScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
 import com.kuzey.mlbbzone.ui.LoginScreen
 import com.kuzey.mlbbzone.ui.ProfileScreen
 import com.kuzey.mlbbzone.ui.ThemeMode
+import com.kuzey.mlbbzone.ui.theme.MlbbTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -69,12 +73,11 @@ private fun App() {
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val colors = if (dark) darkColorScheme() else lightColorScheme()
 
-    MaterialTheme(colorScheme = colors) {
+    MlbbTheme(darkTheme = dark) {
         if (!signedIn) {
             LoginScreen(onSignedIn = { signedIn = true })
-            return@MaterialTheme
+            return@MlbbTheme
         }
         Scaffold(
             bottomBar = {
@@ -100,8 +103,25 @@ private fun App() {
             when (tab) {
                 Tab.HEROES -> HeroesScreen(modifier, content.heroes, content.lanes)
                 Tab.ITEMS -> ItemsScreen(modifier, content.items)
-                Tab.SOCIAL -> Box(modifier, contentAlignment = Alignment.Center) {
-                    Text("Sosyal bölüm yakında")
+                Tab.SOCIAL -> Column(
+                    modifier,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Groups,
+                        contentDescription = null,
+                        modifier = Modifier.size(56.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Text("Sosyal bölüm yakında", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Haftalık 5v5 ve sıralama burada olacak.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
                 }
                 Tab.PROFILE -> ProfileScreen(
                     modifier = modifier,
