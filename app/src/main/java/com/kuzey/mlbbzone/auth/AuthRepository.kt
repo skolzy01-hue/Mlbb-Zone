@@ -1,12 +1,15 @@
 package com.kuzey.mlbbzone.auth
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.auth.OAuthProvider
 import com.kuzey.mlbbzone.R
 import kotlinx.coroutines.tasks.await
 
@@ -32,4 +35,23 @@ object AuthRepository {
         FirebaseAuth.getInstance().signInWithCredential(firebaseCredential).await()
         Unit
     }
+
+    /**
+     * Google Play Hizmetleri'ne ihtiyaç duymadan, tarayıcı (Custom Tab) üzerinden Google girişi.
+     * Credential Manager'ın çalışmadığı telefonlarda yedek yol olarak kullanılır.
+     */
+    suspend fun signInWithBrowser(activity: Activity): Result<Unit> = runCatching {
+        val provider = OAuthProvider.newBuilder("google.com")
+            .addCustomParameter("prompt", "select_account")
+            .build()
+        FirebaseAuth.getInstance().startActivityForSignInWithProvider(activity, provider).await()
+        Unit
+    }
+}
+
+/** Compose'un context'inden Activity'yi bulur. */
+fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.auth.AuthRepository
+import com.kuzey.mlbbzone.auth.findActivity
 import com.kuzey.mlbbzone.ui.theme.Gold
 import com.kuzey.mlbbzone.ui.theme.Violet
 import kotlinx.coroutines.launch
@@ -108,6 +110,28 @@ fun LoginScreen(onSignedIn: () -> Unit) {
                     if (loading) "Giriş yapılıyor..." else "Google ile giriş yap",
                     style = MaterialTheme.typography.titleMedium
                 )
+            }
+
+            Spacer(Modifier.height(8.dp))
+            TextButton(
+                enabled = !loading,
+                onClick = {
+                    val activity = context.findActivity()
+                    if (activity == null) {
+                        error = "Bu ekranda tarayıcı girişi başlatılamadı."
+                        return@TextButton
+                    }
+                    loading = true
+                    error = null
+                    scope.launch {
+                        AuthRepository.signInWithBrowser(activity)
+                            .onSuccess { onSignedIn() }
+                            .onFailure { error = it.message ?: "Giriş yapılamadı" }
+                        loading = false
+                    }
+                }
+            ) {
+                Text("Tarayıcıyla giriş yap")
             }
 
             error?.let {
