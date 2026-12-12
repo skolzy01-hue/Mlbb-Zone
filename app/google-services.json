@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "335878309392",
+    "project_id": "mlbb-zone",
+    "storage_bucket": "mlbb-zone.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:335878309392:android:060f721bdd22f125172c95",
+        "android_client_info": {
+          "package_name": "com.kuzey.mlbbzone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-IS9ZtFpnx2A1yh7bOD3unxMi0oweWPk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
