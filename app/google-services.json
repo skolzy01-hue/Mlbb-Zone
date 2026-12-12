@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "335878309392-hfrjecmr8t81osbteh2ld6lp2a1trfla.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kuzey.mlbbzone",
+            "certificate_hash": "cf861dd2a6feb801781ce6ea930398323a44d40b"
+          }
+        },
+        {
           "client_id": "335878309392-197uj9gh8uapaqrq444g4sjcskl1em7s.apps.googleusercontent.com",
           "client_type": 3
         }
