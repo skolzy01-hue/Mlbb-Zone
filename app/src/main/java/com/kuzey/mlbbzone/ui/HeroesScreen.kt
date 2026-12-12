@@ -1,5 +1,6 @@
 package com.kuzey.mlbbzone.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,20 +10,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -33,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.Hero
 import com.kuzey.mlbbzone.data.HeroRole
@@ -55,41 +58,46 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
 
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)
         ) {
+            item {
+                PillChip(
+                    label = "Tümü",
+                    selected = selectedRole == null,
+                    onClick = { selectedRole = null }
+                )
+            }
             items(HeroRole.entries) { role ->
-                FilterChip(
+                PillChip(
+                    label = role.label,
                     selected = selectedRole == role,
-                    onClick = { selectedRole = if (selectedRole == role) null else role },
-                    label = { Text(role.label) },
-                    colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = roleColor(role).copy(alpha = 0.25f),
-                        selectedLabelColor = roleColor(role)
-                    )
+                    onClick = { selectedRole = if (selectedRole == role) null else role }
                 )
             }
         }
 
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
         ) {
             items(lanes) { lane ->
-                FilterChip(
+                PillChip(
+                    label = lane,
                     selected = selectedLane == lane,
-                    onClick = { selectedLane = if (selectedLane == lane) null else lane },
-                    label = { Text(lane) }
+                    onClick = { selectedLane = if (selectedLane == lane) null else lane }
                 )
             }
         }
 
-        LazyColumn(
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(4),
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             if (heroes.isEmpty()) {
-                item {
+                item(span = { GridItemSpan(maxLineSpan) }) {
                     Text(
                         "Bu filtrelere uygun karakter yok.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -98,7 +106,7 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
                 }
             }
             items(heroes, key = { it.name }) { hero ->
-                HeroCard(hero = hero, onClick = { openHero = hero })
+                HeroTile(hero = hero, onClick = { openHero = hero })
             }
         }
     }
@@ -115,49 +123,42 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
 }
 
 @Composable
-private fun HeroCard(hero: Hero, onClick: () -> Unit) {
-    val tint = roleColor(hero.role)
-    Surface(
+private fun PillChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 1.dp
+        label = { Text(label) },
+        shape = RoundedCornerShape(50),
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+        )
+    )
+}
+
+@Composable
+private fun HeroTile(hero: Hero, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Artwork(
-                imageUrl = hero.imageUrl,
-                name = hero.name,
-                tint = tint,
-                dimen = 68.dp,
-                shape = RoundedCornerShape(14.dp)
-            )
-            Spacer(Modifier.width(14.dp))
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    hero.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                RolePill(hero.role)
-                Text(
-                    hero.lanes.joinToString(" • "),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            Icon(
-                imageVector = Icons.Filled.ChevronRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        RingAvatar(
+            imageUrl = hero.imageUrl,
+            name = hero.name,
+            tint = roleColor(hero.role),
+            dimen = 64.dp
+        )
+        Text(
+            hero.name,
+            style = MaterialTheme.typography.labelMedium,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -171,12 +172,11 @@ private fun HeroDetail(hero: Hero) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Artwork(
+            RingAvatar(
                 imageUrl = hero.imageUrl,
                 name = hero.name,
                 tint = roleColor(hero.role),
-                dimen = 96.dp,
-                shape = RoundedCornerShape(20.dp)
+                dimen = 96.dp
             )
             Spacer(Modifier.width(16.dp))
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

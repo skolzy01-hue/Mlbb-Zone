@@ -1,5 +1,6 @@
 package com.kuzey.mlbbzone.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,12 +15,10 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -44,11 +43,11 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
         ScreenHeader(title = "İtemler", subtitle = "${allItems.size} item")
 
         LazyVerticalGrid(
-            columns = GridCells.Fixed(3),
+            columns = GridCells.Fixed(4),
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             items(allItems, key = { it.name }) { item ->
                 ItemTile(item = item, onClick = { openItem = item })
@@ -70,12 +69,11 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(
+                    RingAvatar(
                         imageUrl = item.imageUrl,
                         name = item.name,
                         tint = MaterialTheme.colorScheme.secondary,
-                        dimen = 72.dp,
-                        shape = CircleShape
+                        dimen = 72.dp
                     )
                     Spacer(Modifier.width(14.dp))
                     Column {
@@ -101,32 +99,26 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
 
 @Composable
 private fun ItemTile(item: Item, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 1.dp
+    Column(
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Column(
-            modifier = Modifier.padding(10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Artwork(
-                imageUrl = item.imageUrl,
-                name = item.name,
-                tint = MaterialTheme.colorScheme.secondary,
-                dimen = 64.dp,
-                shape = CircleShape
-            )
-            Text(
-                item.name,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.labelMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+        RingAvatar(
+            imageUrl = item.imageUrl,
+            name = item.name,
+            tint = MaterialTheme.colorScheme.secondary,
+            dimen = 64.dp
+        )
+        Text(
+            item.name,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }

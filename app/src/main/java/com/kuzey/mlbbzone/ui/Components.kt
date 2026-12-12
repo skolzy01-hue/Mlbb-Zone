@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -60,7 +61,7 @@ fun SectionCard(title: String, body: String) {
                 title,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.secondary
+                color = MaterialTheme.colorScheme.primary
             )
             Text(body, style = MaterialTheme.typography.bodyMedium)
         }
@@ -118,5 +119,30 @@ fun Artwork(
                 color = Color.White
             )
         }
+    }
+}
+
+/** Etrafında mor halka olan yuvarlak görsel. Liste ve ızgara kartlarında kullanılır. */
+@Composable
+fun RingAvatar(
+    imageUrl: String?,
+    name: String,
+    tint: Color,
+    dimen: Dp
+) {
+    Box(
+        modifier = Modifier
+            .size(dimen + 6.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.primary),
+        contentAlignment = Alignment.Center
+    ) {
+        Artwork(
+            imageUrl = imageUrl,
+            name = name,
+            tint = tint,
+            dimen = dimen,
+            shape = CircleShape
+        )
     }
 }
