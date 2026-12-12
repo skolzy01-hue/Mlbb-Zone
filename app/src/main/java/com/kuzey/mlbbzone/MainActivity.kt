@@ -33,8 +33,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.google.firebase.auth.FirebaseAuth
 import com.kuzey.mlbbzone.ui.HeroesScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
+import com.kuzey.mlbbzone.ui.LoginScreen
 import com.kuzey.mlbbzone.ui.ProfileScreen
 import com.kuzey.mlbbzone.ui.ThemeMode
 
@@ -57,6 +59,7 @@ private enum class Tab(val title: String, val selected: ImageVector, val unselec
 private fun App() {
     var themeMode by remember { mutableStateOf(ThemeMode.SYSTEM) }
     var tab by remember { mutableStateOf(Tab.HEROES) }
+    var signedIn by remember { mutableStateOf(FirebaseAuth.getInstance().currentUser != null) }
 
     val dark = when (themeMode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -66,6 +69,10 @@ private fun App() {
     val colors = if (dark) darkColorScheme() else lightColorScheme()
 
     MaterialTheme(colorScheme = colors) {
+        if (!signedIn) {
+            LoginScreen(onSignedIn = { signedIn = true })
+            return@MaterialTheme
+        }
         Scaffold(
             bottomBar = {
                 NavigationBar {

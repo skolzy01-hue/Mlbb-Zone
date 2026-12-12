@@ -12,7 +12,20 @@
           "package_name": "com.kuzey.mlbbzone"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "335878309392-eaqaffat111e9kl8m22ofk98mngpffbg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kuzey.mlbbzone",
+            "certificate_hash": "24e9229f42e61a153d343c14da3da085cefcb767"
+          }
+        },
+        {
+          "client_id": "335878309392-197uj9gh8uapaqrq444g4sjcskl1em7s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB-IS9ZtFpnx2A1yh7bOD3unxMi0oweWPk"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "335878309392-197uj9gh8uapaqrq444g4sjcskl1em7s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
