@@ -1,0 +1,104 @@
+package com.kuzey.mlbbzone
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.kuzey.mlbbzone.ui.HeroesScreen
+import com.kuzey.mlbbzone.ui.ItemsScreen
+import com.kuzey.mlbbzone.ui.ProfileScreen
+import com.kuzey.mlbbzone.ui.ThemeMode
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent { App() }
+    }
+}
+
+private enum class Tab(val title: String, val selected: ImageVector, val unselected: ImageVector) {
+    HEROES("Karakterler", Icons.Filled.Shield, Icons.Outlined.Shield),
+    ITEMS("İtemler", Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
+    SOCIAL("Sosyal", Icons.Filled.Groups, Icons.Outlined.Groups),
+    PROFILE("Profil", Icons.Filled.Person, Icons.Outlined.Person)
+}
+
+@Composable
+private fun App() {
+    var themeMode by remember { mutableStateOf(ThemeMode.SYSTEM) }
+    var tab by remember { mutableStateOf(Tab.HEROES) }
+
+    val dark = when (themeMode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    val colors = if (dark) darkColorScheme() else lightColorScheme()
+
+    MaterialTheme(colorScheme = colors) {
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    Tab.entries.forEach { t ->
+                        val selected = tab == t
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { tab = t },
+                            icon = {
+                                Icon(
+                                    imageVector = if (selected) t.selected else t.unselected,
+                                    contentDescription = t.title
+                                )
+                            },
+                            label = { Text(t.title) }
+                        )
+                    }
+                }
+            }
+        ) { padding ->
+            val modifier = Modifier.padding(padding).fillMaxSize()
+            when (tab) {
+                Tab.HEROES -> HeroesScreen(modifier)
+                Tab.ITEMS -> ItemsScreen(modifier)
+                Tab.SOCIAL -> Box(modifier, contentAlignment = Alignment.Center) {
+                    Text("Sosyal bölüm yakında")
+                }
+                Tab.PROFILE -> ProfileScreen(
+                    modifier = modifier,
+                    themeMode = themeMode,
+                    onThemeChange = { themeMode = it }
+                )
+            }
+        }
+    }
+}
