@@ -23,6 +23,16 @@ android {
         versionName = "1.0"
     }
 
+    // Sabit debug anahtarı: her CI build'inde aynı SHA-1 çıksın diye repoda tutulur (yalnızca debug için).
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
