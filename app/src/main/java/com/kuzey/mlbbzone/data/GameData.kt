@@ -7,7 +7,12 @@ package com.kuzey.mlbbzone.data
 // Rolleri mlbbhub.com listesinden alındı. Birden fazla rolü olan kahramanlarda ilk rol seçildi.
 object GameData {
 
-    private fun hero(name: String, role: HeroRole, lanes: List<String>) = Hero(name, role, lanes)
+    /** Karakter görseli: assets/heroes klasöründe name.png olarak tutulur. Dosya yoksa baş harf görünür. */
+    private fun heroImage(name: String): String =
+        "file:///android_asset/heroes/" + name.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_') + ".png"
+
+    private fun hero(name: String, role: HeroRole, lanes: List<String>) =
+        Hero(name, role, lanes, imageUrl = heroImage(name))
 
     val heroes: List<Hero> = listOf(
         hero("Aamon", HeroRole.ASSASSIN, listOf("Orman")),

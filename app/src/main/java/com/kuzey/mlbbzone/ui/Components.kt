@@ -130,19 +130,19 @@ fun Artwork(
             .background(brush, shape),
         contentAlignment = Alignment.Center
     ) {
+        // Baş harf her zaman altta durur; görsel yüklenirse üstüne biner, yüklenmezse harf görünür.
+        Text(
+            name.firstOrNull()?.toString() ?: "?",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = Color.White
+        )
         if (imageUrl != null) {
             AsyncImage(
                 model = imageUrl,
                 contentDescription = name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize().clip(shape)
-            )
-        } else {
-            Text(
-                name.firstOrNull()?.toString() ?: "?",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
             )
         }
     }
