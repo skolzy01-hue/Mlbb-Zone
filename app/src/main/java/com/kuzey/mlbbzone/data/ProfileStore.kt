@@ -5,10 +5,12 @@ import android.content.Context
 /**
  * Kullanıcının profil bilgileri. Şimdilik bu cihazda saklanır; sohbet sunucusu gelince hesaba taşınacak.
  * heroSlots: 3 ana karakter kutusu (boş olabilir).
+ * avatarHero: profil fotoğrafı olarak seçilen karakter (yoksa baş harf gösterilir).
  */
 data class Profile(
     val nickname: String = "",
-    val heroSlots: List<String?> = listOf(null, null, null)
+    val heroSlots: List<String?> = listOf(null, null, null),
+    val avatarHero: String? = null
 )
 
 object ProfileStore {
@@ -24,7 +26,8 @@ object ProfileStore {
         }
         Profile(
             nickname = prefs.getString("nickname", "") ?: "",
-            heroSlots = slots
+            heroSlots = slots,
+            avatarHero = prefs.getString("avatar", null)?.takeIf { it.isNotBlank() }
         )
     } catch (e: Exception) {
         Profile()
@@ -34,6 +37,7 @@ object ProfileStore {
         try {
             val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putString("nickname", profile.nickname)
+                .putString("avatar", profile.avatarHero ?: "")
             for (i in 0 until SLOT_COUNT) {
                 editor.putString("hero$i", profile.heroSlots.getOrNull(i) ?: "")
             }

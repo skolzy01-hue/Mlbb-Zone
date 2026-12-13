@@ -53,11 +53,17 @@ fun ScreenHeader(title: String, subtitle: String? = null) {
 
 /** Küçük, yuvarlak filtre çipi. Ekranlar arasında ortak kullanılır. */
 @Composable
-fun PillChip(label: String, selected: Boolean, onClick: () -> Unit) {
+fun PillChip(label: String, selected: Boolean, onClick: () -> Unit, accent: Color? = null) {
     FilterChip(
         selected = selected,
         onClick = onClick,
-        label = { Text(label, style = MaterialTheme.typography.labelMedium) },
+        label = {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (!selected && accent != null) accent else Color.Unspecified
+            )
+        },
         modifier = Modifier.height(30.dp),
         shape = RoundedCornerShape(50),
         colors = FilterChipDefaults.filterChipColors(

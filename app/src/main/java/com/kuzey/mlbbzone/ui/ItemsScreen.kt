@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -66,6 +67,7 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
             items(categories) { cat ->
                 PillChip(
                     label = cat,
+                    accent = categoryColor(cat),
                     selected = selectedCategory == cat,
                     onClick = { selectedCategory = if (selectedCategory == cat) null else cat }
                 )
@@ -85,7 +87,7 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
                         "$category (${group.size})",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.secondary,
+                        color = categoryColor(category),
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }
@@ -162,4 +164,13 @@ private fun ItemTile(item: Item, onClick: () -> Unit) {
             modifier = Modifier.fillMaxWidth()
         )
     }
+}
+
+/** Her item kategorisinin kendine ait rengi (başlık ve çip). */
+private fun categoryColor(category: String): Color = when (category) {
+    "Saldırı" -> Color(0xFFFF6B5B)
+    "Büyü" -> Color(0xFF4FC3F7)
+    "Savunma" -> Color(0xFF66BB6A)
+    "Hareket" -> Color(0xFFFFB74D)
+    else -> Color(0xFFB0B0B0)
 }

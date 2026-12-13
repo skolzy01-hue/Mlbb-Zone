@@ -69,6 +69,7 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
             items(HeroRole.entries) { role ->
                 PillChip(
                     label = role.label,
+                    accent = roleColor(role),
                     selected = selectedRole == role,
                     onClick = { selectedRole = if (selectedRole == role) null else role }
                 )

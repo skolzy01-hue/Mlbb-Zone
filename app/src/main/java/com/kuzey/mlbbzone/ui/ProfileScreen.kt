@@ -34,6 +34,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -43,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.Hero
 import com.kuzey.mlbbzone.data.Profile
 import com.kuzey.mlbbzone.data.ProfileStore
+import com.kuzey.mlbbzone.ui.theme.Gold
+import com.kuzey.mlbbzone.ui.theme.Violet
 import com.kuzey.mlbbzone.ui.theme.roleColor
 
 enum class ThemeMode(val label: String) {
@@ -63,7 +67,9 @@ fun ProfileScreen(
 ) {
     val context = LocalContext.current
     var profile by remember { mutableStateOf(ProfileStore.load(context)) }
+    // Hangi seçici açık: bir ana karakter kutusu (indeks) ya da profil fotoğrafı.
     var pickingSlot by remember { mutableStateOf<Int?>(null) }
+    var pickingAvatar by remember { mutableStateOf(false) }
 
     fun update(newProfile: Profile) {
         profile = newProfile
@@ -79,6 +85,7 @@ fun ProfileScreen(
     val slotHeroes: List<Hero?> = profile.heroSlots.map { name ->
         heroes.firstOrNull { it.name == name }
     }
+    val avatarHero = heroes.firstOrNull { it.name == profile.avatarHero }
 
     Column(modifier.verticalScroll(rememberScrollState())) {
         ScreenHeader(title = "Profil")
@@ -87,40 +94,53 @@ fun ProfileScreen(
             modifier = Modifier.padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Üst kart: takma ad ve ana karakterler yan yana
+            // Üst kart: profil fotoğrafı (dokununca değişir) ve takma ad
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp
             ) {
-                Column(
+                Row(
                     modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        profile.nickname.ifBlank { "Misafir Oyuncu" },
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                    Text(
-                        "Google hesabıyla giriş yapıldı",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        slotHeroes.forEach { hero ->
-                            if (hero != null) {
-                                RingAvatar(
-                                    imageUrl = hero.imageUrl,
-                                    name = hero.name,
-                                    tint = roleColor(hero.role),
-                                    dimen = 44.dp
+                    Box(modifier = Modifier.clickable { pickingAvatar = true }) {
+                        if (avatarHero != null) {
+                            RingAvatar(
+                                imageUrl = avatarHero.imageUrl,
+                                name = avatarHero.name,
+                                tint = roleColor(avatarHero.role),
+                                dimen = 72.dp
+                            )
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .size(78.dp)
+                                    .background(Brush.linearGradient(listOf(Violet, Gold)), CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    profile.nickname.trim().firstOrNull()?.uppercase() ?: "?",
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
                                 )
-                            } else {
-                                EmptySlot(size = 44.dp)
                             }
                         }
+                    }
+                    Spacer(Modifier.width(14.dp))
+                    Column {
+                        Text(
+                            profile.nickname.ifBlank { "Misafir Oyuncu" },
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
+                            "Profil fotoğrafını değiştirmek için dokun",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -145,19 +165,19 @@ fun ProfileScreen(
                 }
             }
 
-            // Ana karakterler: 3 kutu, yan yana
+            // Ana karakterler: küçük, yan yana üç kutu
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp
             ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Ana karakterler", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "En fazla 3 karakter seçebilirsin. Bir kutuya dokun.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        "Ana karakterler (en fazla 3)",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Row(modifier = Modifier.fillMaxWidth()) {
                         slotHeroes.forEachIndexed { i, hero ->
@@ -165,7 +185,7 @@ fun ProfileScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable { pickingSlot = i }
-                                    .padding(vertical = 4.dp),
+                                    .padding(vertical = 2.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 if (hero != null) {
@@ -173,15 +193,15 @@ fun ProfileScreen(
                                         imageUrl = hero.imageUrl,
                                         name = hero.name,
                                         tint = roleColor(hero.role),
-                                        dimen = 60.dp
+                                        dimen = 44.dp
                                     )
                                 } else {
-                                    EmptySlot(size = 60.dp)
+                                    EmptySlot(size = 44.dp)
                                 }
-                                Spacer(Modifier.height(6.dp))
+                                Spacer(Modifier.height(4.dp))
                                 Text(
                                     hero?.name ?: "Boş",
-                                    style = MaterialTheme.typography.labelMedium,
+                                    style = MaterialTheme.typography.labelSmall,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     textAlign = TextAlign.Center
@@ -230,15 +250,26 @@ fun ProfileScreen(
         }
     }
 
-    pickingSlot?.let { slot ->
+    if (pickingSlot != null || pickingAvatar) {
+        val slot = pickingSlot
+        val isAvatar = pickingAvatar
+        val close = {
+            pickingSlot = null
+            pickingAvatar = false
+        }
+        // Ana karakter seçerken aynı karakter iki kutuda olmasın diye diğer kutular hariç tutulur.
+        val taken = if (isAvatar || slot == null) {
+            emptyList()
+        } else {
+            profile.heroSlots.filterIndexed { i, _ -> i != slot }.filterNotNull()
+        }
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         var query by remember { mutableStateOf("") }
-        val takenByOthers = profile.heroSlots.filterIndexed { i, _ -> i != slot }.filterNotNull()
-        val filtered = remember(query, heroes, takenByOthers) {
-            heroes.filter { it.name !in takenByOthers && it.name.contains(query.trim(), ignoreCase = true) }
+        val filtered = remember(query, heroes, taken) {
+            heroes.filter { it.name !in taken && it.name.contains(query.trim(), ignoreCase = true) }
         }
         ModalBottomSheet(
-            onDismissRequest = { pickingSlot = null },
+            onDismissRequest = close,
             sheetState = sheetState
         ) {
             Column(
@@ -249,14 +280,14 @@ fun ProfileScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    "${slot + 1}. ana karakter",
+                    if (isAvatar) "Profil fotoğrafı seç" else "${(slot ?: 0) + 1}. ana karakter",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
-                if (profile.heroSlots[slot] != null) {
+                if (!isAvatar && slot != null && profile.heroSlots[slot] != null) {
                     TextButton(onClick = {
                         setSlot(slot, null)
-                        pickingSlot = null
+                        close()
                     }) { Text("Bu kutuyu boşalt") }
                 }
                 OutlinedTextField(
@@ -276,8 +307,12 @@ fun ProfileScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
-                                    setSlot(slot, hero.name)
-                                    pickingSlot = null
+                                    if (isAvatar) {
+                                        update(profile.copy(avatarHero = hero.name))
+                                    } else {
+                                        slot?.let { setSlot(it, hero.name) }
+                                    }
+                                    close()
                                 }
                                 .padding(vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -313,7 +348,7 @@ private fun EmptySlot(size: Dp) {
             .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape),
         contentAlignment = Alignment.Center
     ) {
-        Text("+", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+        Text("+", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
     }
 }
 
