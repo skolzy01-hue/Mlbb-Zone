@@ -204,6 +204,22 @@ object GameData {
     ) = gear(name, "Büyü", icon, price, stats, passive, active)
 
     // Sadece ana itemler. Alt (bileşen) itemler ve ekran görüntüsünde net okunmayan açıklamalar çıkarıldı.
+    /** Savaş büyüsü: kategori "Büyüler", bekleme süresi aktif kartında, etiket en üstte. */
+    private fun spell(
+        name: String,
+        icon: String,
+        cooldown: Int,
+        tag: String,
+        active: String,
+        passive: String = "Pasif yok"
+    ) = Item(
+        name = name,
+        category = "Büyüler",
+        imageUrl = "file:///android_asset/items/$icon.png",
+        activeDesc = "$tag\n\nBekleme süresi: $cooldown sn\n\n${bullets(active)}",
+        passiveDesc = bullets(passive)
+    )
+
     val items: List<Item> = listOf(
         // Saldırı (ekran görüntülerinden: fiyat, özellikler, aktif ve eşsiz pasifler)
         saldiri("Kaotik Silah", "kaotik_silah", 2120,
@@ -376,7 +392,32 @@ object GameData {
             passive = "Eşsiz Pasif - Dayanıklılık: Kitle Kontrol ve Yavaşlatma Süresini 25% azaltır."),
         gear("Savaşçı Botu", "Hareket", "savasci_botu", 720,
             listOf("+40 Hareket Hızı", "+18 Fiziksel Savunma"),
-            passive = "Eşsiz Pasif - Cesaret: Fiziksel Hasar alındığında 3 saniyeliğine ekstra 4 Fiziksel Savunma kazandırır (20 ile sınırlıdır).")
+            passive = "Eşsiz Pasif - Cesaret: Fiziksel Hasar alındığında 3 saniyeliğine ekstra 4 Fiziksel Savunma kazandırır (20 ile sınırlıdır)."),
+        spell("İnfaz", "infaz", 90, "Düşük Can Katili",
+            "Hedeflenen rakip kahramana 100 (+10*Kahraman Seviyesi) + hedefin Kaybettiği Canının 13% kadar Gerçek Hasar verir. Bu hasar kalkan etkilerini yok sayar. Eğer hedef İnfaz ile öldürülürse bu büyünün bekleme süresi 40% azalır."),
+        spell("Varış", "varis", 75, "Uzun Menzilli Destek",
+            "3 saniyelik odaklanmanın ardından kahramanı dost bir kuleye, üsse, minyona veya tuzağa ışınlar ve ekstra 60% Hareket Hızı kazandırır (3 saniye içerisinde azalır). Odaklanma iptal edilirse veya bozulursa bu büyünün bekleme süresinin 30 saniyesi iade edilir."),
+        spell("Pençe", "penje", 35, "Ormana Özel",
+            "Hedef orman canavarına veya minyona 750 (+150*Kahraman Seviyesi) Gerçek Hasar verir.",
+            passive = "Pasif: Orman canavarlarından gelen kazancı 60% arttırır ve normal orman canavarlarından alınan hasarı 40% azaltır. İlk 5 dakika boyunca minyon ödülleri dost kahramanlarla paylaşılamaz.\nKutsama: Seçilen Ormancı Botu kutsamasını geliştirmek için 5 orman canavarı kes ya da bir o kadar skor veya asist elde et. İlerleme 15 olduktan sonra 10 Fiziksel Saldırı ve Büyü Gücü ile 100 Maksimum Can kazanılır."),
+        spell("Fırla", "firla", 75, "Uzun Süreli Hızlandırır",
+            "6 saniyeliğine ekstra 50% Hareket Hızı ile Yavaşlatma Etkilerine Karşı Bağışıklık kazandırır."),
+        spell("İlham", "ilham", 75, "Temel Saldırıları Geliştirir",
+            "5 saniye içinde yapılan sonraki 6 Temel Saldırının Saldırı Hızı 1.5 ile çarpılır ve Saldırı Hızı Limiti 500% değerine yükseltilir.\nBu Temel Saldırılar isabet hâlinde hedefin Hibrit Savunmasının 8 (+1*Kahraman Seviyesi) kadarını yok sayar ve 60(+15% Toplam Fiziksel Saldırı) (+10% Toplam Büyü Gücü) Can yeniler. Can Yenileme etkisi kulelere karşı çalışmaz."),
+        spell("Saflaştır", "saflastir", 90, "Zayıflatmaları Kaldırır",
+            "Tüm zayıflatmaları kaldırır (Baskılama hariç) ve 1.2 saniyeliğine Kontrol Bağışıklığı ile 15% Hareket Hızı kazandırır."),
+        spell("Kalkan", "kalkan", 75, "Koruyucu Kalkan Verir",
+            "5 saniyeliğine 750 (+90*Kahraman Seviyesi) kalkan kazandırır."),
+        spell("Misilleme", "misilleme", 75, "Hasar Yansıtır",
+            "3 saniyeliğine 35% Hasar Azaltma kazandırır ve alınan hasarın 25% kadarını (hasar azaltmadan önce hesaplanır) Büyü Hasarı olarak saldırgana geri yansıtır."),
+        spell("Işınlan", "isinlan", 120, "Hareketlilik",
+            "Kahramanı sabit bir mesafe uzaklığa ışınlar ve ardından 1 saniyeliğine ekstra 5 (+1*Kahraman Seviyesi) Fiziksel Savunma ve Büyü Direnci kazandırır."),
+        spell("Canlandır", "canlandir", 75, "Topluca İyileştirir",
+            "Kahramanın altına 4 saniye süren Şifa Kaynağı çağırır ve her 0.4 saniyede bir alandaki dost kahramanların (kendisi de dâhil) Maksimum Canının 2.5% kadarını yeniler. Ayrıca alan içerisindeki dost kahramanların Kalkan ve Can Yenileme etkileri de 20% artar (bu etki birikmez)."),
+        spell("Alev Atışı", "alev_atisi", 50, "Saldırı ve Savunma",
+            "Hedeflenen yöne Alev Atışı fırlatarak yakındaki rakipleri geriye savurur ve vurulan ilk rakip kahramana veya orman canavarına 200 (+50% Toplam Büyü Gücü)-680 (+170% Toplam Büyü Gücü) Büyü Hasarı verir (uçuş mesafesiyle orantılıdır)."),
+        spell("Taşlaştır", "taslastir", 75, "Toplu Kontrol Sağlar",
+            "Yakındaki rakiplere 100 (+15*Kahraman Seviyesi) Büyü Hasarı vererek onları 0.8 saniyeliğine taşlaştırır ve Hareket Hızlarını 0.8 saniyeliğine 50% azaltır.")
     )
 
     val allLanes: List<String> = listOf("Altın", "EXP", "Orta", "Orman", "Dolaşım")
