@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.Hero
 import com.kuzey.mlbbzone.data.HeroRole
 import com.kuzey.mlbbzone.ui.theme.roleColor
+import androidx.compose.ui.graphics.Color
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,6 +84,7 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
             items(lanes) { lane ->
                 PillChip(
                     label = lane,
+                    accent = laneColor(lane),
                     selected = selectedLane == lane,
                     onClick = { selectedLane = if (selectedLane == lane) null else lane }
                 )
@@ -183,4 +185,14 @@ private fun HeroDetail(hero: Hero) {
         SectionCard(title = "Pasif Özellik", body = hero.passive)
         SectionCard(title = "Yetenekler", body = hero.skills)
     }
+}
+
+/** Her koridorun kendi rengi (çipler). */
+private fun laneColor(lane: String): Color = when (lane) {
+    "Altın" -> Color(0xFFFFC107)
+    "EXP" -> Color(0xFFFF7043)
+    "Orta" -> Color(0xFF42A5F5)
+    "Orman" -> Color(0xFF66BB6A)
+    "Dolaşım" -> Color(0xFF26C6DA)
+    else -> Color(0xFFB0B0B0)
 }
