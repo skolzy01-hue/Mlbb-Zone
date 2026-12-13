@@ -187,7 +187,8 @@ object GameData {
                 "Eşsiz Pasif - Ceza: Ekstra Canı seninkinden yüksek olan rakip kahramanlara verilen hasarı 8% arttırır."),
         saldiri("Midas'ın Kılıcı", "midas_in_kilici", 2030,
             listOf("+30 Fiziksel Saldırı", "+20% Saldırı Hızı", "+10% Can Çalma"),
-            passive = "Eşsiz Pasif - Ejder Pulu: Sahip olunan her 4 ekstra Fiziksel Saldırı, Hibrit Savunmayı 1 arttırır (50 ile sınırlıdır ve Ana Rolü Savaşçı olmayan kahramanlarda bu etki yarıya düşer)."),
+            passive = "Eşsiz Pasif - Ejder Pulu: Sahip olunan her 4 ekstra Fiziksel Saldırı, Hibrit Savunmayı 1 arttırır (50 ile sınırlıdır ve Ana Rolü Savaşçı olmayan kahramanlarda bu etki yarıya düşer).\n\n" +
+                "Eşsiz Pasif - Hayat Çizgisi: Canı 30% altına düşürecek bir hasar alındığında (120*Kahraman Seviyesi) kalkan ve 3 saniye içerisinde hızla azalan ekstra 50% Hareket Hızı kazandırır. Bu etkinin 60 saniye bekleme süresi vardır."),
         saldiri("Avcı Darbesi", "avci_darbesi", 2010,
             listOf("+80 Fiziksel Saldırı", "+10% BS Düşürme", "+15 Fiziksel Zırh Delme"),
             passive = "Eşsiz Pasif - Süratli Yargı: Bir rakip kahramana veya orman canavarına art arda 5 defa hasar vermek ekstra 50% Hareket Hızı kazandırır. Hareket Hızı artışı 3 saniye içerisinde azalır ve bu etkinin 8 saniye bekleme süresi vardır."),
@@ -202,7 +203,7 @@ object GameData {
             passive = "Eşsiz Pasif - Tayfun: Her 5-2 saniyede bir (her Temel Saldırıda bu süre 0.2 saniye azalır), sonraki Temel Saldırı en fazla 3 rakip birime sekip 150-362 Büyü Hasarı verir (bu hasar kritik olabilir ve minyonlara 200% vurur)."),
         saldiri("Bitmeyen Savaş", "bitmeyen_savas", 2330,
             listOf("+60 Fiziksel Saldırı", "+250 Can", "+10% BS Düşürme", "+5% Hareket Hızı", "+5 Mana Yenileme"),
-            passive = "Eşsiz Pasif - İlahi Adalet: Bir beceri kullandıktan sonraki 3 saniye içinde yapılan ilk Temel Saldırı ekstra (60% Toplam Fiziksel Saldırı) Gerçek Hasar verir ve 80 (+40% Toplam Fiziksel Saldırı) Can yeniler…"),
+            passive = "Eşsiz Pasif - İlahi Adalet: Bir beceri kullandıktan sonraki 3 saniye içinde yapılan ilk Temel Saldırı ekstra (60% Toplam Fiziksel Saldırı) Gerçek Hasar verir ve 80 (+40% Toplam Fiziksel Saldırı) Can yeniler (Bekleme Süresi: 1.5 saniye)."),
         saldiri("Vahşi Savaşçının Öfkesi", "vahsi_savascinin_ofkesi", 2390,
             listOf("+60 Fiziksel Saldırı", "+25% Kritik Şansı", "+30% Kritik Hasar"),
             passive = "Eşsiz Pasif - Mukadderat: Temel Saldırılar kritik vurduğunda, bu hasarın %12 kadarı ekstra Gerçek Hasar verir. (Rakibin üzerindeki hasar azaltma görmezden gelinir.)"),
@@ -235,7 +236,7 @@ object GameData {
         saldiri("Bozulma Tırpanı", "bozulma_tirpani", 2050,
             listOf("+30 Fiziksel Saldırı", "+5% Hareket Hızı", "+30% Saldırı Hızı"),
             passive = "Eşsiz Pasif - Yozlaşım: Temel Saldırılar ekstra 80 Fiziksel Hasar kazanır ve hedefi 1.5 saniyeliğine %8 yavaşlatır (menzilli Temel Saldırılar için yarıya iner). Bu etki 5 yükle sınırlıdır.\n\n" +
-                "Eşsiz Pasif - Dürtü: Temel Saldırılar 3 saniyeliğine ekstra %6 Saldırı Hızı kazandırır. Bu etki 5 yüke kadar…"),
+                "Eşsiz Pasif - Dürtü: Temel Saldırılar 3 saniyeliğine ekstra %6 Saldırı Hızı kazandırır. Bu etki 5 yüke kadar birikebilir."),
         saldiri("Canavar Avcısı Kılıcı", "canavar_avcisi_kilici", 2180,
             listOf("+35 Fiziksel Saldırı", "+20% Saldırı Hızı"),
             passive = "Eşsiz Pasif - Kan İştahı: Temel Saldırılar hedefin Mevcut Canının %8 kadarı ekstra Fiziksel Hasar verir (minyonlara en fazla 60 hasar verir).\n\n" +
