@@ -66,39 +66,39 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
             ScreenHeader(title = "Karakterler", subtitle = "${heroes.size} karakter")
         }
 
+        // Rol ve koridor çipleri tek öğede: aralarındaki boşluk burada sıkı tutuluyor.
         item(span = { GridItemSpan(maxLineSpan) }) {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(vertical = 2.dp)
-            ) {
-                item {
-                    PillChip(
-                        label = "Tümü",
-                        selected = selectedRole == null,
-                        onClick = { selectedRole = null }
-                    )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    contentPadding = PaddingValues(vertical = 0.dp)
+                ) {
+                    item {
+                        PillChip(
+                            label = "Tümü",
+                            selected = selectedRole == null,
+                            onClick = { selectedRole = null }
+                        )
+                    }
+                    items(HeroRole.entries) { role ->
+                        PillChip(
+                            label = role.label,
+                            selected = selectedRole == role,
+                            onClick = { selectedRole = if (selectedRole == role) null else role }
+                        )
+                    }
                 }
-                items(HeroRole.entries) { role ->
-                    PillChip(
-                        label = role.label,
-                        selected = selectedRole == role,
-                        onClick = { selectedRole = if (selectedRole == role) null else role }
-                    )
-                }
-            }
-        }
-
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(vertical = 6.dp)
-            ) {
-                items(lanes) { lane ->
-                    PillChip(
-                        label = lane,
-                        selected = selectedLane == lane,
-                        onClick = { selectedLane = if (selectedLane == lane) null else lane }
-                    )
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    contentPadding = PaddingValues(vertical = 0.dp)
+                ) {
+                    items(lanes) { lane ->
+                        PillChip(
+                            label = lane,
+                            selected = selectedLane == lane,
+                            onClick = { selectedLane = if (selectedLane == lane) null else lane }
+                        )
+                    }
                 }
             }
         }
