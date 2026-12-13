@@ -317,7 +317,6 @@ object GameData {
         buyu("Büyülü Tılsım", "buyulu_tilsim", 2070,
             listOf("+75 Büyü Gücü", "+300 Can", "+15% BS Düşürme"),
             passive = "Eşsiz Pasif - Mana Baharı: Her 10 saniyede bir Maksimum Mana'nın 15% kadarını yeniler.\nEşsiz Pasif - Büyü Ustalığı: Maksimum Bekleme Süresi Düşürme limitini 5% arttırır."),
-        item("Zarif Taş", "Büyü", "Açıklama eklenecek"),
 
         // Savunma
         gear("Antik Zırh", "Savunma", "antik_zirh", 2170,
@@ -361,13 +360,23 @@ object GameData {
             passive = "Eşsiz Pasif - Kılıç Zırhı: Temel Saldırı hasarı alındığında, saldırgandan gelecek hasarın 30 (+2% Toplam Fiziksel Savunma)% kadarını Fiziksel Hasar olarak o rakibe geri yansıtır (Hasar Azaltmadan önce hesaplanır) ve onu 1 saniyeliğine 15% yavaşlatır."),
 
         // Hareket
-        item("İblis Botu", "Hareket", "Hızlı mana yeniler"),
-        item("Sürat Botu", "Hareket", "Yüksek hareket hızı"),
-        item("Hız Botu", "Hareket", "Saldırı hızı"),
-        item("Efsunlu Bot", "Hareket", "Büyü nüfuzu"),
-        item("Sihirli Bot", "Hareket", "BS düşürme"),
-        item("Direnç Botu", "Hareket", "Kontrol süresini kısaltır"),
-        item("Savaşçı Botu", "Hareket", "Birikebilir fiziksel savunma")
+        gear("İblis Botu", "Hareket", "iblis_botu", 720,
+            listOf("+40 Hareket Hızı", "+10 Mana Yenileme"),
+            passive = "Eşsiz Pasif - Mistisizm: Rakip Minyon kesmek veya Minyon Asisti almak 4% Mana yeniler. (Hasar verdiğin minyon 2 saniye içerisinde ölürse Minyon Asisti sayılır)."),
+        gear("Sürat Botu", "Hareket", "surat_botu", 720,
+            listOf("+55 Hareket Hızı", "+35% Yavaşlatma Azaltma", "+12 Can Yenileme")),
+        gear("Hız Botu", "Hareket", "hiz_botu", 720,
+            listOf("+40 Hareket Hızı", "+15% Saldırı Hızı")),
+        gear("Efsunlu Bot", "Hareket", "efsunlu_bot", 720,
+            listOf("+40 Hareket Hızı", "+15 Büyü Gücü", "+10 Büyü Nüfuzu")),
+        gear("Sihirli Bot", "Hareket", "sihirli_bot", 720,
+            listOf("+40 Hareket Hızı", "+10% BS Düşürme", "+150 Can")),
+        gear("Direnç Botu", "Hareket", "direnc_botu", 720,
+            listOf("+40 Hareket Hızı", "+18 Büyü Direnci"),
+            passive = "Eşsiz Pasif - Dayanıklılık: Kitle Kontrol ve Yavaşlatma Süresini 25% azaltır."),
+        gear("Savaşçı Botu", "Hareket", "savasci_botu", 720,
+            listOf("+40 Hareket Hızı", "+18 Fiziksel Savunma"),
+            passive = "Eşsiz Pasif - Cesaret: Fiziksel Hasar alındığında 3 saniyeliğine ekstra 4 Fiziksel Savunma kazandırır (20 ile sınırlıdır).")
     )
 
     val allLanes: List<String> = listOf("Altın", "EXP", "Orta", "Orman", "Dolaşım")
