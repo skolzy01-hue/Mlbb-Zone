@@ -154,22 +154,27 @@ object GameData {
     private fun item(name: String, category: String, effect: String) =
         Item(name, category, activeDesc = effect)
 
-    /** Ekran görüntüsünden girilen item: ikon assets/items altından, fiyat ve özellikler stats'a. */
+    /**
+     * Ekran görüntüsünden girilen item. "Aktif" kartı: fiyat + statlar, varsa aktif beceri.
+     * "Pasif" kartı: eşsiz pasifler. İkon assets/items altından okunur.
+     */
     private fun saldiri(
         name: String,
         icon: String,
         price: Int,
         stats: List<String>,
         passive: String = "Eşsiz pasif yok",
-        active: String = "Aktif beceri yok"
-    ) = Item(
-        name = name,
-        category = "Saldırı",
-        imageUrl = "file:///android_asset/items/$icon.png",
-        activeDesc = active,
-        passiveDesc = passive,
-        stats = (listOf("Fiyat: $price altın") + stats).joinToString("\n")
-    )
+        active: String = ""
+    ): Item {
+        val statLines = (listOf("Fiyat: $price altın") + stats).joinToString("\n")
+        return Item(
+            name = name,
+            category = "Saldırı",
+            imageUrl = "file:///android_asset/items/$icon.png",
+            activeDesc = if (active.isEmpty()) statLines else "$statLines\n\n$active",
+            passiveDesc = passive
+        )
+    }
 
     // Sadece ana itemler. Alt (bileşen) itemler ve ekran görüntüsünde net okunmayan açıklamalar çıkarıldı.
     val items: List<Item> = listOf(

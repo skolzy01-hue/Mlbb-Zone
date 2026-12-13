@@ -136,7 +136,6 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
                     }
                 }
                 Spacer(Modifier.height(4.dp))
-                if (item.stats.isNotEmpty()) SectionCard(title = "Özellikler", body = item.stats)
                 SectionCard(title = "Aktif", body = item.activeDesc)
                 SectionCard(title = "Pasif", body = item.passiveDesc)
             }
