@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +37,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.Item
 
+/**
+ * Başlık ve kategori çipleri grid'in içinde olduğu için kaydırınca onlarla birlikte orantılı şekilde yukarı kayar.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
@@ -50,50 +53,52 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
             .map { cat -> cat to allItems.filter { it.category == cat } }
     }
 
-    Column(modifier) {
-        ScreenHeader(title = "İtemler", subtitle = "${allItems.size} item")
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(4),
+        modifier = modifier,
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            ScreenHeader(title = "İtemler", subtitle = "${allItems.size} item")
+        }
 
-        LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp)
-        ) {
-            item {
-                PillChip(
-                    label = "Tümü",
-                    selected = selectedCategory == null,
-                    onClick = { selectedCategory = null }
-                )
-            }
-            items(categories) { cat ->
-                PillChip(
-                    label = cat,
-                    accent = categoryColor(cat),
-                    selected = selectedCategory == cat,
-                    onClick = { selectedCategory = if (selectedCategory == cat) null else cat }
-                )
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                contentPadding = PaddingValues(vertical = 2.dp)
+            ) {
+                item {
+                    PillChip(
+                        label = "Tümü",
+                        selected = selectedCategory == null,
+                        onClick = { selectedCategory = null }
+                    )
+                }
+                items(categories) { cat ->
+                    PillChip(
+                        label = cat,
+                        accent = categoryColor(cat),
+                        selected = selectedCategory == cat,
+                        onClick = { selectedCategory = if (selectedCategory == cat) null else cat }
+                    )
+                }
             }
         }
 
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(4),
-            modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            grouped.forEach { (category, group) ->
-                item(key = "header-$category", span = { GridItemSpan(maxLineSpan) }) {
-                    Text(
-                        "$category (${group.size})",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = categoryColor(category),
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                }
-                items(group, key = { it.name }) { item ->
-                    ItemTile(item = item, onClick = { openItem = item })
-                }
+        grouped.forEach { (category, group) ->
+            item(key = "header-$category", span = { GridItemSpan(maxLineSpan) }) {
+                Text(
+                    "$category (${group.size})",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = categoryColor(category),
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            items(group, key = { it.name }) { item ->
+                ItemTile(item = item, onClick = { openItem = item })
             }
         }
     }
@@ -128,7 +133,7 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
                         Text(
                             item.category,
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.secondary
+                            color = categoryColor(item.category)
                         )
                     }
                 }

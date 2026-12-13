@@ -1,6 +1,7 @@
 package com.kuzey.mlbbzone.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +20,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -34,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -45,8 +50,12 @@ import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.Hero
 import com.kuzey.mlbbzone.data.Profile
 import com.kuzey.mlbbzone.data.ProfileStore
-import com.kuzey.mlbbzone.ui.theme.Gold
-import com.kuzey.mlbbzone.ui.theme.Violet
+import com.kuzey.mlbbzone.ui.theme.ACCENT_COLORS
+import com.kuzey.mlbbzone.ui.theme.AccentColor
+import com.kuzey.mlbbzone.ui.theme.THEME_PRESETS
+import com.kuzey.mlbbzone.ui.theme.ThemePreset
+import com.kuzey.mlbbzone.ui.theme.accentById
+import com.kuzey.mlbbzone.ui.theme.presetById
 import com.kuzey.mlbbzone.ui.theme.roleColor
 
 enum class ThemeMode(val label: String) {
@@ -62,14 +71,19 @@ private const val MAX_NICKNAME = 16
 fun ProfileScreen(
     modifier: Modifier = Modifier,
     themeMode: ThemeMode,
-    onThemeChange: (ThemeMode) -> Unit,
+    presetId: String,
+    accentId: String,
+    onModeChange: (ThemeMode) -> Unit,
+    onPresetChange: (String) -> Unit,
+    onAccentChange: (String) -> Unit,
     heroes: List<Hero>
 ) {
     val context = LocalContext.current
     var profile by remember { mutableStateOf(ProfileStore.load(context)) }
-    // Hangi seçici açık: bir ana karakter kutusu (indeks) ya da profil fotoğrafı.
+    // Hangi seçici açık: bir ana karakter kutusu (indeks), profil fotoğrafı ya da tema paneli.
     var pickingSlot by remember { mutableStateOf<Int?>(null) }
     var pickingAvatar by remember { mutableStateOf(false) }
+    var pickingTheme by remember { mutableStateOf(false) }
 
     fun update(newProfile: Profile) {
         profile = newProfile
@@ -86,6 +100,8 @@ fun ProfileScreen(
         heroes.firstOrNull { it.name == name }
     }
     val avatarHero = heroes.firstOrNull { it.name == profile.avatarHero }
+    val preset = presetById(presetId)
+    val accent = accentById(accentId)
 
     Column(modifier.verticalScroll(rememberScrollState())) {
         ScreenHeader(title = "Profil")
@@ -117,7 +133,12 @@ fun ProfileScreen(
                             Box(
                                 modifier = Modifier
                                     .size(78.dp)
-                                    .background(Brush.linearGradient(listOf(Violet, Gold)), CircleShape),
+                                    .background(
+                                        Brush.linearGradient(
+                                            listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary)
+                                        ),
+                                        CircleShape
+                                    ),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
@@ -212,7 +233,7 @@ fun ProfileScreen(
                 }
             }
 
-            // Tema
+            // Tema: mod seçimi ve tema paneli
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
@@ -226,9 +247,35 @@ fun ProfileScreen(
                             PillChip(
                                 label = mode.label,
                                 selected = themeMode == mode,
-                                onClick = { onThemeChange(mode) }
+                                onClick = { onModeChange(mode) }
                             )
                         }
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .clickable { pickingTheme = true }
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .background(preset.background, CircleShape)
+                                .border(3.dp, accent.color, CircleShape)
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Tema ve renkler", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                "${preset.name} · ${accent.name}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text("Değiştir", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -247,6 +294,21 @@ fun ProfileScreen(
             }
 
             Spacer(Modifier.height(16.dp))
+        }
+    }
+
+    if (pickingTheme) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { pickingTheme = false },
+            sheetState = sheetState
+        ) {
+            ThemePickerContent(
+                presetId = presetId,
+                accentId = accentId,
+                onPresetChange = onPresetChange,
+                onAccentChange = onAccentChange
+            )
         }
     }
 
@@ -336,6 +398,171 @@ fun ProfileScreen(
                 Spacer(Modifier.height(16.dp))
             }
         }
+    }
+}
+
+/** Tema paneli: hazır renk paketleri ve vurgu rengi. Seçince hemen uygulanır. */
+@Composable
+private fun ThemePickerContent(
+    presetId: String,
+    accentId: String,
+    onPresetChange: (String) -> Unit,
+    onAccentChange: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("Tema ve renkler", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+        Text(
+            "Hazır temalar koyu modda uygulanır.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Text(
+            "HAZIR TEMALAR",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+        THEME_PRESETS.chunked(3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { p ->
+                    ThemeCard(
+                        preset = p,
+                        accent = accentById(accentId).color,
+                        selected = p.id == presetId,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onPresetChange(p.id) }
+                    )
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+
+        Text(
+            "VURGU RENGİ",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 12.dp)
+        )
+        Text(
+            "Butonlar, sekmeler ve vurgular bu renkle görünür.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        ACCENT_COLORS.chunked(4).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { a ->
+                    AccentDot(
+                        accent = a,
+                        selected = a.id == accentId,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onAccentChange(a.id) }
+                    )
+                }
+                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+/** Bir hazır temanın küçük önizlemesi. */
+@Composable
+private fun ThemeCard(
+    preset: ThemePreset,
+    accent: Color,
+    selected: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit
+) {
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier = modifier.clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(104.dp)
+                .clip(shape)
+                .background(preset.background)
+                .border(if (selected) 2.dp else 1.dp, if (selected) accent else preset.outline, shape)
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(0.6f)
+                    .height(6.dp)
+                    .background(Color(0x66FFFFFF), RoundedCornerShape(3.dp))
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .background(preset.surface, RoundedCornerShape(10.dp))
+                    .padding(8.dp),
+                contentAlignment = Alignment.BottomStart
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(0.55f)
+                        .height(12.dp)
+                        .background(accent, RoundedCornerShape(6.dp))
+                )
+            }
+        }
+        Text(
+            preset.name,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+/** Vurgu rengi seçici: daire, seçiliyse işaretli. */
+@Composable
+private fun AccentDot(
+    accent: AccentColor,
+    selected: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit
+) {
+    Column(
+        modifier = modifier.clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .background(accent.color, CircleShape)
+                .border(
+                    if (selected) 3.dp else 1.dp,
+                    if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            if (selected) {
+                Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White)
+            }
+        }
+        Text(
+            accent.name,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 

@@ -33,8 +33,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import com.google.firebase.auth.FirebaseAuth
 import com.kuzey.mlbbzone.data.DataRepository
+import com.kuzey.mlbbzone.data.ThemeChoice
+import com.kuzey.mlbbzone.data.ThemeStore
 import com.kuzey.mlbbzone.ui.ChatScreen
 import com.kuzey.mlbbzone.ui.HeroesScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
@@ -43,6 +46,8 @@ import com.kuzey.mlbbzone.ui.MiniGamesScreen
 import com.kuzey.mlbbzone.ui.ProfileScreen
 import com.kuzey.mlbbzone.ui.ThemeMode
 import com.kuzey.mlbbzone.ui.theme.MlbbTheme
+import com.kuzey.mlbbzone.ui.theme.accentById
+import com.kuzey.mlbbzone.ui.theme.presetById
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,18 +67,30 @@ private enum class Tab(val title: String, val selected: ImageVector, val unselec
 
 @Composable
 private fun App() {
-    var themeMode by remember { mutableStateOf(ThemeMode.SYSTEM) }
+    val context = LocalContext.current
+    val initial = remember { ThemeStore.load(context) }
+    var mode by remember {
+        mutableStateOf(ThemeMode.entries.firstOrNull { it.name == initial.mode } ?: ThemeMode.SYSTEM)
+    }
+    var presetId by remember { mutableStateOf(initial.presetId) }
+    var accentId by remember { mutableStateOf(initial.accentId) }
+    fun persist() = ThemeStore.save(context, ThemeChoice(presetId, accentId, mode.name))
+
     var tab by remember { mutableStateOf(Tab.HEROES) }
     var signedIn by remember { mutableStateOf(FirebaseAuth.getInstance().currentUser != null) }
     val content by produceState(DataRepository.fallback) { value = DataRepository.load() }
 
-    val dark = when (themeMode) {
+    val dark = when (mode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
 
-    MlbbTheme(darkTheme = dark) {
+    MlbbTheme(
+        darkTheme = dark,
+        preset = presetById(presetId),
+        accent = accentById(accentId).color
+    ) {
         if (!signedIn) {
             LoginScreen(onSignedIn = { signedIn = true })
             return@MlbbTheme
@@ -111,8 +128,12 @@ private fun App() {
                 Tab.GAMES -> MiniGamesScreen(modifier, content.heroes)
                 Tab.PROFILE -> ProfileScreen(
                     modifier = modifier,
-                    themeMode = themeMode,
-                    onThemeChange = { themeMode = it },
+                    themeMode = mode,
+                    presetId = presetId,
+                    accentId = accentId,
+                    onModeChange = { mode = it; persist() },
+                    onPresetChange = { presetId = it; persist() },
+                    onAccentChange = { accentId = it; persist() },
                     heroes = content.heroes
                 )
             }

@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,8 +38,10 @@ import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.Hero
 import com.kuzey.mlbbzone.data.HeroRole
 import com.kuzey.mlbbzone.ui.theme.roleColor
-import androidx.compose.ui.graphics.Color
 
+/**
+ * Başlık ve filtreler grid'in içinde olduğu için kaydırınca onlarla birlikte orantılı şekilde yukarı kayar.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: List<String>) {
@@ -53,63 +56,68 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
         }
     }
 
-    Column(modifier) {
-        ScreenHeader(title = "Karakterler", subtitle = "${heroes.size} karakter")
-
-        LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp)
-        ) {
-            item {
-                PillChip(
-                    label = "Tümü",
-                    selected = selectedRole == null,
-                    onClick = { selectedRole = null }
-                )
-            }
-            items(HeroRole.entries) { role ->
-                PillChip(
-                    label = role.label,
-                    accent = roleColor(role),
-                    selected = selectedRole == role,
-                    onClick = { selectedRole = if (selectedRole == role) null else role }
-                )
-            }
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(4),
+        modifier = modifier,
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            ScreenHeader(title = "Karakterler", subtitle = "${heroes.size} karakter")
         }
 
-        LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
-        ) {
-            items(lanes) { lane ->
-                PillChip(
-                    label = lane,
-                    accent = laneColor(lane),
-                    selected = selectedLane == lane,
-                    onClick = { selectedLane = if (selectedLane == lane) null else lane }
-                )
-            }
-        }
-
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(4),
-            modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            if (heroes.isEmpty()) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    Text(
-                        "Bu filtrelere uygun karakter yok.",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 32.dp)
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                contentPadding = PaddingValues(vertical = 2.dp)
+            ) {
+                item {
+                    PillChip(
+                        label = "Tümü",
+                        selected = selectedRole == null,
+                        onClick = { selectedRole = null }
+                    )
+                }
+                items(HeroRole.entries) { role ->
+                    PillChip(
+                        label = role.label,
+                        accent = roleColor(role),
+                        selected = selectedRole == role,
+                        onClick = { selectedRole = if (selectedRole == role) null else role }
                     )
                 }
             }
-            items(heroes, key = { it.name }) { hero ->
-                HeroTile(hero = hero, onClick = { openHero = hero })
+        }
+
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                contentPadding = PaddingValues(vertical = 6.dp)
+            ) {
+                items(lanes) { lane ->
+                    PillChip(
+                        label = lane,
+                        accent = laneColor(lane),
+                        selected = selectedLane == lane,
+                        onClick = { selectedLane = if (selectedLane == lane) null else lane }
+                    )
+                }
             }
+        }
+
+        if (heroes.isEmpty()) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Text(
+                    "Bu filtrelere uygun karakter yok.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 32.dp)
+                )
+            }
+        }
+
+        items(heroes, key = { it.name }) { hero ->
+            HeroTile(hero = hero, onClick = { openHero = hero })
         }
     }
 
