@@ -6,10 +6,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -17,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
@@ -45,6 +47,22 @@ fun ScreenHeader(title: String, subtitle: String? = null) {
             )
         }
     }
+}
+
+/** Küçük, yuvarlak filtre çipi. Ekranlar arasında ortak kullanılır. */
+@Composable
+fun PillChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label, style = MaterialTheme.typography.labelMedium) },
+        modifier = Modifier.height(30.dp),
+        shape = RoundedCornerShape(50),
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+        )
+    )
 }
 
 /** Başlıklı, yuvarlak köşeli bilgi kutusu. */
@@ -78,13 +96,15 @@ fun RolePill(role: HeroRole) {
         fontWeight = FontWeight.SemiBold,
         color = tint,
         modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(tint.copy(alpha = 0.16f))
+            .background(tint.copy(alpha = 0.16f), RoundedCornerShape(50))
             .padding(horizontal = 10.dp, vertical = 4.dp)
     )
 }
 
-/** Kahraman/item görseli. Resim yoksa renkli gradyan içinde baş harf gösterir. */
+/**
+ * Kahraman/item görseli. Resim yoksa düz renkli zeminde baş harf gösterir.
+ * Gradyan ve ayrı clip kullanılmaz: kaydırmada kasmaya yol açıyordu.
+ */
 @Composable
 fun Artwork(
     imageUrl: String?,
@@ -96,12 +116,7 @@ fun Artwork(
     Box(
         modifier = Modifier
             .size(dimen)
-            .clip(shape)
-            .background(
-                Brush.linearGradient(
-                    listOf(tint.copy(alpha = 0.55f), tint.copy(alpha = 0.15f))
-                )
-            ),
+            .background(tint.copy(alpha = 0.3f), shape),
         contentAlignment = Alignment.Center
     ) {
         if (imageUrl != null) {
@@ -109,12 +124,12 @@ fun Artwork(
                 model = imageUrl,
                 contentDescription = name,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize().clip(shape)
             )
         } else {
             Text(
                 name.firstOrNull()?.toString() ?: "?",
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
             )
@@ -133,8 +148,7 @@ fun RingAvatar(
     Box(
         modifier = Modifier
             .size(dimen + 6.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary),
+            .background(MaterialTheme.colorScheme.primary, CircleShape),
         contentAlignment = Alignment.Center
     ) {
         Artwork(

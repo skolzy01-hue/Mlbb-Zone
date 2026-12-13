@@ -17,11 +17,8 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -48,17 +45,19 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
     var selectedLane by remember { mutableStateOf<String?>(null) }
     var openHero by remember { mutableStateOf<Hero?>(null) }
 
-    val heroes = allHeroes.filter { hero ->
-        (selectedRole == null || hero.role == selectedRole) &&
-            (selectedLane == null || selectedLane in hero.lanes)
+    val heroes = remember(allHeroes, selectedRole, selectedLane) {
+        allHeroes.filter { hero ->
+            (selectedRole == null || hero.role == selectedRole) &&
+                (selectedLane == null || selectedLane in hero.lanes)
+        }
     }
 
     Column(modifier) {
         ScreenHeader(title = "Karakterler", subtitle = "${heroes.size} karakter")
 
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp)
         ) {
             item {
                 PillChip(
@@ -77,8 +76,8 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
         }
 
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
         ) {
             items(lanes) { lane ->
                 PillChip(
@@ -120,20 +119,6 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
             HeroDetail(hero)
         }
     }
-}
-
-@Composable
-private fun PillChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = { Text(label) },
-        shape = RoundedCornerShape(50),
-        colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = MaterialTheme.colorScheme.primary,
-            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
-        )
-    )
 }
 
 @Composable

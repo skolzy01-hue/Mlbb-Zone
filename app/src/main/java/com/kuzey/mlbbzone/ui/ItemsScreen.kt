@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -38,9 +40,37 @@ import com.kuzey.mlbbzone.data.Item
 @Composable
 fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
     var openItem by remember { mutableStateOf<Item?>(null) }
+    var selectedCategory by remember { mutableStateOf<String?>(null) }
+
+    val categories = remember(allItems) { allItems.map { it.category }.distinct() }
+    val grouped = remember(allItems, selectedCategory) {
+        categories
+            .filter { selectedCategory == null || it == selectedCategory }
+            .map { cat -> cat to allItems.filter { it.category == cat } }
+    }
 
     Column(modifier) {
         ScreenHeader(title = "İtemler", subtitle = "${allItems.size} item")
+
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp)
+        ) {
+            item {
+                PillChip(
+                    label = "Tümü",
+                    selected = selectedCategory == null,
+                    onClick = { selectedCategory = null }
+                )
+            }
+            items(categories) { cat ->
+                PillChip(
+                    label = cat,
+                    selected = selectedCategory == cat,
+                    onClick = { selectedCategory = if (selectedCategory == cat) null else cat }
+                )
+            }
+        }
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
@@ -49,8 +79,19 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
             verticalArrangement = Arrangement.spacedBy(18.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            items(allItems, key = { it.name }) { item ->
-                ItemTile(item = item, onClick = { openItem = item })
+            grouped.forEach { (category, group) ->
+                item(key = "header-$category", span = { GridItemSpan(maxLineSpan) }) {
+                    Text(
+                        "$category (${group.size})",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+                items(group, key = { it.name }) { item ->
+                    ItemTile(item = item, onClick = { openItem = item })
+                }
             }
         }
     }
