@@ -154,28 +154,92 @@ object GameData {
     private fun item(name: String, category: String, effect: String) =
         Item(name, category, activeDesc = effect)
 
+    /** Ekran görüntüsünden girilen item: ikon assets/items altından, fiyat ve özellikler stats'a. */
+    private fun saldiri(
+        name: String,
+        icon: String,
+        price: Int,
+        stats: List<String>,
+        passive: String = "Eşsiz pasif yok",
+        active: String = "Aktif beceri yok"
+    ) = Item(
+        name = name,
+        category = "Saldırı",
+        imageUrl = "file:///android_asset/items/$icon.png",
+        activeDesc = active,
+        passiveDesc = passive,
+        stats = (listOf("Fiyat: $price altın") + stats).joinToString("\n")
+    )
+
     // Sadece ana itemler. Alt (bileşen) itemler ve ekran görüntüsünde net okunmayan açıklamalar çıkarıldı.
     val items: List<Item> = listOf(
-        // Saldırı
-        item("Kaotik Silah", "Saldırı", "Saldırı menzilini arttırır"),
-        item("Ulu Ejder Mızrağı", "Saldırı", "BS düşürme ve kritik"),
-        item("Atlantis Kargısı", "Saldırı", "Şifa etkilerini azaltır"),
-        item("Midas'ın Kılıcı", "Saldırı", "Az cana kalkan verir"),
-        item("Avcı Darbesi", "Saldırı", "Kısa süreliğine hızlandırır"),
-        item("Umutsuzluk Kılıcı", "Saldırı", "En yüksek fiziksel saldırı"),
-        item("Yedi Deniz'in Kılıcı", "Saldırı", "Suikastçı dostu"),
-        item("Fırtına", "Saldırı", "Hasar sektirir"),
-        item("Bitmeyen Savaş", "Saldırı", "Temel saldırı geliştirir"),
-        item("Vahşi Savaşçının Öfkesi", "Saldırı", "Kritik şansı ve kritik hasar"),
-        item("Haas'ın Pençeleri", "Saldırı", "Can çalma"),
-        item("Korkunç Silah", "Saldırı", "Yüksek fiziksel zırh delme"),
-        item("Fâni Zaman", "Saldırı", "Daha çok ulti"),
-        item("Gök Kıran", "Saldırı", "Son vuruşçu dostu"),
-        item("Kinci Balta", "Saldırı", "Sürekli hasar artışı"),
-        item("Doğa Rüzgârı", "Saldırı", "Fiziksel hasar bağışıklığı"),
-        item("Altın Asa", "Saldırı", "Gelişmiş saldırı etkileri"),
-        item("Bozulma Tırpanı", "Saldırı", "Vurmak yavaşlatır"),
-        item("Canavar Avcısı Kılıcı", "Saldırı", "Tank katili"),
+        // Saldırı (ekran görüntülerinden: fiyat, özellikler, aktif ve eşsiz pasifler)
+        saldiri("Kaotik Silah", "kaotik_silah", 2120,
+            listOf("+40 Fiziksel Saldırı", "+20% Saldırı Hızı"),
+            passive = "Eşsiz Pasif - Zırh Savar: Fiziksel Zırh Delmeyi 30% arttırır.\n\n" +
+                "Eşsiz Pasif - Kaotik Enerji: Temel Saldırı menzilini 12% arttırır ve bir hedefe vurmak 0.5 saniyeliğine 10% Hareket Hızı kazandırır."),
+        saldiri("Ulu Ejder Mızrağı", "ulu_ejder_mizragi", 2140,
+            listOf("+70 Fiziksel Saldırı", "+10% BS Düşürme", "+20% Kritik Şansı"),
+            passive = "Eşsiz Pasif - Yüce Savaşçı: Ulti kullanmak 7.5 saniyeliğine 30% Hareket Hızı kazandırır. Bu etkinin 15 saniye bekleme süresi vardır."),
+        saldiri("Atlantis Kargısı", "atlantis_kargisi", 2050,
+            listOf("+80 Fiziksel Saldırı", "+20% Saldırı Hızı"),
+            passive = "Eşsiz Pasif - Can Laneti: Hasar verilen hedefin üzerindeki mevcut Kalkan ve Can Yenileme etkilerini 3 saniyeliğine 60% seviyesine düşürür.\n\n" +
+                "Eşsiz Pasif - Ceza: Ekstra Canı seninkinden yüksek olan rakip kahramanlara verilen hasarı 8% arttırır."),
+        saldiri("Midas'ın Kılıcı", "midas_in_kilici", 2030,
+            listOf("+30 Fiziksel Saldırı", "+20% Saldırı Hızı", "+10% Can Çalma"),
+            passive = "Eşsiz Pasif - Ejder Pulu: Sahip olunan her 4 ekstra Fiziksel Saldırı, Hibrit Savunmayı 1 arttırır (50 ile sınırlıdır ve Ana Rolü Savaşçı olmayan kahramanlarda bu etki yarıya düşer)."),
+        saldiri("Avcı Darbesi", "avci_darbesi", 2010,
+            listOf("+80 Fiziksel Saldırı", "+10% BS Düşürme", "+15 Fiziksel Zırh Delme"),
+            passive = "Eşsiz Pasif - Süratli Yargı: Bir rakip kahramana veya orman canavarına art arda 5 defa hasar vermek ekstra 50% Hareket Hızı kazandırır. Hareket Hızı artışı 3 saniye içerisinde azalır ve bu etkinin 8 saniye bekleme süresi vardır."),
+        saldiri("Umutsuzluk Kılıcı", "umutsuzluk_kilici", 3010,
+            listOf("+160 Fiziksel Saldırı", "+5% Hareket Hızı"),
+            passive = "Eşsiz Pasif - Umutsuzluk: Canı %50 altındaki minyon olmayan rakiplere hasar vermek Fiziksel Saldırıyı 2 saniyeliğine %25 arttırır (hasar verilmeden önce etkili olur)."),
+        saldiri("Yedi Deniz'in Kılıcı", "yedi_deniz_in_kilici", 1950,
+            listOf("+70 Fiziksel Saldırı", "+250 Can", "+15 Fiziksel Zırh Delme"),
+            passive = "Eşsiz Pasif - Pusu: 5 saniye boyunca hasar alınmazsa veya verilmezse (minyonlar veya orman canavarları hariç) bir sonraki Temel Saldırı gelişerek ek 160 (+40% Toplam Fiziksel Saldırı) Fiziksel Hasar verir ve hedefi 1.5 saniyeliğine 40% yavaşlatır."),
+        saldiri("Fırtına", "firtina", 1880,
+            listOf("+35% Saldırı Hızı", "+20% Kritik Şansı", "+20 Hareket Hızı"),
+            passive = "Eşsiz Pasif - Tayfun: Her 5-2 saniyede bir (her Temel Saldırıda bu süre 0.2 saniye azalır), sonraki Temel Saldırı en fazla 3 rakip birime sekip 150-362 Büyü Hasarı verir (bu hasar kritik olabilir ve minyonlara 200% vurur)."),
+        saldiri("Bitmeyen Savaş", "bitmeyen_savas", 2330,
+            listOf("+60 Fiziksel Saldırı", "+250 Can", "+10% BS Düşürme", "+5% Hareket Hızı", "+5 Mana Yenileme"),
+            passive = "Eşsiz Pasif - İlahi Adalet: Bir beceri kullandıktan sonraki 3 saniye içinde yapılan ilk Temel Saldırı ekstra (60% Toplam Fiziksel Saldırı) Gerçek Hasar verir ve 80 (+40% Toplam Fiziksel Saldırı) Can yeniler…"),
+        saldiri("Vahşi Savaşçının Öfkesi", "vahsi_savascinin_ofkesi", 2390,
+            listOf("+60 Fiziksel Saldırı", "+25% Kritik Şansı", "+30% Kritik Hasar"),
+            passive = "Eşsiz Pasif - Mukadderat: Temel Saldırılar kritik vurduğunda, bu hasarın %12 kadarı ekstra Gerçek Hasar verir. (Rakibin üzerindeki hasar azaltma görmezden gelinir.)"),
+        saldiri("Haas'ın Pençeleri", "haas_in_penceleri", 2020,
+            listOf("+40 Fiziksel Saldırı", "+15% Saldırı Hızı", "+20% Kritik Şansı", "+20% Can Çalma"),
+            passive = "Eşsiz Pasif - Çılgınlık: Kritik hasar vermek 2 saniyeliğine %20 Saldırı Hızı kazandırır."),
+        saldiri("Korkunç Silah", "korkunc_silah", 2060,
+            listOf("+60 Fiziksel Saldırı"),
+            passive = "Eşsiz Pasif - Zırh Savar: Fiziksel Zırh Delmeyi 30% arttırır.\n\n" +
+                "Eşsiz Pasif - Delici: Rakibin sahip olduğu her Fiziksel Savunma, o rakibe saldırırken sahip olunan Fiziksel Zırh Delmeyi %0.1 arttırır. Bu etki %30 ile sınırlıdır."),
+        saldiri("Kış Tacı", "kis_taci", 1910,
+            listOf("+45 Uyarlanabilir Saldırı", "+400 Can", "+5% BS Düşürme"),
+            active = "Aktif Beceri - Dondur: Kahramanı 2 saniye boyunca dondurup hedef alınamaz yapar ve hasar bağışıklığı kazandırır (100 saniye bekleme süresi vardır). Donmuş hâldeyken hareket edilemez veya beceri kullanılamaz ancak kullanımda olan beceriler de kesintiye uğramaz."),
+        saldiri("Fâni Zaman", "fani_zaman", 2050,
+            listOf("+30 Uyarlanabilir Saldırı", "+600 Can", "+15% BS Düşürme"),
+            passive = "Eşsiz Pasif - Zaman Akıntısı: Kahraman öldürmek veya asist almak Ultinin mevcut bekleme süresini 30% azaltır."),
+        saldiri("Gök Kıran", "gok_kiran", 1500,
+            listOf("+60 Uyarlanabilir Saldırı", "+15 Hareket Hızı"),
+            passive = "Eşsiz Pasif - İdam: Hasar verilen rakip kahramanın Canı %4 değerinin altındaysa onu anında infaz eder. Her skor alındığında 10 İdam yükü kazanılır ve her ölümden sonra yüklerin %30 kadarı kaybedilir. Her İdam yükü, infaz etkisinin Can değeri eşiğini %0.1 arttırır. İdam yükü en fazla 80 olabilir."),
+        saldiri("Kinci Balta", "kinci_balta", 2100,
+            listOf("+35 Fiziksel Saldırı", "+400 Can", "+10% BS Düşürme", "+8% Hibrit Can Çalma"),
+            passive = "Eşsiz Pasif - Savaş Ruhu: Hasar vermek 4 saniye boyunca her saniye ekstra 12 Fiziksel Saldırı kazandırır (6 yükle sınırlıdır). Tam yüke ulaşıldığında verilen hasara oranla ekstra %10 Gerçek Hasar verir (rakibin üzerindeki hasar azaltmayı görmezden gelir)."),
+        saldiri("Doğa Rüzgârı", "doga_ruzgari", 1910,
+            listOf("+30 Fiziksel Saldırı", "+20% Saldırı Hızı", "+10% Can Çalma"),
+            active = "Aktif Beceri - Rüzgâr Ezgisi: 2 saniyeliğine tüm Fiziksel Hasarlara karşı bağışıklık kazandırır. (Ana Rolü Nişancı olmayan kahramanlarda bağışıklık süresi yarıya düşer.) Bu etkinin 90 saniye bekleme süresi vardır."),
+        saldiri("Altın Asa", "altin_asa", 2000,
+            listOf("+55 Fiziksel Saldırı", "+15% Saldırı Hızı"),
+            passive = "Eşsiz Pasif - Sürat: Sahip olunan her %1 Kritik Şansı, kahramana ekstra %1 Saldırı Hızı kazandırır.\n\n" +
+                "Eşsiz Pasif - Sonsuz Saldırı: Kritik olmayan her 2 Temel Saldırıdan sonraki ilk Temel Saldırı ekstra %80 Saldırı Hızı kazanır (Saldırı Hızı üst limiti %500 değerine yükseltilir) ve Saldırı Etkilerini fazladan 2 kez tetikler."),
+        saldiri("Bozulma Tırpanı", "bozulma_tirpani", 2050,
+            listOf("+30 Fiziksel Saldırı", "+5% Hareket Hızı", "+30% Saldırı Hızı"),
+            passive = "Eşsiz Pasif - Yozlaşım: Temel Saldırılar ekstra 80 Fiziksel Hasar kazanır ve hedefi 1.5 saniyeliğine %8 yavaşlatır (menzilli Temel Saldırılar için yarıya iner). Bu etki 5 yükle sınırlıdır.\n\n" +
+                "Eşsiz Pasif - Dürtü: Temel Saldırılar 3 saniyeliğine ekstra %6 Saldırı Hızı kazandırır. Bu etki 5 yüke kadar…"),
+        saldiri("Canavar Avcısı Kılıcı", "canavar_avcisi_kilici", 2180,
+            listOf("+35 Fiziksel Saldırı", "+20% Saldırı Hızı"),
+            passive = "Eşsiz Pasif - Kan İştahı: Temel Saldırılar hedefin Mevcut Canının %8 kadarı ekstra Fiziksel Hasar verir (minyonlara en fazla 60 hasar verir).\n\n" +
+                "Eşsiz Pasif - Yiyip Bitirme: Her Temel Saldırı 10(+4*Kahraman Seviyesi) Can yeniler. Bu etki minyonlar üzerinde yarıya düşer."),
 
         // Büyü
         item("Dilek Feneri", "Büyü", "Yüksek can antisi"),
@@ -190,7 +254,6 @@ object GameData {
         item("Kutsal Kristal", "Büyü", "Maksimum büyü gücü"),
         item("Adalet Kılıcı", "Büyü", "Büyü nüfuzu"),
         item("Kader Saati", "Büyü", "Büyü hasarlı, tanklar için"),
-        item("Kış Tacı", "Büyü", "Geçici dokunulmazlık"),
         item("Cennet Tüyü", "Büyü", "Büyü hasarlı temel saldırı"),
         item("Büyülü Tılsım", "Büyü", "Açıklama eklenecek"),
         item("Zarif Taş", "Büyü", "Açıklama eklenecek"),

@@ -23,5 +23,7 @@ data class Item(
     val category: String,
     val imageUrl: String? = null,
     val activeDesc: String = "Açıklama eklenecek",
-    val passiveDesc: String = "Açıklama eklenecek"
+    val passiveDesc: String = "Açıklama eklenecek",
+    /** Fiyat ve sabit özellikler, her satır ayrı. Boşsa kart gösterilmez. */
+    val stats: String = ""
 )
