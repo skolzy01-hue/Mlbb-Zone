@@ -185,5 +185,7 @@ private fun hintsFor(hero: Hero): List<String> = listOf(
     "İlk harf: ${hero.name.first().uppercaseChar()}",
     "Son harf: ${hero.name.last().uppercaseChar()}",
     "Rol: ${hero.role.label}",
-    "Koridor: ${hero.lanes.firstOrNull() ?: "bilinmiyor"}"
+    // Tek koridorlu karakterde koridor ipucu verilmez (zaten belli olur); onun yerine kelime sayısı gelir.
+    if (hero.lanes.size >= 2) "Koridorlar: ${hero.lanes.joinToString(", ")}"
+    else "Kelime sayısı: ${hero.name.trim().split(" ").size}"
 )
