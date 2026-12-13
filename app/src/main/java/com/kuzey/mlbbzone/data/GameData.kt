@@ -158,6 +158,33 @@ object GameData {
      * Ekran görüntüsünden girilen item. "Aktif" kartı: fiyat + statlar, varsa aktif beceri.
      * "Pasif" kartı: eşsiz pasifler. İkon assets/items altından okunur.
      */
+    /** Her cümlenin başına "·" koyar. Boş satırları korur. */
+    private fun bullets(text: String): String =
+        text.split("\n").joinToString("\n") { line ->
+            Regex("(?<=[.!?])\\s+").split(line.trim())
+                .filter { it.isNotBlank() }
+                .joinToString(" ") { "· $it" }
+        }
+
+    private fun gear(
+        name: String,
+        category: String,
+        icon: String,
+        price: Int,
+        stats: List<String>,
+        passive: String = "Eşsiz pasif yok",
+        active: String = ""
+    ): Item {
+        val statLines = "Fiyat: $price altın\n\n" + stats.joinToString("\n")
+        return Item(
+            name = name,
+            category = category,
+            imageUrl = "file:///android_asset/items/$icon.png",
+            activeDesc = if (active.isEmpty()) statLines else "$statLines\n\n${bullets(active)}",
+            passiveDesc = bullets(passive)
+        )
+    }
+
     private fun saldiri(
         name: String,
         icon: String,
@@ -165,16 +192,16 @@ object GameData {
         stats: List<String>,
         passive: String = "Eşsiz pasif yok",
         active: String = ""
-    ): Item {
-        val statLines = (listOf("Fiyat: $price altın") + stats).joinToString("\n")
-        return Item(
-            name = name,
-            category = "Saldırı",
-            imageUrl = "file:///android_asset/items/$icon.png",
-            activeDesc = if (active.isEmpty()) statLines else "$statLines\n\n$active",
-            passiveDesc = passive
-        )
-    }
+    ) = gear(name, "Saldırı", icon, price, stats, passive, active)
+
+    private fun buyu(
+        name: String,
+        icon: String,
+        price: Int,
+        stats: List<String>,
+        passive: String = "Eşsiz pasif yok",
+        active: String = ""
+    ) = gear(name, "Büyü", icon, price, stats, passive, active)
 
     // Sadece ana itemler. Alt (bileşen) itemler ve ekran görüntüsünde net okunmayan açıklamalar çıkarıldı.
     val items: List<Item> = listOf(
@@ -248,20 +275,48 @@ object GameData {
                 "Eşsiz Pasif - Yiyip Bitirme: Her Temel Saldırı 10(+4*Kahraman Seviyesi) Can yeniler. Bu etki minyonlar üzerinde yarıya düşer."),
 
         // Büyü
-        item("Dilek Feneri", "Büyü", "Yüksek can antisi"),
-        item("Vaha Matarası", "Büyü", "Takımdakileri korur"),
-        item("Akıllı Asa", "Büyü", "Büyü direnci azaltır"),
-        item("Yıldırım Copu", "Büyü", "Beceriler alan hasarı verir"),
-        item("Kan Kanatları", "Büyü", "Hızlandırıcı kalkan verir"),
-        item("Starlium Tırpanı", "Büyü", "Temel saldırı geliştirir"),
-        item("Parlayan Asa", "Büyü", "Şifa etkilerini azaltır"),
-        item("Buz Kraliçesinin Değneği", "Büyü", "Beceriler yavaşlatır"),
-        item("Konsantre Enerji", "Büyü", "Sürekli hasar artışı"),
-        item("Kutsal Kristal", "Büyü", "Maksimum büyü gücü"),
-        item("Adalet Kılıcı", "Büyü", "Büyü nüfuzu"),
-        item("Kader Saati", "Büyü", "Büyü hasarlı, tanklar için"),
-        item("Cennet Tüyü", "Büyü", "Büyü hasarlı temel saldırı"),
-        item("Büyülü Tılsım", "Büyü", "Açıklama eklenecek"),
+        buyu("Dilek Feneri", "dilek_feneri", 2250,
+            listOf("+75 Büyü Gücü", "+400 Mana", "+10% BS Düşürme"),
+            passive = "Eşsiz Pasif - Kelebek Tanrıçası: Bir rakip kahramana her 900 Büyü Hasarı verildiğinde (rakibin üzerindeki hasar azaltma görmezden gelinir) bir Kelebek Tanrıçası saldırıya geçer ve hedefin Mevcut Canının 8% kadarı Büyü Hasarı verir."),
+        buyu("Vaha Matarası", "vaha_matarasi", 1850,
+            listOf("+60 Büyü Gücü", "+300 Can", "+10% BS Düşürme", "Eşsiz Özellik: +12% Şifa Etkisi"),
+            passive = "Eşsiz Pasif - Kutsama: Can basılan veya kalkan verilen bir dost kahramanın Canı 35% altındaysa veya 3 saniye içerisinde 35% altına düşerse o dost kahraman 3 saniyeliğine (100*Kahraman Seviyesi) kalkan kazanır. Bu etki tetiklendiğinde, kullanıcının becerilerinin bekleme…"),
+        buyu("Akıllı Asa", "akilli_asa", 2000,
+            listOf("+75 Büyü Gücü", "+5% Hareket Hızı", "Eşsiz Özellik: +10 Büyü Nüfuzu"),
+            passive = "Eşsiz Pasif - Büyü: Büyü Hasarı verilen rakibin Büyü Direncini 2 saniyeliğine 2.5(+0.5*Kahraman Seviyesi) azaltır. Bu etki 3 yükle sınırlıdır."),
+        buyu("Yıldırım Copu", "yildirim_copu", 2250,
+            listOf("+75 Büyü Gücü", "+400 Mana", "+10% BS Düşürme"),
+            passive = "Eşsiz Pasif - Yankı: Her 6 saniyede bir yapılan beceri kullanımı yankılanarak menzildeki tüm rakiplere ekstra 255 (+85% Toplam Büyü Gücü) Büyü Hasarı verir."),
+        buyu("Kan Kanatları", "kan_kanatlari", 2100,
+            listOf("+90 Büyü Gücü"),
+            passive = "Eşsiz Pasif - Muhafız: 800 (+100% Toplam Büyü Gücü) kalkan kazandırır ve bu kalkan hasar aldıktan 20 saniye sonra kendini yeniler. Kalkan kırılmadığı sürece 30 Hareket Hızı, kırıldıktan sonra ise 1 saniyeliğine 150 Hareket Hızı kazandırır."),
+        buyu("Starlium Tırpanı", "starlium_tirpani", 2120,
+            listOf("+75 Büyü Gücü", "+10% BS Düşürme", "+8% Hibrit Can Çalma", "+6 Mana Yenileme"),
+            passive = "Eşsiz Pasif - Kriz: Bir beceri kullandıktan sonraki 3 saniye içinde yapılan ilk Temel Saldırı ekstra 90 (+60% Toplam Büyü Gücü) Gerçek Hasar verir ve hedefin Hareket Hızını 1.5 saniyeliğine 15% azaltır (Bekleme Süresi: 1.5 saniye)."),
+        buyu("Parlayan Asa", "parlayan_asa", 2050,
+            listOf("+60 Büyü Gücü", "+300 Can", "+5% Hareket Hızı"),
+            passive = "Eşsiz Pasif - Yakma: Büyü Hasarı vermek hedefleri 3 saniye boyunca yakar ve aynı zamanda her saniye hedefin Maksimum Canının 1% kadarı ekstra Büyü Hasarı verir.\nEşsiz Pasif - Can Laneti: Hasar verilen hedefin üzerindeki mevcut Kalkan ve Can Yenileme etkilerini 3…"),
+        buyu("Buz Kraliçesinin Değneği", "buz_kralicesinin_degnegi", 2040,
+            listOf("+60 Büyü Gücü", "+10% Beceri Can Çalması", "+300 Can", "+7% Hareket Hızı"),
+            passive = "Eşsiz Pasif - Buz Bağı: Bir rakip kahramana becerilerle vurmak onu 2 saniyeliğine 10% yavaşlatır (3 yükle sınırlıdır). Bu etkinin 0.4 saniye bekleme süresi vardır."),
+        buyu("Konsantre Enerji", "konsantre_enerji", 2020,
+            listOf("+75 Büyü Gücü", "+400 Can", "Eşsiz Özellik: +20% Hibrit Can Çalma"),
+            passive = "Eşsiz Pasif - Öfkeli Dolum: Büyü Hasarı verdikten sonra Büyü Gücünü 5 arttırır (bu etki 6 yüke kadar birikebilir ve her saniye 0.4 yük kazanılır). Tam yüke ulaşıldığında kahramanın Büyü Hasarını 5 saniyeliğine 12% arttırır."),
+        buyu("Kutsal Kristal", "kutsal_kristal", 3000,
+            listOf("+165 Büyü Gücü"),
+            passive = "Eşsiz Pasif - Gizem: Ekstra 21-35% Büyü Gücü kazandırır (seviyeyle orantılıdır)."),
+        buyu("Adalet Kılıcı", "adalet_kilici", 1970,
+            listOf("+60 Büyü Gücü", "Eşsiz Özellik: +40% Büyü Nüfuzu"),
+            passive = "Eşsiz Pasif - Büyü Bozucu: Rakibin sahip olduğu her Büyü Direnci, o rakibe saldırırken sahip olunan Büyü Nüfuzunu 0.1% arttırır. Bu etki 20% ile sınırlıdır."),
+        buyu("Kader Saati", "kader_saati", 2030,
+            listOf("+45 Büyü Gücü", "+400 Can", "+400 Mana", "+10% BS Düşürme"),
+            passive = "Eşsiz Pasif - Kader: Rakip kahramanlara Büyü Hasarı vermek 5 saniyeliğine 4.5(+0.5*Kahraman Seviyesi) Hibrit Savunma kazandırır. (Bu etki 6 yüke kadar birikebilir ve her 0.4 saniyede 1 yük kazanılır.)\nEşsiz Pasif - Hediye: Can 50% altına düştüğünde sonraki 3 saniye içerisinde 15% Can yeniler. Mana 50% altına düştüğünde sonraki 3 saniye içerisinde 15% Mana yeniler. Bekleme süresi: 60 saniye."),
+        buyu("Cennet Tüyü", "cennet_tuyu", 2030,
+            listOf("+60 Büyü Gücü", "+20% Saldırı Hızı", "+10% Can Çalma", "+5% BS Düşürme"),
+            passive = "Eşsiz Pasif - Çarpma: Her Temel Saldırı ekstra 50 (+30% Toplam Büyü Gücü) Büyü Hasarı verir.\nEşsiz Pasif - Dürtü: Temel Saldırılar 3 saniyeliğine ekstra 6% Saldırı Hızı kazandırır. Bu etki 5 yüke kadar birikebilir."),
+        buyu("Büyülü Tılsım", "buyulu_tilsim", 2070,
+            listOf("+75 Büyü Gücü", "+300 Can", "+15% BS Düşürme"),
+            passive = "Eşsiz Pasif - Mana Baharı: Her 10 saniyede bir Maksimum Mana'nın 15% kadarını yeniler.\nEşsiz Pasif - Büyü Ustalığı: Maksimum Bekleme Süresi Düşürme limitini 5% arttırır."),
         item("Zarif Taş", "Büyü", "Açıklama eklenecek"),
 
         // Savunma
