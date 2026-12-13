@@ -5,19 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Shield
@@ -34,12 +29,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
 import com.kuzey.mlbbzone.data.DataRepository
+import com.kuzey.mlbbzone.ui.ChatAndGamesScreen
 import com.kuzey.mlbbzone.ui.HeroesScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
 import com.kuzey.mlbbzone.ui.LoginScreen
@@ -58,7 +53,7 @@ class MainActivity : ComponentActivity() {
 private enum class Tab(val title: String, val selected: ImageVector, val unselected: ImageVector) {
     HEROES("Karakterler", Icons.Filled.Shield, Icons.Outlined.Shield),
     ITEMS("İtemler", Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
-    SOCIAL("Sosyal", Icons.Filled.Groups, Icons.Outlined.Groups),
+    CHAT("Sohbet", Icons.Filled.Forum, Icons.Outlined.Forum),
     PROFILE("Profil", Icons.Filled.Person, Icons.Outlined.Person)
 }
 
@@ -109,30 +104,12 @@ private fun App() {
             when (tab) {
                 Tab.HEROES -> HeroesScreen(modifier, content.heroes, content.lanes)
                 Tab.ITEMS -> ItemsScreen(modifier, content.items)
-                Tab.SOCIAL -> Column(
-                    modifier,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Groups,
-                        contentDescription = null,
-                        modifier = Modifier.size(56.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    Text("Sosyal bölüm yakında", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "Haftalık 5v5 ve sıralama burada olacak.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                }
+                Tab.CHAT -> ChatAndGamesScreen(modifier, content.heroes)
                 Tab.PROFILE -> ProfileScreen(
                     modifier = modifier,
                     themeMode = themeMode,
-                    onThemeChange = { themeMode = it }
+                    onThemeChange = { themeMode = it },
+                    heroes = content.heroes
                 )
             }
         }
