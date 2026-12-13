@@ -1,5 +1,6 @@
 package com.kuzey.mlbbzone.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,8 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -84,6 +87,7 @@ fun ProfileScreen(
     var pickingSlot by remember { mutableStateOf<Int?>(null) }
     var pickingAvatar by remember { mutableStateOf(false) }
     var pickingTheme by remember { mutableStateOf(false) }
+    var showTerms by remember { mutableStateOf(false) }
 
     fun update(newProfile: Profile) {
         profile = newProfile
@@ -103,8 +107,26 @@ fun ProfileScreen(
     val preset = presetById(presetId)
     val accent = accentById(accentId)
 
+    if (showTerms) {
+        BackHandler { showTerms = false }
+        TermsScreen(modifier = modifier, onBack = { showTerms = false })
+        return
+    }
+
     Column(modifier.verticalScroll(rememberScrollState())) {
-        ScreenHeader(title = "Profil")
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(Modifier.weight(1f)) { ScreenHeader(title = "Profil") }
+            IconButton(onClick = { showTerms = true }) {
+                Icon(
+                    Icons.Outlined.HelpOutline,
+                    contentDescription = "Oyun içi terimler",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
 
         Column(
             modifier = Modifier.padding(horizontal = 20.dp),
