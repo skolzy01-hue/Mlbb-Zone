@@ -17,9 +17,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
@@ -113,10 +115,13 @@ fun Artwork(
     dimen: Dp,
     shape: Shape
 ) {
+    val brush = remember(tint) {
+        Brush.linearGradient(listOf(tint.copy(alpha = 0.7f), tint.copy(alpha = 0.25f)))
+    }
     Box(
         modifier = Modifier
             .size(dimen)
-            .background(tint.copy(alpha = 0.3f), shape),
+            .background(brush, shape),
         contentAlignment = Alignment.Center
     ) {
         if (imageUrl != null) {

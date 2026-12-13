@@ -212,9 +212,7 @@ object GameData {
         item("Efsunlu Bot", "Hareket", "Büyü nüfuzu"),
         item("Sihirli Bot", "Hareket", "BS düşürme"),
         item("Direnç Botu", "Hareket", "Kontrol süresini kısaltır"),
-        item("Savaşçı Botu", "Hareket", "Birikebilir fiziksel savunma"),
-        item("Anti Fırlatıcı", "Hareket", "Açıklama eklenecek"),
-        item("Fırlatıcı İksiri", "Hareket", "Açıklama eklenecek")
+        item("Savaşçı Botu", "Hareket", "Birikebilir fiziksel savunma")
     )
 
     val allLanes: List<String> = listOf("Altın", "EXP", "Orta", "Orman", "Dolaşım")

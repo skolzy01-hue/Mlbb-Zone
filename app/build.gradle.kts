@@ -35,7 +35,15 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Debug build Compose'u çok yavaşlatıyor. Release: optimize + küçültülmüş.
+            // Aynı debug anahtarıyla imzalanır ki Firebase SHA-1 değişmesin.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 

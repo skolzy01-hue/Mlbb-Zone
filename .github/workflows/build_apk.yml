@@ -24,8 +24,8 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon
 
       - name: Print debug SHA-1 (Firebase için)
         run: gradle signingReport --no-daemon | grep -E "SHA1|SHA-256|Variant" || true
@@ -33,5 +33,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: mlbb-zone-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: mlbb-zone-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
