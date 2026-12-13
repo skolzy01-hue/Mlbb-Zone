@@ -32,7 +32,7 @@ import com.kuzey.mlbbzone.ui.theme.roleColor
 /** Her tahmin hakkı için puan. 1. tahmin 10 puan, 7. tahmin 0 puan. */
 private val POINTS = listOf(10, 8, 6, 4, 2, 1, 0)
 private const val MAX_GUESSES = 7
-private const val MAX_HINTS = 6
+private const val MAX_HINTS = 5
 
 /** Karakter tahmin oyunu. İpuçları her yanlış tahminde bir tane açılır. */
 @Composable
@@ -55,7 +55,7 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
 
     val roundOver = solved || wrong.size >= MAX_GUESSES
     val hints = hintsFor(current)
-    val shownHints = minOf(1 + wrong.size, MAX_HINTS)
+    val shownHints = minOf(wrong.size, MAX_HINTS)
     val suggestions = remember(input, heroes) {
         val q = input.trim()
         if (q.isEmpty()) emptyList() else heroes.filter { it.name.startsWith(q, ignoreCase = true) }.take(8)
@@ -112,6 +112,9 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("İpuçları", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                if (shownHints == 0) {
+                    Text("Yanlış tahminlerden sonra ipuçları açılacak.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 hints.take(shownHints).forEachIndexed { i, hint ->
                     Text("${i + 1}. $hint", style = MaterialTheme.typography.bodyMedium)
                 }
@@ -178,10 +181,9 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
 }
 
 private fun hintsFor(hero: Hero): List<String> = listOf(
-    "Rol: ${hero.role.label}",
-    "Oynandığı koridor sayısı: ${hero.lanes.size}",
     "İsim ${hero.name.length} karakter",
     "İlk harf: ${hero.name.first().uppercaseChar()}",
     "Son harf: ${hero.name.last().uppercaseChar()}",
-    "Koridorlardan biri: ${hero.lanes.firstOrNull() ?: "bilinmiyor"}"
+    "Rol: ${hero.role.label}",
+    "Koridor: ${hero.lanes.firstOrNull() ?: "bilinmiyor"}"
 )

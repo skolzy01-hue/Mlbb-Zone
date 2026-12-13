@@ -2,20 +2,29 @@ package com.kuzey.mlbbzone.data
 
 import android.content.Context
 
-/** Kullanıcının profil bilgileri. Şimdilik bu cihazda saklanır; sohbet sunucusu gelince hesaba taşınacak. */
+/**
+ * Kullanıcının profil bilgileri. Şimdilik bu cihazda saklanır; sohbet sunucusu gelince hesaba taşınacak.
+ * heroSlots: 3 ana karakter kutusu (boş olabilir).
+ */
 data class Profile(
     val nickname: String = "",
-    val mainHero: String? = null
+    val heroSlots: List<String?> = listOf(null, null, null)
 )
 
 object ProfileStore {
     private const val PREFS = "mlbb_profile"
+    const val SLOT_COUNT = 3
 
     fun load(context: Context): Profile = try {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        // Eski sürümde tek ana karakter "mainHero" anahtarında tutuluyordu.
+        val legacy = prefs.getString("mainHero", null)
+        val slots = (0 until SLOT_COUNT).map { i ->
+            prefs.getString("hero$i", null)?.takeIf { it.isNotBlank() } ?: if (i == 0) legacy else null
+        }
         Profile(
             nickname = prefs.getString("nickname", "") ?: "",
-            mainHero = prefs.getString("mainHero", null)
+            heroSlots = slots
         )
     } catch (e: Exception) {
         Profile()
@@ -23,10 +32,12 @@ object ProfileStore {
 
     fun save(context: Context, profile: Profile) {
         try {
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putString("nickname", profile.nickname)
-                .putString("mainHero", profile.mainHero)
-                .apply()
+            for (i in 0 until SLOT_COUNT) {
+                editor.putString("hero$i", profile.heroSlots.getOrNull(i) ?: "")
+            }
+            editor.apply()
         } catch (_: Exception) {
             // Kayıt başarısız olursa uygulama yine çalışır.
         }

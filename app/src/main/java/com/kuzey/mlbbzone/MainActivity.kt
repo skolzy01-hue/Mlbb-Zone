@@ -12,10 +12,12 @@ import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -31,13 +33,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
 import com.kuzey.mlbbzone.data.DataRepository
-import com.kuzey.mlbbzone.ui.ChatAndGamesScreen
+import com.kuzey.mlbbzone.ui.ChatScreen
 import com.kuzey.mlbbzone.ui.HeroesScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
 import com.kuzey.mlbbzone.ui.LoginScreen
+import com.kuzey.mlbbzone.ui.MiniGamesScreen
 import com.kuzey.mlbbzone.ui.ProfileScreen
 import com.kuzey.mlbbzone.ui.ThemeMode
 import com.kuzey.mlbbzone.ui.theme.MlbbTheme
@@ -54,6 +56,7 @@ private enum class Tab(val title: String, val selected: ImageVector, val unselec
     HEROES("Karakterler", Icons.Filled.Shield, Icons.Outlined.Shield),
     ITEMS("İtemler", Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
     CHAT("Sohbet", Icons.Filled.Forum, Icons.Outlined.Forum),
+    GAMES("Oyunlar", Icons.Filled.SportsEsports, Icons.Outlined.SportsEsports),
     PROFILE("Profil", Icons.Filled.Person, Icons.Outlined.Person)
 }
 
@@ -104,7 +107,8 @@ private fun App() {
             when (tab) {
                 Tab.HEROES -> HeroesScreen(modifier, content.heroes, content.lanes)
                 Tab.ITEMS -> ItemsScreen(modifier, content.items)
-                Tab.CHAT -> ChatAndGamesScreen(modifier, content.heroes)
+                Tab.CHAT -> ChatScreen(modifier)
+                Tab.GAMES -> MiniGamesScreen(modifier, content.heroes)
                 Tab.PROFILE -> ProfileScreen(
                     modifier = modifier,
                     themeMode = themeMode,
