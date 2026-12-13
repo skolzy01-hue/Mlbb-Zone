@@ -30,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,7 +81,6 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
                 items(HeroRole.entries) { role ->
                     PillChip(
                         label = role.label,
-                        accent = roleColor(role),
                         selected = selectedRole == role,
                         onClick = { selectedRole = if (selectedRole == role) null else role }
                     )
@@ -98,7 +96,6 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
                 items(lanes) { lane ->
                     PillChip(
                         label = lane,
-                        accent = laneColor(lane),
                         selected = selectedLane == lane,
                         onClick = { selectedLane = if (selectedLane == lane) null else lane }
                     )
@@ -193,14 +190,4 @@ private fun HeroDetail(hero: Hero) {
         SectionCard(title = "Pasif Özellik", body = hero.passive)
         SectionCard(title = "Yetenekler", body = hero.skills)
     }
-}
-
-/** Her koridorun kendi rengi (çipler). */
-private fun laneColor(lane: String): Color = when (lane) {
-    "Altın" -> Color(0xFFFFC107)
-    "EXP" -> Color(0xFFFF7043)
-    "Orta" -> Color(0xFF42A5F5)
-    "Orman" -> Color(0xFF66BB6A)
-    "Dolaşım" -> Color(0xFF26C6DA)
-    else -> Color(0xFFB0B0B0)
 }

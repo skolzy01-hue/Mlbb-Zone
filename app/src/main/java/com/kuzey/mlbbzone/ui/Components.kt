@@ -38,7 +38,7 @@ fun ScreenHeader(title: String, subtitle: String? = null) {
     Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp)) {
         Text(
             title,
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.ExtraBold
         )
         if (subtitle != null) {
@@ -51,17 +51,19 @@ fun ScreenHeader(title: String, subtitle: String? = null) {
     }
 }
 
-/** Küçük, yuvarlak filtre çipi. Ekranlar arasında ortak kullanılır. */
+/**
+ * Küçük, yuvarlak filtre çipi. Ekranlar arasında ortak kullanılır.
+ * Seçili değilken tek tip nötr renkte; renk yalnızca seçili durumda tema vurgusundan gelir.
+ */
 @Composable
-fun PillChip(label: String, selected: Boolean, onClick: () -> Unit, accent: Color? = null) {
+fun PillChip(label: String, selected: Boolean, onClick: () -> Unit) {
     FilterChip(
         selected = selected,
         onClick = onClick,
         label = {
             Text(
                 label,
-                style = MaterialTheme.typography.labelMedium,
-                color = if (!selected && accent != null) accent else Color.Unspecified
+                style = MaterialTheme.typography.labelMedium
             )
         },
         modifier = Modifier.height(30.dp),

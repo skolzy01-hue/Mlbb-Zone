@@ -79,7 +79,6 @@ fun ItemsScreen(modifier: Modifier = Modifier, allItems: List<Item>) {
                 items(categories) { cat ->
                     PillChip(
                         label = cat,
-                        accent = categoryColor(cat),
                         selected = selectedCategory == cat,
                         onClick = { selectedCategory = if (selectedCategory == cat) null else cat }
                     )
