@@ -20,9 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,9 +42,25 @@ import com.kuzey.mlbbzone.ui.theme.roleColor
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: List<String>) {
+    var openHero by remember { mutableStateOf<Hero?>(null) }
+    val open = openHero
+    if (open != null) {
+        HeroPage(hero = open, modifier = modifier, onBack = { openHero = null })
+    } else {
+        HeroList(modifier = modifier, allHeroes = allHeroes, lanes = lanes, onOpen = { openHero = it })
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HeroList(
+    modifier: Modifier,
+    allHeroes: List<Hero>,
+    lanes: List<String>,
+    onOpen: (Hero) -> Unit
+) {
     var selectedRole by remember { mutableStateOf<HeroRole?>(null) }
     var selectedLane by remember { mutableStateOf<String?>(null) }
-    var openHero by remember { mutableStateOf<Hero?>(null) }
 
     val heroes = remember(allHeroes, selectedRole, selectedLane) {
         allHeroes.filter { hero ->
@@ -114,17 +128,7 @@ fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: Li
         }
 
         items(heroes, key = { it.name }) { hero ->
-            HeroTile(hero = hero, onClick = { openHero = hero })
-        }
-    }
-
-    openHero?.let { hero ->
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(
-            onDismissRequest = { openHero = null },
-            sheetState = sheetState
-        ) {
-            HeroDetail(hero)
+            HeroTile(hero = hero, onClick = { onOpen(hero) })
         }
     }
 }
@@ -152,50 +156,5 @@ private fun HeroTile(hero: Hero, onClick: () -> Unit) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth()
         )
-    }
-}
-
-@Composable
-private fun HeroDetail(hero: Hero) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            RingAvatar(
-                imageUrl = hero.imageUrl,
-                name = hero.name,
-                tint = roleColor(hero.role),
-                dimen = 96.dp
-            )
-            Spacer(Modifier.width(16.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    hero.name,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.ExtraBold
-                )
-                RolePill(hero.role)
-                Text(
-                    hero.lanes.joinToString(" • "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        Spacer(Modifier.height(4.dp))
-        SectionCard(title = "Pasif Özellik", body = hero.passive)
-        SectionCard(title = "Yetenekler", body = hero.skills)
-        hero.build?.let { build ->
-            SectionCard(
-                title = "Önerilen Dizilim",
-                body = build.items.joinToString("\n") { "· $it" }
-            )
-            SectionCard(title = "Önerilen Amblem", body = build.emblem)
-            SectionCard(title = "Önerilen Savaş Büyüsü", body = build.battleSpell)
-        }
     }
 }
