@@ -5,8 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -29,28 +32,31 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.kuzey.mlbbzone.data.FriendItem
+import com.kuzey.mlbbzone.data.FriendProfile
 import com.kuzey.mlbbzone.data.FriendRequest
 import com.kuzey.mlbbzone.data.FriendUser
 import com.kuzey.mlbbzone.data.FriendsRepository
+import com.kuzey.mlbbzone.data.Hero
 import kotlinx.coroutines.launch
 
 /**
  * Profil ekranındaki arkadaşlık bölümü: kod ile ekleme, istekler (kutucukta, tik/çarpı), arkadaş listesi.
- * Arkadaş kodu profil kartında gösterilir (ProfileScreen).
+ * Her arkadaş kendi kutusunda: solda profil fotoğrafı, sağında adı. Dokununca profil kartı açılır.
  */
 @Composable
-fun FriendsSection(modifier: Modifier = Modifier) {
+fun FriendsSection(modifier: Modifier = Modifier, heroes: List<Hero>) {
     val scope = rememberCoroutineScope()
 
     var incoming by remember { mutableStateOf<List<FriendRequest>>(emptyList()) }
-    var friends by remember { mutableStateOf<List<FriendItem>>(emptyList()) }
+    var friends by remember { mutableStateOf<List<FriendProfile>>(emptyList()) }
     var query by remember { mutableStateOf("") }
     var found by remember { mutableStateOf<FriendUser?>(null) }
     var message by remember { mutableStateOf("") }
     var showRequests by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf<FriendProfile?>(null) }
 
     fun reload() {
         scope.launch {
@@ -153,6 +159,7 @@ fun FriendsSection(modifier: Modifier = Modifier) {
             }
         }
 
+        // Arkadaşlarım: dış kutu, her arkadaş için ayrı (farklı renkte) kutucuk
         FriendCard {
             Text(
                 "Arkadaşlarım (${friends.size})",
@@ -164,14 +171,36 @@ fun FriendsSection(modifier: Modifier = Modifier) {
                 Text("Henüz arkadaşın yok.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             friends.forEach { friend ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(friend.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    TextButton(onClick = {
-                        scope.launch {
-                            FriendsRepository.remove(friend.uid).onFailure { message = it.message ?: "Çıkarılamadı" }
-                            reload()
-                        }
-                    }) { Text("Çıkar") }
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { selected = friend },
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RingAvatar(
+                            imageUrl = friendImage(friend, heroes),
+                            name = friend.name,
+                            tint = MaterialTheme.colorScheme.primary,
+                            dimen = 40.dp
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            friend.name,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(onClick = {
+                            scope.launch {
+                                FriendsRepository.remove(friend.uid).onFailure { message = it.message ?: "Çıkarılamadı" }
+                                reload()
+                            }
+                        }) { Text("Çıkar") }
+                    }
                 }
             }
         }
@@ -220,6 +249,77 @@ fun FriendsSection(modifier: Modifier = Modifier) {
             }
         )
     }
+
+    selected?.let { friend ->
+        FriendProfileDialog(friend = friend, heroes = heroes, onDismiss = { selected = null })
+    }
+}
+
+/** Arkadaşın profil kartı: fotoğraf, ad, ana karakterler ve Spotify bağlantısı. */
+@Composable
+private fun FriendProfileDialog(friend: FriendProfile, heroes: List<Hero>, onDismiss: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    val slotHeroes = friend.heroSlots.mapNotNull { name -> heroes.firstOrNull { it.name == name } }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = null,
+        text = {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                RingAvatar(
+                    imageUrl = friendImage(friend, heroes),
+                    name = friend.name,
+                    tint = MaterialTheme.colorScheme.primary,
+                    dimen = 80.dp
+                )
+                Text(friend.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+                Text(
+                    "Ana karakterler",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (slotHeroes.isEmpty()) {
+                        Text("Seçilmemiş", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    slotHeroes.forEach { hero ->
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            RingAvatar(
+                                imageUrl = hero.imageUrl,
+                                name = hero.name,
+                                tint = MaterialTheme.colorScheme.primary,
+                                dimen = 44.dp
+                            )
+                            Text(hero.name, style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+                if (friend.spotifyUrl.isNotBlank()) {
+                    TextButton(onClick = { uriHandler.openUri(friend.spotifyUrl) }) {
+                        Text("Spotify bağlantısı")
+                    }
+                } else {
+                    Text(
+                        "Spotify bağlantısı yok",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Kapat") }
+        }
+    )
+}
+
+/** Profil fotoğrafı: önce Spotify fotoğrafı, yoksa profil karakteri. */
+private fun friendImage(friend: FriendProfile, heroes: List<Hero>): String? {
+    if (friend.spotifyPhoto.isNotBlank()) return friend.spotifyPhoto
+    return heroes.firstOrNull { it.name == friend.avatarHero }?.imageUrl
 }
 
 @Composable

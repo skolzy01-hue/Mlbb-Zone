@@ -26,6 +26,8 @@ import android.content.ClipboardManager
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import com.kuzey.mlbbzone.data.FriendsRepository
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -98,11 +100,19 @@ fun ProfileScreen(
     var showTerms by remember { mutableStateOf(false) }
     var myCode by remember { mutableStateOf<String?>(null) }
     var editingNickname by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { FriendsRepository.ensureUser().onSuccess { myCode = it } }
+    var showSpotify by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) {
+        FriendsRepository.ensureUser().onSuccess {
+            myCode = it
+            FriendsRepository.syncProfile(profile)
+        }
+    }
 
     fun update(newProfile: Profile) {
         profile = newProfile
         ProfileStore.save(context, newProfile)
+        scope.launch { FriendsRepository.syncProfile(newProfile) }
     }
 
     fun setSlot(slot: Int, name: String?) {
@@ -121,6 +131,21 @@ fun ProfileScreen(
     if (showTerms) {
         BackHandler { showTerms = false }
         TermsScreen(modifier = modifier, onBack = { showTerms = false })
+        return
+    }
+
+    if (showSpotify) {
+        BackHandler { showSpotify = false }
+        SpotifyScreen(
+            modifier = modifier,
+            currentUrl = profile.spotifyUrl,
+            currentPhoto = profile.spotifyPhoto,
+            onSave = { url, photo ->
+                update(profile.copy(spotifyUrl = url, spotifyPhoto = photo))
+                showSpotify = false
+            },
+            onBack = { showSpotify = false }
+        )
         return
     }
 
@@ -255,7 +280,7 @@ fun ProfileScreen(
             ) { Text("Çıkış yap", color = MaterialTheme.colorScheme.error) }
 
             // Arkadaşlık: arkadaş ekle, istekler, arkadaşlarım
-            FriendsSection()
+            FriendsSection(heroes = heroes)
 
             // Ana karakterler: küçük, yan yana üç kutu
             Surface(
@@ -358,9 +383,20 @@ fun ProfileScreen(
                 tonalElevation = 1.dp
             ) {
                 Column(Modifier.padding(vertical = 8.dp)) {
-                    ComingSoonRow("Spotify bağlantısı")
-                    ComingSoonRow("MLBB'de durumum")
-                    ComingSoonRow("Haftalık sıralama")
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { showSpotify = true }
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Spotify bağlantısı", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        Text(
+                            if (profile.spotifyUrl.isBlank()) "Ekle" else "Bağlı",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
             }
 
@@ -649,22 +685,5 @@ private fun EmptySlot(size: Dp) {
         contentAlignment = Alignment.Center
     ) {
         Text("+", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-    }
-}
-
-@Composable
-private fun ComingSoonRow(title: String) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        Text(
-            "Yakında",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.secondary
-        )
     }
 }

@@ -3,14 +3,17 @@ package com.kuzey.mlbbzone.data
 import android.content.Context
 
 /**
- * Kullanıcının profil bilgileri. Şimdilik bu cihazda saklanır; sohbet sunucusu gelince hesaba taşınacak.
+ * Kullanıcının profil bilgileri. Cihazda saklanır ve arkadaşlık için Firestore'a da yazılır (FriendsRepository.syncProfile).
  * heroSlots: 3 ana karakter kutusu (boş olabilir).
  * avatarHero: profil fotoğrafı olarak seçilen karakter (yoksa baş harf gösterilir).
+ * spotifyUrl: Spotify profil linki. spotifyPhoto: Spotify profil fotoğrafı bağlantısı.
  */
 data class Profile(
     val nickname: String = "",
     val heroSlots: List<String?> = listOf(null, null, null),
-    val avatarHero: String? = null
+    val avatarHero: String? = null,
+    val spotifyUrl: String = "",
+    val spotifyPhoto: String = ""
 )
 
 object ProfileStore {
@@ -27,7 +30,9 @@ object ProfileStore {
         Profile(
             nickname = prefs.getString("nickname", "") ?: "",
             heroSlots = slots,
-            avatarHero = prefs.getString("avatar", null)?.takeIf { it.isNotBlank() }
+            avatarHero = prefs.getString("avatar", null)?.takeIf { it.isNotBlank() },
+            spotifyUrl = prefs.getString("spotifyUrl", "") ?: "",
+            spotifyPhoto = prefs.getString("spotifyPhoto", "") ?: ""
         )
     } catch (e: Exception) {
         Profile()
@@ -38,6 +43,8 @@ object ProfileStore {
             val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putString("nickname", profile.nickname)
                 .putString("avatar", profile.avatarHero ?: "")
+                .putString("spotifyUrl", profile.spotifyUrl)
+                .putString("spotifyPhoto", profile.spotifyPhoto)
             for (i in 0 until SLOT_COUNT) {
                 editor.putString("hero$i", profile.heroSlots.getOrNull(i) ?: "")
             }

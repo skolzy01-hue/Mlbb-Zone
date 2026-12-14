@@ -13,12 +13,19 @@ data class FriendUser(val uid: String, val name: String, val code: String)
 /** Bana gelen arkadaşlık isteği. id, Firestore belge kimliğidir (from_to). */
 data class FriendRequest(val id: String, val fromUid: String, val fromName: String)
 
-/** Arkadaş listesindeki bir kayıt. */
-data class FriendItem(val uid: String, val name: String)
+/** Arkadaşımın profili: ad, ana karakterler, profil fotoğrafı ve Spotify bağlantısı. */
+data class FriendProfile(
+    val uid: String,
+    val name: String,
+    val avatarHero: String?,
+    val heroSlots: List<String>,
+    val spotifyUrl: String,
+    val spotifyPhoto: String
+)
 
 /**
- * Arkadaşlık sistemi. Veriler Firestore'da:
- *  - users/{uid}: name, friendCode
+ * Arkadaşlık sistemi ve profil senkronu. Veriler Firestore'da:
+ *  - users/{uid}: name, friendCode, nickname, avatarHero, heroSlots, spotifyUrl, spotifyPhoto
  *  - users/{uid}/friends/{friendUid}: name, since
  *  - friendCodes/{code}: uid (kod -> kullanıcı eşlemesi)
  *  - friendRequests/{from}_{to}: from, to, fromName, createdAt
@@ -61,6 +68,24 @@ object FriendsRepository {
         }
         ref.set(mapOf("name" to defaultName(), "friendCode" to code), SetOptions.merge()).await()
         code
+    }
+
+    /** Profilimi arkadaşların görebilmesi için Firestore'a yazar. */
+    suspend fun syncProfile(profile: Profile): Result<Unit> = runCatching {
+        val me = uid()
+        val displayName = profile.nickname.trim().ifBlank { defaultName() }
+        db.collection("users").document(me).set(
+            mapOf(
+                "name" to displayName,
+                "nickname" to profile.nickname.trim(),
+                "avatarHero" to (profile.avatarHero ?: ""),
+                "heroSlots" to profile.heroSlots.map { it ?: "" },
+                "spotifyUrl" to profile.spotifyUrl,
+                "spotifyPhoto" to profile.spotifyPhoto
+            ),
+            SetOptions.merge()
+        ).await()
+        Unit
     }
 
     /** Arkadaş kodu ile oyuncu bulur. Kendi kodunu kabul etmez. */
@@ -124,10 +149,20 @@ object FriendsRepository {
         Unit
     }
 
-    /** Benim arkadaş listem. */
-    suspend fun friends(): Result<List<FriendItem>> = runCatching {
-        db.collection("users").document(uid()).collection("friends").get().await().documents.map { d ->
-            FriendItem(d.id, d.getString("name") ?: "Oyuncu")
+    /** Benim arkadaş listem. Her arkadaşın güncel profili users belgesinden okunur. */
+    suspend fun friends(): Result<List<FriendProfile>> = runCatching {
+        val links = db.collection("users").document(uid()).collection("friends").get().await().documents
+        links.map { link ->
+            val doc = db.collection("users").document(link.id).get().await()
+            val slots = (doc.get("heroSlots") as? List<*>)?.map { it?.toString() ?: "" } ?: emptyList()
+            FriendProfile(
+                uid = link.id,
+                name = doc.getString("name") ?: link.getString("name") ?: "Oyuncu",
+                avatarHero = doc.getString("avatarHero")?.takeIf { it.isNotBlank() },
+                heroSlots = slots,
+                spotifyUrl = doc.getString("spotifyUrl") ?: "",
+                spotifyPhoto = doc.getString("spotifyPhoto") ?: ""
+            )
         }
     }
 
