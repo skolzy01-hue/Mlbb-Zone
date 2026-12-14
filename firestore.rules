@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Firebase konsolu > Firestore Database > Rules sekmesine yapıştırılır.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if request.auth.uid == uid;
+      allow delete: if false;
+
+      match /friends/{fid} {
+        allow read: if request.auth.uid == uid;
+        // Kendi listem, ya da bana gelen kabul edilmiş isteğin karşı tarafı.
+        allow create: if request.auth.uid == uid
+          || (request.auth.uid == fid
+              && exists(/databases/$(database)/documents/friendRequests/$(uid + '_' + fid)));
+        // Arkadaşlığı iki taraf da bitirebilir.
+        allow delete: if request.auth.uid == uid || request.auth.uid == fid;
+        allow update: if false;
+      }
+    }
+
+    match /friendCodes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /friendRequests/{reqId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to != request.auth.uid
+        && reqId == request.auth.uid + '_' + request.resource.data.to;
+      // Gönderen iptal edebilir, alıcı reddedebilir ya da kabul sonrası silebilir.
+      allow delete: if signedIn()
+        && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow update: if false;
+    }
+  }
+}

@@ -492,6 +492,13 @@ private fun ThemePickerContent(
                 repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
+
+        // Arkadaşlık: kod, kod ile ekleme, istekler, arkadaş listesi
+        Column(
+            modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)
+        ) {
+            FriendsSection()
+        }
     }
 }
 
