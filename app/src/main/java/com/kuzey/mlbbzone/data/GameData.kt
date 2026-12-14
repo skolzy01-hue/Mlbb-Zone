@@ -27,6 +27,21 @@ object GameData {
             ),
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Işınlan"
+        ),
+        "Tigreal" to HeroBuild(
+            items = listOf("Sihirli Bot", "Vahşi Güç Zırhı", "Doğa Rüzgârı", "Fâni Zaman", "Azapdar Omuzluğu", "Kalkan"),
+            emblem = "Amblem seti henüz adlandırılmadı",
+            battleSpell = "Pençe"
+        ),
+        "Akai" to HeroBuild(
+            items = listOf("Kaotik Silah", "Gök Kıran", "Parlak Zırh", "Yansıma Zırhı", "Antik Zırh", "Azapdar Omuzluğu"),
+            emblem = "Amblem seti henüz adlandırılmadı",
+            battleSpell = "Işınlan"
+        ),
+        "Franco" to HeroBuild(
+            items = listOf("Kaotik Silah", "Atlantis Kargısı", "Gök Kıran", "Yansıma Zırhı", "Valkür'ün Kalkanı", "Kalkan"),
+            emblem = "Amblem seti henüz adlandırılmadı",
+            battleSpell = "Işınlan"
         )
     )
 
@@ -69,6 +84,7 @@ object GameData {
         "Alice" to listOf(
             ab(
                 slot = "Pasif",
+                icon = "file:///android_asset/skills/alice_pasif.png",
                 name = "Kızıl Katliam Şöleni",
                 tags = "Alan Hasarı · İyileştirme",
                 cooldown = null,
@@ -76,6 +92,7 @@ object GameData {
             ),
             ab(
                 slot = "Q",
+                icon = "file:///android_asset/skills/alice_q.png",
                 name = "Kızıl Hüzme",
                 tags = "Sıçrama · Alan Hasarı",
                 cooldown = "BS: 12.0 · Beceri Can Çalması Oranı: 50%",
@@ -83,6 +100,7 @@ object GameData {
             ),
             ab(
                 slot = "W",
+                icon = "file:///android_asset/skills/alice_w.png",
                 name = "Ölüm Valsi",
                 tags = "Yavaşlatma · Alan Hasarı",
                 cooldown = "BS: 4.0 · Beceri Can Çalması Oranı: 50%",
@@ -90,6 +108,7 @@ object GameData {
             ),
             ab(
                 slot = "Ulti",
+                icon = "file:///android_asset/skills/alice_ult.png",
                 name = "Tahribat Tahtı",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "BS: 60.0 · Beceri Can Çalması Oranı: 50%",
@@ -99,6 +118,7 @@ object GameData {
         "Tigreal" to listOf(
             ab(
                 slot = "Pasif",
+                icon = "file:///android_asset/skills/tigreal_pasif.png",
                 name = "Korkusuz",
                 tags = "Güçlendirme",
                 cooldown = null,
@@ -106,6 +126,7 @@ object GameData {
             ),
             ab(
                 slot = "Q",
+                icon = "file:///android_asset/skills/tigreal_q.png",
                 name = "Saldırı Dalgası",
                 tags = "Alan Hasarı · Yavaşlatma",
                 cooldown = "BS: 7.0 · Mana Tüketimi: 45",
@@ -113,6 +134,7 @@ object GameData {
             ),
             ab(
                 slot = "W",
+                icon = "file:///android_asset/skills/tigreal_w.png",
                 name = "Kutsal Çekiç",
                 tags = "Hücum · Kontrol",
                 cooldown = "BS: 16.0 · Mana Tüketimi: 70",
@@ -120,6 +142,7 @@ object GameData {
             ),
             ab(
                 slot = "Ulti",
+                icon = "file:///android_asset/skills/tigreal_ult.png",
                 name = "İç Patlama",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "BS: 55.0 · Mana Tüketimi: 120",
@@ -129,6 +152,7 @@ object GameData {
         "Akai" to listOf(
             ab(
                 slot = "Pasif",
+                icon = "file:///android_asset/skills/akai_pasif.png",
                 name = "Tai Chi",
                 tags = "Güçlendirme",
                 cooldown = null,
@@ -136,6 +160,7 @@ object GameData {
             ),
             ab(
                 slot = "Q",
+                icon = "file:///android_asset/skills/akai_q.png",
                 name = "Kafalama Dalış",
                 tags = "Sıçrama · Kontrol",
                 cooldown = "BS: 11.0 · Mana Tüketimi: 50",
@@ -143,6 +168,7 @@ object GameData {
             ),
             ab(
                 slot = "W",
+                icon = "file:///android_asset/skills/akai_w.png",
                 name = "Göbüş Darbesi",
                 tags = "Alan Hasarı",
                 cooldown = "BS: 7.0 · Mana Tüketimi: 50",
@@ -150,6 +176,7 @@ object GameData {
             ),
             ab(
                 slot = "Ulti",
+                icon = "file:///android_asset/skills/akai_ult.png",
                 name = "Panda Kasırgası",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "BS: 55.0 · Mana Tüketimi: 120",
@@ -159,6 +186,7 @@ object GameData {
         "Franco" to listOf(
             ab(
                 slot = "Pasif",
+                icon = "file:///android_asset/skills/franco_pasif.png",
                 name = "Çorak Arazi Kuvveti",
                 tags = "Güçlendirme",
                 cooldown = null,
@@ -166,6 +194,7 @@ object GameData {
             ),
             ab(
                 slot = "Q",
+                icon = "file:///android_asset/skills/franco_q.png",
                 name = "Demir Kanca",
                 tags = "Kontrol · Hasar",
                 cooldown = "BS: 14.0 · Mana Tüketimi: 95",
@@ -173,6 +202,7 @@ object GameData {
             ),
             ab(
                 slot = "W",
+                icon = "file:///android_asset/skills/franco_w.png",
                 name = "Öfke Sarsıntısı",
                 tags = "Yavaşlatma",
                 cooldown = "BS: 7.0 · Mana Tüketimi: 40",
@@ -180,6 +210,7 @@ object GameData {
             ),
             ab(
                 slot = "Ulti",
+                icon = "file:///android_asset/skills/franco_ult.png",
                 name = "Kanlı Av",
                 tags = "Ani Hasar · Kontrol",
                 cooldown = "BS: 62.0 · Mana Tüketimi: 110",
@@ -188,8 +219,8 @@ object GameData {
         )
     )
 
-    private fun ab(slot: String, name: String, tags: String, cooldown: String?, description: String) =
-        HeroAbility(slot = slot, name = name, tags = tags, cooldown = cooldown, description = description)
+    private fun ab(slot: String, name: String, tags: String, cooldown: String?, description: String, icon: String? = null) =
+        HeroAbility(slot = slot, name = name, tags = tags, cooldown = cooldown, description = description, icon = icon)
 
     private fun hero(name: String, role: HeroRole, lanes: List<String>) =
         Hero(
