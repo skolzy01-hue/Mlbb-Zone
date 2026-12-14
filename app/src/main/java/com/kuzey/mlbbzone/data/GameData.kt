@@ -28,18 +28,23 @@ object GameData {
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Işınlan"
         ),
-        "Tigreal" to HeroBuild(
+        "Alice" to HeroBuild(
             items = listOf("Sihirli Bot", "Vahşi Güç Zırhı", "Doğa Rüzgârı", "Fâni Zaman", "Azapdar Omuzluğu", "Kalkan"),
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Pençe"
         ),
+        "Tigreal" to HeroBuild(
+            items = listOf("Fırtına", "Gök Kıran", "Parlak Zırh", "Valkür'ün Kalkanı", "Antik Zırh", "Azapdar Omuzluğu"),
+            emblem = "Amblem seti henüz adlandırılmadı",
+            battleSpell = "Işınlan"
+        ),
         "Akai" to HeroBuild(
-            items = listOf("Kaotik Silah", "Gök Kıran", "Parlak Zırh", "Yansıma Zırhı", "Antik Zırh", "Azapdar Omuzluğu"),
+            items = listOf("Fırtına", "Gök Gürültüsü Kemeri", "Yansıma Zırhı", "Azapdar Omuzluğu", "Antik Zırh", "Lanetli Miğfer"),
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Işınlan"
         ),
         "Franco" to HeroBuild(
-            items = listOf("Kaotik Silah", "Atlantis Kargısı", "Gök Kıran", "Yansıma Zırhı", "Valkür'ün Kalkanı", "Kalkan"),
+            items = listOf("Fırtına", "Atlantis Kargısı", "Gök Kıran", "Yansıma Zırhı", "Valkür'ün Kalkanı", "Kalkan"),
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Işınlan"
         )
