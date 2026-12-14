@@ -65,8 +65,131 @@ object GameData {
                 description = "Granger, Topuyla hedeflenen yöne ateş ederek tutturduğu ilk rakip kahramana ve patlama yarıçapındaki diğer hedeflere 150 (+110% Fiziksel Saldırı) Fiziksel Hasar verir. Vurulan hedefler kısa bir süreliğine yavaşlar. Granger her atış sonrasında Joystick yönüne doğru yuvarlanabilir.\n\nRapsodi ateşlenirken Ölüm Sonatı kullanılabilir. Ölüm Sonatı'nın kısa bir bekleme süresi vardır ve her atış 250 Top Enerjisi tüketir.\n\nTaban Hasar: Sv.1 150 · Sv.2 200 · Sv.3 250",
                 icon = "file:///android_asset/skills/granger_ult.png"
             )
+        ),
+        "Alice" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Kızıl Katliam Şöleni",
+                tags = "Alan Hasarı · İyileştirme",
+                cooldown = null,
+                description = "Alice bir becerisiyle bir rakibe her vurduğunda 4 saniyeliğine 1 Kızıl yükü kazanır (2 yükle sınırlıdır). Maksimum yükte Katliam Şöleni aktifleşir.\n\nKatliam Şöleni: Alice her 0.5 saniyede bir çevresindeki rakiplere 25 (+30% Büyü Gücü) (+ seviyeye bağlı olarak hedefin can değerinin 0.5% - 2.5% kadarı) Büyü Hasarı verir. Ayrıca 10 (+3% Ekstra Can) Can yeniler ve 8% Hareket Hızı kazanır. Becerileri bir rakip kahramana isabet ettiğinde süresi yenilenir.\n\nOrman canavarlarına verilen hasar 70 (+10*Kahraman Seviyesi) Büyü Hasarı ile sınırlıdır."
+            ),
+            ab(
+                slot = "Q",
+                name = "Kızıl Hüzme",
+                tags = "Sıçrama · Alan Hasarı",
+                cooldown = "BS: 12.0 · Beceri Can Çalması Oranı: 50%",
+                description = "Alice ileriye Kan Enerjisi fırlatarak rakiplere 100 (+50% Büyü Gücü) Büyü Hasarı verir.\n\nTekrar Kullan: Alice, Kan Enerjisi dağılmadan önce bu beceriyi Kanın Zuhuru olarak tekrar kullanarak enerjinin bulunduğu yere ışınlanabilir.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.2 · Sv.3 10.4 · Sv.4 9.6 · Sv.5 8.8 · Sv.6 8.0\nTaban Hasar: Sv.1 100 · Sv.2 120 · Sv.3 140 · Sv.4 160 · Sv.5 180 · Sv.6 200"
+            ),
+            ab(
+                slot = "W",
+                name = "Ölüm Valsi",
+                tags = "Yavaşlatma · Alan Hasarı",
+                cooldown = "BS: 4.0 · Beceri Can Çalması Oranı: 50%",
+                description = "Alice ölümcül bir dans gerçekleştirerek yakınındaki rakiplere 350 (+130% Büyü Gücü) Büyü Hasarı verir ve onları 1 saniyeliğine 70% yavaşlatır.\n\nEğer Katliam Şöleni aktifse bu beceri ayrıca rakipleri tutuşturarak Katliam Şöleni hasarının 300% kadarı hasar verir ve aynı miktarda Can yeniler.\n\nTaban Hasar: Sv.1 350 · Sv.2 390 · Sv.3 430 · Sv.4 470 · Sv.5 510 · Sv.6 550"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Tahribat Tahtı",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "BS: 60.0 · Beceri Can Çalması Oranı: 50%",
+                description = "Alice kendisini kanla sararak Kontrol Bağışıklığı ile 50% Hasar Azaltma kazanır ve kendisini 50% yavaşlatır.\n\nAradan 1.5 saniye geçtikten sonra yukarıdan inerek menzildeki tüm rakiplere 500 (+200% Büyü Gücü) (+20% Ekstra Can) Büyü Hasarı verir ve onları 1 saniyeliğine sabitler.\n\nAlice, Ultisinin odaklanma sürecinde Kanın Zuhuru haricinde hiçbir kahraman becerisi kullanamaz.\n\nBekleme Süresi: Sv.1 60.0 · Sv.2 55.0 · Sv.3 50.0\nTaban Hasar: Sv.1 500 · Sv.2 600 · Sv.3 700"
+            )
+        ),
+        "Tigreal" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Korkusuz",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Tigreal her Temel Saldırı hasarı aldığında 1 Korkusuz yükü kazanır. 4 yüke ulaştığında bu yükleri tüketerek bir sonraki Temel Saldırıyı engeller (kulelerden gelen saldırılar da dâhildir). Ayrıca her beceri kullandığında 1 Korkusuz yükü kazanır.\n\nMinyonlardan alınan hasar, Korkusuz yükü kazandırmaz veya tüketmez."
+            ),
+            ab(
+                slot = "Q",
+                name = "Saldırı Dalgası",
+                tags = "Alan Hasarı · Yavaşlatma",
+                cooldown = "BS: 7.0 · Mana Tüketimi: 45",
+                description = "Tigreal çekiciyle yeri parçalayarak yelpaze şeklindeki bir alanda 3 kez patlayan bir şok dalgası gönderir. Her patlama isabet alan rakiplere 270 (+70% Fiziksel Saldırı) Fiziksel Hasar verir ve onları 1.5 saniyeliğine 20% / 40% / 60% yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.4 · Sv.3 5.8 · Sv.4 5.2 · Sv.5 4.6 · Sv.6 4.0\nTaban Hasar: Sv.1 270 · Sv.2 320 · Sv.3 370 · Sv.4 420 · Sv.5 470 · Sv.6 520"
+            ),
+            ab(
+                slot = "W",
+                name = "Kutsal Çekiç",
+                tags = "Hücum · Kontrol",
+                cooldown = "BS: 16.0 · Mana Tüketimi: 70",
+                description = "Tigreal, kalkanıyla birlikte hedeflenen yöne hücum ederek önündeki rakipleri kendisiyle birlikte sürükler ve onlara (100% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nTekrar Kullan: Tigreal, bu beceriyi 4 saniye içerisinde tekrar kullanabilir. Kullandığında önündeki rakiplere 280 (+60% Fiziksel Saldırı) Fiziksel Hasar verir ve onları 0.6 saniyeliğine havaya savurur.\n\nBekleme Süresi: Sv.1 16.0 · Sv.2 15.4 · Sv.3 14.8 · Sv.4 14.2 · Sv.5 13.6 · Sv.6 13.0\nHavaya Savurma Hasarı: Sv.1 280 · Sv.2 300 · Sv.3 320 · Sv.4 340 · Sv.5 360 · Sv.6 380"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "İç Patlama",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "BS: 55.0 · Mana Tüketimi: 120",
+                description = "Tigreal çekicinin gücüyle çevresindeki rakipleri kendi etrafında toplayarak onlara 600 (+130% Fiziksel Saldırı) Fiziksel Hasar verir ve 1.8 saniyeliğine sersemletir.\n\nOdaklanma sürecinin ilk yarısı kontrol etkileriyle bozulabilirken ikinci yarısı yalnızca Baskılama etkisiyle bozulabilir.\n\nBekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\nBeceri Maliyeti: Sv.1 120 · Sv.2 140 · Sv.3 160\nTaban Hasar: Sv.1 600 · Sv.2 800 · Sv.3 1000"
+            )
+        ),
+        "Akai" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Tai Chi",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Akai her beceri kullanımında 4 saniyeliğine 25 (+5% Can) kalkan kazanır.\n\nBecerileri hedeflere bir İşaret bırakır. İşaretli bir hedefe yapacağı bir sonraki Temel Saldırı ekstra 35 (+6% Can) Fiziksel Hasar verir."
+            ),
+            ab(
+                slot = "Q",
+                name = "Kafalama Dalış",
+                tags = "Sıçrama · Kontrol",
+                cooldown = "BS: 11.0 · Mana Tüketimi: 50",
+                description = "Akai hedeflenen yöne atılarak yolu üzerindeki rakiplere 300 (+50% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nBir rakip kahramana çarptığında onu 0.5 saniyeliğine havaya savurur ve joystick yönünde bir kez yuvarlanabilir.\n\nAkai, Panda Kasırgası esnasında Kafalama Dalış becerisini kullanarak konumunu hızla değiştirebilir.\n\nBekleme Süresi: Sv.1 11.0 · Sv.2 10.5 · Sv.3 10.0 · Sv.4 9.5 · Sv.5 9.0 · Sv.6 8.5\nBeceri Maliyeti: Sv.1 50 · Sv.2 60 · Sv.3 70 · Sv.4 80 · Sv.5 90 · Sv.6 100\nTaban Hasar: Sv.1 300 · Sv.2 320 · Sv.3 340 · Sv.4 360 · Sv.5 380 · Sv.6 400"
+            ),
+            ab(
+                slot = "W",
+                name = "Göbüş Darbesi",
+                tags = "Alan Hasarı",
+                cooldown = "BS: 7.0 · Mana Tüketimi: 50",
+                description = "Akai göbeğini yere çarparak çevresindeki rakiplere 270 (+6% Can) Fiziksel Hasar verir ve onları 2 saniyeliğine 45% yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.5 · Sv.3 6.0 · Sv.4 5.5 · Sv.5 5.0 · Sv.6 4.5\nBeceri Maliyeti: Sv.1 50 · Sv.2 55 · Sv.3 60 · Sv.4 65 · Sv.5 70 · Sv.6 75\nTaban Hasar: Sv.1 270 · Sv.2 300 · Sv.3 330 · Sv.4 360 · Sv.5 390 · Sv.6 420"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Panda Kasırgası",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "BS: 55.0 · Mana Tüketimi: 120",
+                description = "Akai 4 saniye boyunca dönerek çevresindeki rakiplere sürekli olarak 100 (+50% Fiziksel Saldırı) Fiziksel Hasar verir ve onları geriye savurur. Geriye savrulan rakip kahramanlar, çarpıştıkları diğer rakip kahramanları da geriye savurur.\n\nAkai bu beceriyi kullandığında üzerindeki tüm zayıflatmaları kaldırır ve yavaşlatma bağışıklığı kazanır. Dönerken Hareket Hızı kademeli olarak 70% değerine çıkar.\n\nBu beceri yalnızca Baskılama etkileriyle bozulabilir.\n\nBekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\nBeceri Maliyeti: Sv.1 120 · Sv.2 140 · Sv.3 160\nVuruş Başına Hasar: Sv.1 100 · Sv.2 150 · Sv.3 200"
+            )
+        ),
+        "Franco" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Çorak Arazi Kuvveti",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Franco 5 saniye boyunca hasar almazsa 10% Hareket Hızı kazanır, her saniye can değerinin 2% kadarını yeniler ve Çorak Güç yükü kazanmaya başlar (10 yükle sınırlıdır).\n\nFranco'nun bir sonraki becerisi tüm Çorak Güç yüklerini tüketerek hasarını 150% değerine kadar arttırır."
+            ),
+            ab(
+                slot = "Q",
+                name = "Demir Kanca",
+                tags = "Kontrol · Hasar",
+                cooldown = "BS: 14.0 · Mana Tüketimi: 95",
+                description = "Franco hedeflenen yöne bir Demir Kanca fırlatır ve kancaya yakalanan ilk rakip birimini kendisine doğru çekerek 400 (+100% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nBekleme Süresi: Sv.1 14.0 · Sv.2 13.2 · Sv.3 12.4 · Sv.4 11.6 · Sv.5 10.8 · Sv.6 10.0\nBeceri Maliyeti: Sv.1 95 · Sv.2 105 · Sv.3 115 · Sv.4 125 · Sv.5 135 · Sv.6 145\nTaban Hasar: Sv.1 400 · Sv.2 450 · Sv.3 500 · Sv.4 550 · Sv.5 600 · Sv.6 650"
+            ),
+            ab(
+                slot = "W",
+                name = "Öfke Sarsıntısı",
+                tags = "Yavaşlatma",
+                cooldown = "BS: 7.0 · Mana Tüketimi: 40",
+                description = "Franco yere darbe indirerek yakındaki rakiplere 300 (+ kendi can değerinin 4% kadarı) Fiziksel Hasar verir ve onları 1.5 saniyeliğine 70% yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.5 · Sv.3 6.0 · Sv.4 5.5 · Sv.5 5.0 · Sv.6 4.5\nBeceri Maliyeti: Sv.1 40 · Sv.2 45 · Sv.3 50 · Sv.4 55 · Sv.5 60 · Sv.6 65\nTaban Hasar: Sv.1 300 · Sv.2 330 · Sv.3 360 · Sv.4 390 · Sv.5 420 · Sv.6 450"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Kanlı Av",
+                tags = "Ani Hasar · Kontrol",
+                cooldown = "BS: 62.0 · Mana Tüketimi: 110",
+                description = "Franco, hedeflenen rakip kahramanı 1.8 saniyeliğine baskılayıp süre boyunca 6 darbe indirir ve bu darbelerin her biri 50 (+70% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nBekleme Süresi: Sv.1 62.0 · Sv.2 55.0 · Sv.3 48.0\nBeceri Maliyeti: Sv.1 110 · Sv.2 125 · Sv.3 140\nVuruş Başına Hasar: Sv.1 50 · Sv.2 60 · Sv.3 70"
+            )
         )
     )
+
+    private fun ab(slot: String, name: String, tags: String, cooldown: String?, description: String) =
+        HeroAbility(slot = slot, name = name, tags = tags, cooldown = cooldown, description = description)
 
     private fun hero(name: String, role: HeroRole, lanes: List<String>) =
         Hero(
