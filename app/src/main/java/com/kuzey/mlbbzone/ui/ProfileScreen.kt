@@ -463,6 +463,14 @@ fun ProfileScreen(
                 Spacer(Modifier.height(16.dp))
             }
         }
+
+        OutlinedButton(
+            onClick = onSignOut,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp)
+        ) { Text("Çıkış yap", color = MaterialTheme.colorScheme.error) }
     }
 }
 
@@ -536,13 +544,6 @@ private fun ThemePickerContent(
             }
         }
 
-        OutlinedButton(
-            onClick = onSignOut,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 24.dp)
-        ) { Text("Çıkış yap", color = MaterialTheme.colorScheme.error) }
     }
 }
 
