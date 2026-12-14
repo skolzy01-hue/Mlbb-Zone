@@ -13,7 +13,8 @@ data class Profile(
     val heroSlots: List<String?> = listOf(null, null, null),
     val avatarHero: String? = null,
     val spotifyUrl: String = "",
-    val spotifyPhoto: String = ""
+    val spotifyPhoto: String = "",
+    val about: String = ""
 )
 
 object ProfileStore {
@@ -32,7 +33,8 @@ object ProfileStore {
             heroSlots = slots,
             avatarHero = prefs.getString("avatar", null)?.takeIf { it.isNotBlank() },
             spotifyUrl = prefs.getString("spotifyUrl", "") ?: "",
-            spotifyPhoto = prefs.getString("spotifyPhoto", "") ?: ""
+            spotifyPhoto = prefs.getString("spotifyPhoto", "") ?: "",
+            about = prefs.getString("about", "") ?: ""
         )
     } catch (e: Exception) {
         Profile()
@@ -45,6 +47,7 @@ object ProfileStore {
                 .putString("avatar", profile.avatarHero ?: "")
                 .putString("spotifyUrl", profile.spotifyUrl)
                 .putString("spotifyPhoto", profile.spotifyPhoto)
+                .putString("about", profile.about)
             for (i in 0 until SLOT_COUNT) {
                 editor.putString("hero$i", profile.heroSlots.getOrNull(i) ?: "")
             }

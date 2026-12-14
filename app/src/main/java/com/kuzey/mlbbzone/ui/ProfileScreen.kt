@@ -77,6 +77,7 @@ enum class ThemeMode(val label: String) {
 }
 
 private const val MAX_NICKNAME = 16
+private const val MAX_ABOUT = 150
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -100,6 +101,7 @@ fun ProfileScreen(
     var showTerms by remember { mutableStateOf(false) }
     var myCode by remember { mutableStateOf<String?>(null) }
     var editingNickname by remember { mutableStateOf(false) }
+    var editingAbout by remember { mutableStateOf(false) }
     var showSpotify by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) {
@@ -171,6 +173,33 @@ fun ProfileScreen(
             },
             dismissButton = {
                 TextButton(onClick = { editingNickname = false }) { Text("İptal") }
+            }
+        )
+    }
+
+    if (editingAbout) {
+        var draft by remember { mutableStateOf(profile.about) }
+        AlertDialog(
+            onDismissRequest = { editingAbout = false },
+            title = { Text("Hakkımda") },
+            text = {
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = { if (it.length <= MAX_ABOUT) draft = it },
+                    minLines = 3,
+                    maxLines = 5,
+                    supportingText = { Text("En fazla $MAX_ABOUT karakter") },
+                    shape = RoundedCornerShape(14.dp)
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    update(profile.copy(about = draft.trim()))
+                    editingAbout = false
+                }) { Text("Kaydet") }
+            },
+            dismissButton = {
+                TextButton(onClick = { editingAbout = false }) { Text("İptal") }
             }
         )
     }
@@ -270,6 +299,40 @@ fun ProfileScreen(
                             ) { Text("Kopyala", style = MaterialTheme.typography.labelMedium) }
                         }
                     }
+                }
+            }
+
+            // Hakkımda: arkadaşların profil kartında görünür
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { editingAbout = true },
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 1.dp
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "Hakkımda",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            Icons.Filled.Edit,
+                            contentDescription = "Hakkımda düzenle",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    Text(
+                        profile.about.ifBlank { "Kendini tanıt (dokun)" },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (profile.about.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant
+                        else MaterialTheme.colorScheme.onSurface
+                    )
                 }
             }
 

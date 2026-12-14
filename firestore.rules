@@ -13,6 +13,11 @@ service cloud.firestore {
       allow create, update: if request.auth.uid == uid;
       allow delete: if false;
 
+      // Engellediklerim. Yalnızca kendi listem okunur/yazılır.
+      match /blocked/{bid} {
+        allow read, write: if request.auth.uid == uid;
+      }
+
       match /friends/{fid} {
         allow read: if request.auth.uid == uid;
         // Kendi listem, ya da bana gelen kabul edilmiş isteğin karşı tarafı.
@@ -36,7 +41,9 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to != request.auth.uid
-        && reqId == request.auth.uid + '_' + request.resource.data.to;
+        && reqId == request.auth.uid + '_' + request.resource.data.to
+        // Beni engellemiş birine istek gönderilemez.
+        && !exists(/databases/$(database)/documents/users/$(request.resource.data.to)/blocked/$(request.auth.uid));
       // Gönderen iptal edebilir, alıcı reddedebilir ya da kabul sonrası silebilir.
       allow delete: if signedIn()
         && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);

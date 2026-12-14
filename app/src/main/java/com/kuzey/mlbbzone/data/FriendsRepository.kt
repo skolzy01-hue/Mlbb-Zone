@@ -20,7 +20,9 @@ data class FriendProfile(
     val avatarHero: String?,
     val heroSlots: List<String>,
     val spotifyUrl: String,
-    val spotifyPhoto: String
+    val spotifyPhoto: String,
+    val about: String = "",
+    val code: String = ""
 )
 
 /**
@@ -81,7 +83,8 @@ object FriendsRepository {
                 "avatarHero" to (profile.avatarHero ?: ""),
                 "heroSlots" to profile.heroSlots.map { it ?: "" },
                 "spotifyUrl" to profile.spotifyUrl,
-                "spotifyPhoto" to profile.spotifyPhoto
+                "spotifyPhoto" to profile.spotifyPhoto,
+                "about" to profile.about
             ),
             SetOptions.merge()
         ).await()
@@ -161,9 +164,25 @@ object FriendsRepository {
                 avatarHero = doc.getString("avatarHero")?.takeIf { it.isNotBlank() },
                 heroSlots = slots,
                 spotifyUrl = doc.getString("spotifyUrl") ?: "",
-                spotifyPhoto = doc.getString("spotifyPhoto") ?: ""
+                spotifyPhoto = doc.getString("spotifyPhoto") ?: "",
+                about = doc.getString("about") ?: "",
+                code = doc.getString("friendCode") ?: ""
             )
         }
+    }
+
+    /** Arkadaşı engeller: arkadaşlığı iki taraftan siler ve engel listeme ekler. Engellenen kişi bana istek atamaz. */
+    suspend fun block(friendUid: String): Result<Unit> = runCatching {
+        val me = uid()
+        val batch = db.batch()
+        batch.delete(db.collection("users").document(me).collection("friends").document(friendUid))
+        batch.delete(db.collection("users").document(friendUid).collection("friends").document(me))
+        batch.set(
+            db.collection("users").document(me).collection("blocked").document(friendUid),
+            mapOf("since" to FieldValue.serverTimestamp())
+        )
+        batch.commit().await()
+        Unit
     }
 
     /** Arkadaşlığı iki taraftan da siler. */

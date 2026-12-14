@@ -34,6 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.FriendProfile
 import com.kuzey.mlbbzone.data.FriendRequest
@@ -57,6 +59,7 @@ fun FriendsSection(modifier: Modifier = Modifier, heroes: List<Hero>) {
     var message by remember { mutableStateOf("") }
     var showRequests by remember { mutableStateOf(false) }
     var selected by remember { mutableStateOf<FriendProfile?>(null) }
+    var confirmBlock by remember { mutableStateOf<FriendProfile?>(null) }
 
     fun reload() {
         scope.launch {
@@ -251,55 +254,150 @@ fun FriendsSection(modifier: Modifier = Modifier, heroes: List<Hero>) {
     }
 
     selected?.let { friend ->
-        FriendProfileDialog(friend = friend, heroes = heroes, onDismiss = { selected = null })
+        FriendProfileDialog(
+            friend = friend,
+            heroes = heroes,
+            onDismiss = { selected = null },
+            onRemove = {
+                selected = null
+                scope.launch {
+                    FriendsRepository.remove(friend.uid)
+                        .onSuccess { message = "${friend.name} arkadaşlıktan çıkarıldı" }
+                        .onFailure { message = it.message ?: "Çıkarılamadı" }
+                    reload()
+                }
+            },
+            onBlock = { confirmBlock = friend }
+        )
+    }
+
+    confirmBlock?.let { friend ->
+        AlertDialog(
+            onDismissRequest = { confirmBlock = null },
+            title = { Text("${friend.name} engellensin mi?") },
+            text = { Text("Arkadaşlığınız silinir ve bu oyuncu size yeni istek gönderemez.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmBlock = null
+                    selected = null
+                    scope.launch {
+                        FriendsRepository.block(friend.uid)
+                            .onSuccess { message = "${friend.name} engellendi" }
+                            .onFailure { message = it.message ?: "Engellenemedi" }
+                        reload()
+                    }
+                }) { Text("Engelle", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmBlock = null }) { Text("İptal") }
+            }
+        )
     }
 }
 
-/** Arkadaşın profil kartı: fotoğraf, ad, ana karakterler ve Spotify bağlantısı. */
+/** Arkadaşın profil kartı: üstte çıkar/engelle, solda profil, sağda ad ve kimlik, altta hakkımda, karakterler ve Spotify. */
 @Composable
-private fun FriendProfileDialog(friend: FriendProfile, heroes: List<Hero>, onDismiss: () -> Unit) {
+private fun FriendProfileDialog(
+    friend: FriendProfile,
+    heroes: List<Hero>,
+    onDismiss: () -> Unit,
+    onRemove: () -> Unit,
+    onBlock: () -> Unit
+) {
     val uriHandler = LocalUriHandler.current
     val slotHeroes = friend.heroSlots.mapNotNull { name -> heroes.firstOrNull { it.name == name } }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = null,
-        text = {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 3.dp
+        ) {
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxWidth()
+                Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                RingAvatar(
-                    imageUrl = friendImage(friend, heroes),
-                    name = friend.name,
-                    tint = MaterialTheme.colorScheme.primary,
-                    dimen = 80.dp
-                )
-                Text(friend.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
-                Text(
-                    "Ana karakterler",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (slotHeroes.isEmpty()) {
-                        Text("Seçilmemiş", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(onClick = onRemove) { Text("Arkadaşlıktan çıkar") }
+                    TextButton(onClick = onBlock) {
+                        Text("Engelle", color = MaterialTheme.colorScheme.error)
                     }
-                    slotHeroes.forEach { hero ->
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            RingAvatar(
-                                imageUrl = hero.imageUrl,
-                                name = hero.name,
-                                tint = MaterialTheme.colorScheme.primary,
-                                dimen = 44.dp
+                }
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RingAvatar(
+                        imageUrl = friendImage(friend, heroes),
+                        name = friend.name,
+                        tint = MaterialTheme.colorScheme.primary,
+                        dimen = 72.dp
+                    )
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            friend.name,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.ExtraBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            "ID: ${friend.code.ifBlank { "-" }}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        "Hakkımda",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        friend.about.ifBlank { "Hakkımda bilgisi yok" },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (friend.about.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant
+                        else MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Ana karakterler",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (slotHeroes.isEmpty()) {
+                            Text(
+                                "Seçilmemiş",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Text(hero.name, style = MaterialTheme.typography.labelSmall)
+                        }
+                        slotHeroes.forEach { hero ->
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                RingAvatar(
+                                    imageUrl = hero.imageUrl,
+                                    name = hero.name,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    dimen = 44.dp
+                                )
+                                Text(hero.name, style = MaterialTheme.typography.labelSmall)
+                            }
                         }
                     }
                 }
+
                 if (friend.spotifyUrl.isNotBlank()) {
                     TextButton(onClick = { uriHandler.openUri(friend.spotifyUrl) }) {
-                        Text("Spotify bağlantısı")
+                        Text("Spotify profilini aç")
                     }
                 } else {
                     Text(
@@ -309,11 +407,8 @@ private fun FriendProfileDialog(friend: FriendProfile, heroes: List<Hero>, onDis
                     )
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Kapat") }
         }
-    )
+    }
 }
 
 /** Profil fotoğrafı: önce Spotify fotoğrafı, yoksa profil karakteri. */
