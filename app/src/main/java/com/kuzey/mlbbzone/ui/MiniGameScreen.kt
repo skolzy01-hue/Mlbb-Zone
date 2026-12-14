@@ -79,8 +79,9 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
         }
     }
 
+    // Alt boşluk: "Sonraki tur" düğmesi sistem gezinme çubuğunun ve yüzen barın üstünde kalır.
     Column(
-        modifier = modifier.padding(horizontal = 20.dp),
+        modifier = modifier.padding(start = 20.dp, end = 20.dp, bottom = LocalBottomBarInset.current),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Surface(
@@ -145,7 +146,6 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
         if (!roundOver) {
             LazyColumn(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = PaddingValues(bottom = LocalBottomBarInset.current),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(suggestions) { hero ->
