@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -93,6 +94,7 @@ fun ProfileScreen(
     onSignOut: () -> Unit
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     var profile by remember { mutableStateOf(ProfileStore.load(context)) }
     // Hangi seçici açık: bir ana karakter kutusu (indeks), profil fotoğrafı ya da tema paneli.
     var pickingSlot by remember { mutableStateOf<Int?>(null) }
@@ -141,9 +143,8 @@ fun ProfileScreen(
         SpotifyScreen(
             modifier = modifier,
             currentUrl = profile.spotifyUrl,
-            currentPhoto = profile.spotifyPhoto,
-            onSave = { url, photo ->
-                update(profile.copy(spotifyUrl = url, spotifyPhoto = photo))
+            onSave = { url ->
+                update(profile.copy(spotifyUrl = url))
                 showSpotify = false
             },
             onBack = { showSpotify = false }
@@ -459,6 +460,12 @@ fun ProfileScreen(
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
+                    }
+                    if (profile.spotifyUrl.isNotBlank()) {
+                        TextButton(
+                            onClick = { uriHandler.openUri(profile.spotifyUrl) },
+                            modifier = Modifier.padding(start = 8.dp)
+                        ) { Text("Spotify profilimi aç") }
                     }
                 }
             }

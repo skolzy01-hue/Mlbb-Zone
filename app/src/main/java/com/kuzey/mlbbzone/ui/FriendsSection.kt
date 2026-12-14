@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PersonRemove
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -321,9 +323,19 @@ private fun FriendProfileDialog(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = onRemove) { Text("Arkadaşlıktan çıkar") }
-                    TextButton(onClick = onBlock) {
-                        Text("Engelle", color = MaterialTheme.colorScheme.error)
+                    IconButton(onClick = onRemove) {
+                        Icon(
+                            Icons.Filled.PersonRemove,
+                            contentDescription = "Arkadaşlıktan çıkar",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    IconButton(onClick = onBlock) {
+                        Icon(
+                            Icons.Filled.Block,
+                            contentDescription = "Engelle",
+                            tint = MaterialTheme.colorScheme.error
+                        )
                     }
                 }
 
@@ -399,21 +411,14 @@ private fun FriendProfileDialog(
                     TextButton(onClick = { uriHandler.openUri(friend.spotifyUrl) }) {
                         Text("Spotify profilini aç")
                     }
-                } else {
-                    Text(
-                        "Spotify bağlantısı yok",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
             }
         }
     }
 }
 
-/** Profil fotoğrafı: önce Spotify fotoğrafı, yoksa profil karakteri. */
+/** Profil fotoğrafı: seçilen profil karakteri. */
 private fun friendImage(friend: FriendProfile, heroes: List<Hero>): String? {
-    if (friend.spotifyPhoto.isNotBlank()) return friend.spotifyPhoto
     return heroes.firstOrNull { it.name == friend.avatarHero }?.imageUrl
 }
 

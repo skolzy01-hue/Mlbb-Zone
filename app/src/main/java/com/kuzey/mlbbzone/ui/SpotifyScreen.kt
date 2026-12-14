@@ -26,17 +26,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-/** Spotify bağlantısı sayfası: profil fotoğrafı ve profil linki. Arkadaşların profil kartında görünür. */
+/** Spotify profil linki sayfası. Link profilde ve arkadaş kartında görünür, tıklanınca Spotify açılır. */
 @Composable
 fun SpotifyScreen(
     modifier: Modifier = Modifier,
     currentUrl: String,
-    currentPhoto: String,
-    onSave: (url: String, photo: String) -> Unit,
+    onSave: (url: String) -> Unit,
     onBack: () -> Unit
 ) {
     var url by remember { mutableStateOf(currentUrl) }
-    var photo by remember { mutableStateOf(currentPhoto) }
 
     Column(
         modifier = modifier
@@ -51,17 +49,9 @@ fun SpotifyScreen(
             Text("Spotify bağlantısı", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
         }
         Text(
-            "Spotify profil fotoğrafının ve profil linkinin bağlantısını gir. Arkadaşlarının profil kartında görünür.",
+            "Spotify profil linkini gir. Profilinde görünür ve tıklanınca Spotify uygulamasında açılır.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        OutlinedTextField(
-            value = photo,
-            onValueChange = { photo = it.trim() },
-            label = { Text("Profil fotoğrafı bağlantısı") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp)
         )
         OutlinedTextField(
             value = url,
@@ -72,7 +62,7 @@ fun SpotifyScreen(
             shape = RoundedCornerShape(14.dp)
         )
         Button(
-            onClick = { onSave(url, photo) },
+            onClick = { onSave(url) },
             modifier = Modifier.fillMaxWidth()
         ) { Text("Kaydet") }
     }
