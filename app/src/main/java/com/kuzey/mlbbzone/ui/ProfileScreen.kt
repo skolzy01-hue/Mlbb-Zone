@@ -21,6 +21,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import android.content.ClipData
+import android.content.ClipboardManager
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.LaunchedEffect
+import com.kuzey.mlbbzone.data.FriendsRepository
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.HelpOutline
@@ -88,6 +94,9 @@ fun ProfileScreen(
     var pickingAvatar by remember { mutableStateOf(false) }
     var pickingTheme by remember { mutableStateOf(false) }
     var showTerms by remember { mutableStateOf(false) }
+    var myCode by remember { mutableStateOf<String?>(null) }
+    var editingNickname by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { FriendsRepository.ensureUser().onSuccess { myCode = it } }
 
     fun update(newProfile: Profile) {
         profile = newProfile
@@ -113,6 +122,32 @@ fun ProfileScreen(
         return
     }
 
+    if (editingNickname) {
+        var draft by remember { mutableStateOf(profile.nickname) }
+        AlertDialog(
+            onDismissRequest = { editingNickname = false },
+            title = { Text("Takma ad") },
+            text = {
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = { if (it.length <= MAX_NICKNAME) draft = it },
+                    singleLine = true,
+                    supportingText = { Text("En fazla $MAX_NICKNAME karakter") },
+                    shape = RoundedCornerShape(14.dp)
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    update(profile.copy(nickname = draft.trim()))
+                    editingNickname = false
+                }) { Text("Kaydet") }
+            },
+            dismissButton = {
+                TextButton(onClick = { editingNickname = false }) { Text("İptal") }
+            }
+        )
+    }
+
     Column(modifier.verticalScroll(rememberScrollState())) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(end = 8.dp),
@@ -132,9 +167,6 @@ fun ProfileScreen(
             modifier = Modifier.padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Arkadaşlık: kod, kod ile ekleme, istekler, arkadaş listesi
-            FriendsSection()
-
             // Üst kart: profil fotoğrafı (dokununca değişir) ve takma ad
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -176,40 +208,46 @@ fun ProfileScreen(
                         }
                     }
                     Spacer(Modifier.width(14.dp))
-                    Column {
-                        Text(
-                            profile.nickname.ifBlank { "Misafir Oyuncu" },
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                        Text(
-                            "Profil fotoğrafını değiştirmek için dokun",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    Column(Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                profile.nickname.ifBlank { "Misafir Oyuncu" },
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.ExtraBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            IconButton(onClick = { editingNickname = true }, modifier = Modifier.size(36.dp)) {
+                                Icon(
+                                    Icons.Filled.Edit,
+                                    contentDescription = "Takma adı düzenle",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "Arkadaş kodu: ${myCode ?: "..."}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            TextButton(
+                                onClick = {
+                                    val code = myCode ?: return@TextButton
+                                    val cm = context.getSystemService(ClipboardManager::class.java)
+                                    cm.setPrimaryClip(ClipData.newPlainText("Arkadaş kodu", code))
+                                },
+                                enabled = myCode != null
+                            ) { Text("Kopyala", style = MaterialTheme.typography.labelMedium) }
+                        }
                     }
                 }
             }
 
-            // Takma ad
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 1.dp
-            ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = profile.nickname,
-                        onValueChange = { if (it.length <= MAX_NICKNAME) update(profile.copy(nickname = it)) },
-                        label = { Text("Takma ad") },
-                        supportingText = { Text("En fazla $MAX_NICKNAME karakter") },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        shape = RoundedCornerShape(14.dp)
-                    )
-                }
-            }
+            // Arkadaşlık: arkadaş ekle, istekler, arkadaşlarım
+            FriendsSection()
 
             // Ana karakterler: küçük, yan yana üç kutu
             Surface(

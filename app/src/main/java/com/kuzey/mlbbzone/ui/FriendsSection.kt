@@ -1,7 +1,6 @@
 package com.kuzey.mlbbzone.ui
 
-import android.content.ClipData
-import android.content.ClipboardManager
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -9,9 +8,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,7 +29,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kuzey.mlbbzone.data.FriendItem
@@ -34,18 +37,20 @@ import com.kuzey.mlbbzone.data.FriendUser
 import com.kuzey.mlbbzone.data.FriendsRepository
 import kotlinx.coroutines.launch
 
-/** Profil ekranındaki arkadaşlık bölümü: kod, kod ile ekleme, istekler, arkadaş listesi. */
+/**
+ * Profil ekranındaki arkadaşlık bölümü: kod ile ekleme, istekler (kutucukta, tik/çarpı), arkadaş listesi.
+ * Arkadaş kodu profil kartında gösterilir (ProfileScreen).
+ */
 @Composable
 fun FriendsSection(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    var myCode by remember { mutableStateOf<String?>(null) }
     var incoming by remember { mutableStateOf<List<FriendRequest>>(emptyList()) }
     var friends by remember { mutableStateOf<List<FriendItem>>(emptyList()) }
     var query by remember { mutableStateOf("") }
     var found by remember { mutableStateOf<FriendUser?>(null) }
     var message by remember { mutableStateOf("") }
+    var showRequests by remember { mutableStateOf(false) }
 
     fun reload() {
         scope.launch {
@@ -54,42 +59,16 @@ fun FriendsSection(modifier: Modifier = Modifier) {
         }
     }
 
-    LaunchedEffect(Unit) {
-        FriendsRepository.ensureUser()
-            .onSuccess { myCode = it }
-            .onFailure { message = "Arkadaş kodu alınamadı: ${it.message}" }
-        reload()
-    }
+    LaunchedEffect(Unit) { reload() }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         FriendCard {
-            Text("Arkadaş Kodun", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    myCode ?: "Yükleniyor...",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.weight(1f)
-                )
-                OutlinedButton(
-                    onClick = {
-                        val code = myCode ?: return@OutlinedButton
-                        val cm = context.getSystemService(ClipboardManager::class.java)
-                        cm.setPrimaryClip(ClipData.newPlainText("Arkadaş kodu", code))
-                        message = "Kod kopyalandı"
-                    },
-                    enabled = myCode != null
-                ) { Text("Kopyala") }
-            }
             Text(
-                "Arkadaşların bu kodla seni ekleyebilir.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                "Arkadaş Ekle",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
             )
-        }
-
-        FriendCard {
-            Text("Arkadaş Ekle", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = query,
@@ -146,34 +125,31 @@ fun FriendsSection(modifier: Modifier = Modifier) {
             }
         }
 
-        FriendCard {
-            Text(
-                "İstekler (${incoming.size})",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-            if (incoming.isEmpty()) {
-                Text("Bekleyen istek yok.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            incoming.forEach { request ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(request.fromName, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    TextButton(onClick = {
-                        scope.launch {
-                            FriendsRepository.decline(request).onFailure { message = it.message ?: "Reddedilemedi" }
-                            reload()
-                        }
-                    }) { Text("Reddet") }
-                    Button(onClick = {
-                        scope.launch {
-                            FriendsRepository.accept(request)
-                                .onSuccess { message = "${request.fromName} ile arkadaş oldunuz" }
-                                .onFailure { message = it.message ?: "Kabul edilemedi" }
-                            reload()
-                        }
-                    }) { Text("Kabul") }
-                }
+        // İstekler: dokununca kutucukta açılır, tik ile kabul, çarpı ile reddedilir
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { showRequests = true },
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 1.dp
+        ) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "İstekler",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    if (incoming.isEmpty()) "Yok" else "${incoming.size} bekliyor",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
 
@@ -203,6 +179,46 @@ fun FriendsSection(modifier: Modifier = Modifier) {
         if (message.isNotEmpty()) {
             Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
+    }
+
+    if (showRequests) {
+        AlertDialog(
+            onDismissRequest = { showRequests = false },
+            title = { Text("İstekler") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (incoming.isEmpty()) {
+                        Text("Bekleyen istek yok.", style = MaterialTheme.typography.bodyMedium)
+                    }
+                    incoming.forEach { request ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(request.fromName, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                            IconButton(onClick = {
+                                scope.launch {
+                                    FriendsRepository.decline(request).onFailure { message = it.message ?: "Reddedilemedi" }
+                                    reload()
+                                }
+                            }) {
+                                Icon(Icons.Filled.Close, contentDescription = "Reddet", tint = MaterialTheme.colorScheme.error)
+                            }
+                            IconButton(onClick = {
+                                scope.launch {
+                                    FriendsRepository.accept(request)
+                                        .onSuccess { message = "${request.fromName} ile arkadaş oldunuz" }
+                                        .onFailure { message = it.message ?: "Kabul edilemedi" }
+                                    reload()
+                                }
+                            }) {
+                                Icon(Icons.Filled.Check, contentDescription = "Kabul et", tint = MaterialTheme.colorScheme.primary)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showRequests = false }) { Text("Kapat") }
+            }
+        )
     }
 }
 
