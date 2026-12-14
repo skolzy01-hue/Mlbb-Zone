@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.outlined.Forum
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Shield
@@ -40,6 +42,7 @@ import com.kuzey.mlbbzone.data.ThemeChoice
 import com.kuzey.mlbbzone.data.ThemeStore
 import com.kuzey.mlbbzone.ui.ChatScreen
 import com.kuzey.mlbbzone.ui.HeroesScreen
+import com.kuzey.mlbbzone.ui.HomeScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
 import com.kuzey.mlbbzone.ui.LoginScreen
 import com.kuzey.mlbbzone.ui.MiniGamesScreen
@@ -58,6 +61,7 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Tab(val title: String, val selected: ImageVector, val unselected: ImageVector) {
+    HOME("Ana Ekran", Icons.Filled.Home, Icons.Outlined.Home),
     HEROES("Karakterler", Icons.Filled.Shield, Icons.Outlined.Shield),
     ITEMS("İtemler", Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
     CHAT("Sohbet", Icons.Filled.Forum, Icons.Outlined.Forum),
@@ -76,7 +80,7 @@ private fun App() {
     var accentId by remember { mutableStateOf(initial.accentId) }
     fun persist() = ThemeStore.save(context, ThemeChoice(presetId, accentId, mode.name))
 
-    var tab by remember { mutableStateOf(Tab.HEROES) }
+    var tab by remember { mutableStateOf(Tab.HOME) }
     var signedIn by remember { mutableStateOf(FirebaseAuth.getInstance().currentUser != null) }
     val content by produceState(DataRepository.fallback) { value = DataRepository.load() }
 
@@ -122,6 +126,7 @@ private fun App() {
         ) { padding ->
             val modifier = Modifier.padding(padding).fillMaxSize()
             when (tab) {
+                Tab.HOME -> HomeScreen(modifier)
                 Tab.HEROES -> HeroesScreen(modifier, content.heroes, content.lanes)
                 Tab.ITEMS -> ItemsScreen(modifier, content.items)
                 Tab.CHAT -> ChatScreen(modifier)
