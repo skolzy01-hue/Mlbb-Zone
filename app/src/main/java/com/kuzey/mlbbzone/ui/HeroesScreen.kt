@@ -189,5 +189,13 @@ private fun HeroDetail(hero: Hero) {
         Spacer(Modifier.height(4.dp))
         SectionCard(title = "Pasif Özellik", body = hero.passive)
         SectionCard(title = "Yetenekler", body = hero.skills)
+        hero.build?.let { build ->
+            SectionCard(
+                title = "Önerilen Dizilim",
+                body = build.items.joinToString("\n") { "· $it" }
+            )
+            SectionCard(title = "Önerilen Amblem", body = build.emblem)
+            SectionCard(title = "Önerilen Savaş Büyüsü", body = build.battleSpell)
+        }
     }
 }

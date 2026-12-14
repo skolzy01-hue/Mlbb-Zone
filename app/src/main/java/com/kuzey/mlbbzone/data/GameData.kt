@@ -11,8 +11,27 @@ object GameData {
     private fun heroImage(name: String): String =
         "file:///android_asset/heroes/" + name.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_') + ".png"
 
+    /**
+     * Önerilen buildler. Granger: 2. sıradaki profesyonel plan (Tak1., %82 kazanma, 1729 maç).
+     * Amblem adları henüz girilmedi; ekran görüntüsündeki 4 amblem ikonu eşleştirilmeli.
+     */
+    private val heroBuilds: Map<String, HeroBuild> = mapOf(
+        "Granger" to HeroBuild(
+            items = listOf(
+                "Avcı Darbesi",
+                "Gök Kıran",
+                "Lanetli Miğfer",
+                "Korkunç Silah",
+                "Umutsuzluk Kılıcı",
+                "Atlantis Kargısı"
+            ),
+            emblem = "Amblem seti henüz adlandırılmadı",
+            battleSpell = "Işınlan"
+        )
+    )
+
     private fun hero(name: String, role: HeroRole, lanes: List<String>) =
-        Hero(name, role, lanes, imageUrl = heroImage(name))
+        Hero(name, role, lanes, imageUrl = heroImage(name), build = heroBuilds[name])
 
     val heroes: List<Hero> = listOf(
         hero("Aamon", HeroRole.ASSASSIN, listOf("Orman")),
