@@ -132,6 +132,9 @@ fun ProfileScreen(
             modifier = Modifier.padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // Arkadaşlık: kod, kod ile ekleme, istekler, arkadaş listesi
+            FriendsSection()
+
             // Üst kart: profil fotoğrafı (dokununca değişir) ve takma ad
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -493,12 +496,6 @@ private fun ThemePickerContent(
             }
         }
 
-        // Arkadaşlık: kod, kod ile ekleme, istekler, arkadaş listesi
-        Column(
-            modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)
-        ) {
-            FriendsSection()
-        }
     }
 }
 
