@@ -4,13 +4,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -58,7 +59,7 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
     val shownHints = minOf(wrong.size, MAX_HINTS)
     val suggestions = remember(input, heroes) {
         val q = input.trim()
-        if (q.isEmpty()) emptyList() else heroes.filter { it.name.startsWith(q, ignoreCase = true) }.take(8)
+        if (q.isEmpty()) emptyList() else heroes.filter { it.name.startsWith(q, ignoreCase = true) }
     }
 
     fun submit(name: String) {
@@ -78,9 +79,7 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
     }
 
     Column(
-        modifier = modifier
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp),
+        modifier = modifier.padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Surface(
@@ -143,23 +142,30 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
         )
 
         if (!roundOver) {
-            suggestions.forEach { hero ->
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { submit(hero.name) },
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(suggestions) { hero ->
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { submit(hero.name) },
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant
                     ) {
-                        Text(hero.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                        Text(hero.role.label, style = MaterialTheme.typography.labelMedium, color = roleColor(hero.role))
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(hero.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                            Text(hero.role.label, style = MaterialTheme.typography.labelMedium, color = roleColor(hero.role))
+                        }
                     }
                 }
             }
+        } else {
+            Spacer(Modifier.weight(1f))
         }
 
         if (message.isNotEmpty()) {
