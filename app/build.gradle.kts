@@ -19,8 +19,8 @@ android {
         applicationId = "com.kuzey.mlbbzone"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // Sabit debug anahtarı: her CI build'inde aynı SHA-1 çıksın diye repoda tutulur (yalnızca debug için).
