@@ -29,7 +29,7 @@ object GameData {
             battleSpell = "Işınlan"
         ),
         "Alice" to HeroBuild(
-            items = listOf("Sihirli Bot", "Vahşi Güç Zırhı", "Kâhin", "Konsantre Enerji", "Azapdar Omuzluğu", "Alev Atışı"),
+            items = listOf("Sihirli Bot", "Vahşi Güç Zırhı", "Kâhin", "Konsantre Enerji", "Azapdar Omuzluğu", "Kalkan"),
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Pençe"
         ),
@@ -571,9 +571,6 @@ object GameData {
         gear("Ölümsüzlük", "Savunma", "olumsuzluk", 2120,
             listOf("+850 Can", "+15 Fiziksel Savunma"),
             passive = "Eşsiz Pasif - Ölümsüz: Öldükten 2.5 saniye sonra 16% Can ve 150(+70*Kahraman Seviyesi) hasar emebilen bir kalkan ile diriltir. Kalkan 3 saniye sürer. Bu etkinin 210 saniyelik bir bekleme süresi vardır."),
-        gear("Konsantre Enerji", "Büyü", "konsantre_en", 0,
-            listOf("Bilgi güncellenecek"),
-            passive = "Eşsiz pasif yok"),
         gear("Ayaz", "Savunma", "ayaz", 2010,
             listOf("+40 Fiziksel Savunma", "+40 Büyü Direnci", "+5% Hareket Hızı"),
             passive = "Eşsiz Pasif - Hisar Kalkanı: 5 birim içerisindeki her rakip kahraman başına 8 Fiziksel Savunma ve Büyü Direnci kazandırır. Bu etki 40 ile sınırlıdır.\nEşsiz Pasif - Can Laneti: 5 birim yakındaki rakiplerin kalkanını ve Can Yenilemesini 1 saniye boyunca normalin 60% kadarına düşürür."),
