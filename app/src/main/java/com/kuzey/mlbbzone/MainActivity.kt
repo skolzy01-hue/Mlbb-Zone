@@ -209,8 +209,8 @@ private fun FloatingTabBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Mod
                         Box(
                             modifier = Modifier
                                 .width(48.dp)
-                                .height(28.dp)
-                                .clip(RoundedCornerShape(14.dp))
+                                .height(24.dp)
+                                .clip(RoundedCornerShape(12.dp))
                                 .background(
                                     if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
                                     else Color.Transparent
@@ -221,12 +221,13 @@ private fun FloatingTabBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Mod
                                 imageVector = if (isSelected) t.selected else t.unselected,
                                 contentDescription = t.title,
                                 tint = tint,
-                                modifier = Modifier.size(22.dp)
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                         Text(
                             t.title,
                             fontSize = 9.5.sp,
+                            lineHeight = 10.sp,
                             maxLines = 1,
                             softWrap = false,
                             color = tint
