@@ -248,6 +248,12 @@ fun ProfileScreen(
                 }
             }
 
+            // Çıkış: hesaptan çık, giriş ekranına dön
+            OutlinedButton(
+                onClick = onSignOut,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Çıkış yap", color = MaterialTheme.colorScheme.error) }
+
             // Arkadaşlık: arkadaş ekle, istekler, arkadaşlarım
             FriendsSection()
 
@@ -464,13 +470,6 @@ fun ProfileScreen(
             }
         }
 
-        OutlinedButton(
-            onClick = onSignOut,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 24.dp)
-        ) { Text("Çıkış yap", color = MaterialTheme.colorScheme.error) }
     }
 }
 
