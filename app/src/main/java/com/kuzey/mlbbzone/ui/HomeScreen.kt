@@ -56,7 +56,7 @@ private fun AppHeader() {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Image(
-            painter = painterResource(R.mipmap.ic_launcher),
+            painter = painterResource(R.drawable.app_logo),
             contentDescription = "Uygulama ikonu",
             modifier = Modifier
                 .size(40.dp)
