@@ -135,7 +135,8 @@ private fun App() {
             return@MlbbTheme
         }
         // İçerik tam ekran; alttaki yarı saydam bar içeriğin üstünde yüzer.
-        Box(Modifier.fillMaxSize()) {
+        // Üstte durum çubuğu boşluğu: içerik saat ve pilin altından başlar. Arka plan yine tam ekran.
+        Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
             CompositionLocalProvider(LocalBottomBarInset provides BottomBarClearance) {
                 val modifier = Modifier.fillMaxSize()
                 when (tab) {
