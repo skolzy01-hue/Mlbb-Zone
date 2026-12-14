@@ -472,6 +472,7 @@ fun ProfileScreen(
 
             Spacer(Modifier.height(16.dp))
         }
+        Spacer(Modifier.height(LocalBottomBarInset.current))
     }
 
     if (pickingTheme) {

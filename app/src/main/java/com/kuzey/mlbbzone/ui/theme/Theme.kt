@@ -2,10 +2,18 @@ package com.kuzey.mlbbzone.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.drawRect
+import androidx.compose.ui.platform.LocalContentColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import com.kuzey.mlbbzone.data.HeroRole
@@ -100,12 +108,33 @@ fun roleColor(role: HeroRole): Color = when (role) {
 fun MlbbTheme(darkTheme: Boolean, preset: ThemePreset, accent: Color, content: @Composable () -> Unit) {
     val scheme = if (darkTheme) darkScheme(preset, accent) else lightScheme(accent)
     MaterialTheme(colorScheme = scheme) {
-        // Yazı rengini ve arka planı tüm ekrana tek yerden veriyoruz.
-        Surface(
-            color = MaterialTheme.colorScheme.background,
-            contentColor = MaterialTheme.colorScheme.onBackground
-        ) {
-            content()
+        // Arka plan: tema rengine yakın dumanlı bir ışıma. Yazı rengi de buradan verilir.
+        val bg = MaterialTheme.colorScheme.background
+        val glow = MaterialTheme.colorScheme.primary
+        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .drawBehind {
+                        drawRect(bg)
+                        drawRect(
+                            brush = Brush.radialGradient(
+                                colors = listOf(glow.copy(alpha = 0.38f), Color.Transparent),
+                                center = Offset(size.width * 0.85f, 0f),
+                                radius = size.width * 1.1f
+                            )
+                        )
+                        drawRect(
+                            brush = Brush.radialGradient(
+                                colors = listOf(glow.copy(alpha = 0.16f), Color.Transparent),
+                                center = Offset(0f, size.height * 0.55f),
+                                radius = size.width * 0.9f
+                            )
+                        )
+                    }
+            ) {
+                content()
+            }
         }
     }
 }

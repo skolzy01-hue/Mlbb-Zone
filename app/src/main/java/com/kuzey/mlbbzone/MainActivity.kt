@@ -43,6 +43,10 @@ import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.runtime.CompositionLocalProvider
+import com.kuzey.mlbbzone.ui.BottomBarClearance
+import com.kuzey.mlbbzone.ui.LocalBottomBarInset
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -130,83 +134,105 @@ private fun App() {
             LoginScreen(onSignedIn = { signedIn = true })
             return@MlbbTheme
         }
-        Scaffold(
-            bottomBar = {
-                Surface(color = MaterialTheme.colorScheme.surface) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.navigationBars)
-                            .height(64.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Tab.entries.forEach { t ->
-                            val selected = tab == t
-                            val tint = if (selected) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurfaceVariant
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight()
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null
-                                    ) { tab = t },
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .width(48.dp)
-                                        .height(28.dp)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(
-                                            if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
-                                            else Color.Transparent
-                                        ),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = if (selected) t.selected else t.unselected,
-                                        contentDescription = t.title,
-                                        tint = tint,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                }
-                                Text(
-                                    t.title,
-                                    fontSize = 9.5.sp,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    color = tint
-                                )
-                            }
+        // İçerik tam ekran; alttaki yarı saydam bar içeriğin üstünde yüzer.
+        Box(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalBottomBarInset provides BottomBarClearance) {
+                val modifier = Modifier.fillMaxSize()
+                when (tab) {
+                    Tab.HOME -> HomeScreen(modifier)
+                    Tab.HEROES -> HeroesScreen(modifier, content.heroes, content.lanes)
+                    Tab.ITEMS -> ItemsScreen(modifier, content.items)
+                    Tab.CHAT -> ChatScreen(modifier)
+                    Tab.GAMES -> MiniGamesScreen(modifier, content.heroes)
+                    Tab.PROFILE -> ProfileScreen(
+                        modifier = modifier,
+                        themeMode = mode,
+                        presetId = presetId,
+                        accentId = accentId,
+                        onModeChange = { mode = it; persist() },
+                        onPresetChange = { presetId = it; persist() },
+                        onAccentChange = { accentId = it; persist() },
+                        heroes = content.heroes,
+                        onSignOut = {
+                            FirebaseAuth.getInstance().signOut()
+                            signedIn = false
                         }
-                    }
+                    )
                 }
             }
-        ) { padding ->
-            val modifier = Modifier.padding(padding).fillMaxSize()
-            when (tab) {
-                Tab.HOME -> HomeScreen(modifier)
-                Tab.HEROES -> HeroesScreen(modifier, content.heroes, content.lanes)
-                Tab.ITEMS -> ItemsScreen(modifier, content.items)
-                Tab.CHAT -> ChatScreen(modifier)
-                Tab.GAMES -> MiniGamesScreen(modifier, content.heroes)
-                Tab.PROFILE -> ProfileScreen(
-                    modifier = modifier,
-                    themeMode = mode,
-                    presetId = presetId,
-                    accentId = accentId,
-                    onModeChange = { mode = it; persist() },
-                    onPresetChange = { presetId = it; persist() },
-                    onAccentChange = { accentId = it; persist() },
-                    heroes = content.heroes,
-                    onSignOut = {
-                        FirebaseAuth.getInstance().signOut()
-                        signedIn = false
+            FloatingTabBar(
+                selected = tab,
+                onSelect = { tab = it },
+                modifier = Modifier.align(Alignment.BottomCenter)
+            )
+        }
+    }
+}
+
+@Composable
+private fun FloatingTabBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+            .fillMaxWidth()
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(68.dp),
+            shape = RoundedCornerShape(34.dp),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.55f),
+            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
+        ) {
+            Row(
+                Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Tab.entries.forEach { t ->
+                    val isSelected = selected == t
+                    val tint = if (isSelected) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) { onSelect(t) },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(48.dp)
+                                .height(28.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(
+                                    if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+                                    else Color.Transparent
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = if (isSelected) t.selected else t.unselected,
+                                contentDescription = t.title,
+                                tint = tint,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                        Text(
+                            t.title,
+                            fontSize = 9.5.sp,
+                            maxLines = 1,
+                            softWrap = false,
+                            color = tint
+                        )
                     }
-                )
+                }
             }
         }
     }

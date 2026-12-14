@@ -159,6 +159,7 @@ fun HeroPage(hero: Hero, modifier: Modifier = Modifier, onBack: () -> Unit) {
                 }
             }
         }
+        Spacer(Modifier.height(LocalBottomBarInset.current))
     }
 }
 

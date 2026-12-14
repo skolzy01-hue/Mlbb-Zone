@@ -3,6 +3,7 @@ package com.kuzey.mlbbzone.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -144,6 +145,7 @@ fun MiniGameScreen(modifier: Modifier = Modifier, heroes: List<Hero>) {
         if (!roundOver) {
             LazyColumn(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
+                contentPadding = PaddingValues(bottom = LocalBottomBarInset.current),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(suggestions) { hero ->

@@ -44,6 +44,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         HomeSection("Bugün En Çok Banlananlar")
         HomeSection("Maçlar")
         Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(LocalBottomBarInset.current))
     }
 }
 

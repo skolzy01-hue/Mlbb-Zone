@@ -53,7 +53,7 @@ fun TermsScreen(modifier: Modifier = Modifier, onBack: () -> Unit) {
         )
 
         LazyColumn(
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 8.dp + LocalBottomBarInset.current),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             GAME_TERMS.forEach { section ->
