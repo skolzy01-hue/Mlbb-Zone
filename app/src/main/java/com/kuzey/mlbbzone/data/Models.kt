@@ -16,6 +16,16 @@ data class HeroBuild(
     val battleSpell: String
 )
 
+/** Kahramanın tek bir yeteneği: pasif, Q, W veya ulti. */
+data class HeroAbility(
+    val slot: String,
+    val name: String,
+    val tags: String,
+    val cooldown: String?,
+    val description: String,
+    val icon: String? = null
+)
+
 data class Hero(
     val name: String,
     val role: HeroRole,
@@ -23,7 +33,8 @@ data class Hero(
     val imageUrl: String? = null,
     val passive: String = "Açıklama eklenecek",
     val skills: String = "Açıklama eklenecek",
-    val build: HeroBuild? = null
+    val build: HeroBuild? = null,
+    val abilities: List<HeroAbility> = emptyList()
 )
 
 data class Item(

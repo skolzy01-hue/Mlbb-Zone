@@ -30,8 +30,51 @@ object GameData {
         )
     )
 
+    /** Yetenekler: sıra pasif, Q (1. beceri), W (2. beceri), ulti. Granger ekran görüntülerinden. */
+    private val heroAbilities: Map<String, List<HeroAbility>> = mapOf(
+        "Granger" to listOf(
+            HeroAbility(
+                slot = "Pasif",
+                name = "Kapriçyo",
+                tags = "Hasar · Güçlendirme",
+                cooldown = null,
+                description = "Granger'ın kendine has İblis Avcısı Tabancası ve Topu, İblis Enerjisi ile çalışır. Her iki silah da 800 maksimum Enerji ile başlar. Tabanca her saniye 8% Enerji yenilerken Top her saniye 2% Enerji yeniler. Minyon veya orman canavarı kesildiğinde bu silahların maksimum Enerji miktarı kalıcı olarak sırasıyla 6 / 6 artar ve anında 5% / 5% Enerji yeniler. Bir rakip kahramandan skor veya asist alındığında ise her iki silahın maksimum Enerji değeri kalıcı olarak 12 artar ve anında 10% Enerji yeniler.\n\nHer 1% Bekleme Süresi Düşürme 2 Fiziksel Saldırı değerine dönüşür. İblis Enerjisi tüketimleri Enerji Tüketimi Azaltma etkilerinden yararlanmaz.",
+                icon = "file:///android_asset/skills/granger_pasif.png"
+            ),
+            HeroAbility(
+                slot = "Q",
+                name = "Rapsodi",
+                tags = "Ani Hasar",
+                cooldown = "BS: 0.3",
+                description = "Granger, Tabancasıyla 6 seri atış gerçekleştirir ve her atış 60 (+45% Fiziksel Saldırı) Fiziksel Hasar verip 70 Tabanca Enerjisi tüketir. Son atış kesin olarak kritik vurur. Ateş ederken Granger'ın Hareket Hızı 10% artar.\n\nEnerji bittiğinde veya beceri tekrar kullanıldığında Granger ateş etmeyi durdurur. Rapsodi'nin bekleme süresi yoktur ancak en az 420 Tabanca Enerjisi olduğunda kullanılabilir.\n\nTaban Hasar: Sv.1 60 · Sv.2 68 · Sv.3 76 · Sv.4 84 · Sv.5 92 · Sv.6 100",
+                icon = "file:///android_asset/skills/granger_q.png"
+            ),
+            HeroAbility(
+                slot = "W",
+                name = "Rondo",
+                tags = "Sıçrama · Güçlendirme",
+                cooldown = "BS: 12.0",
+                description = "Granger, İblis Avcısı atışını kullanarak hedeflenen yöne atılır ve Tabancasına anında 15% Enerji yükler.\n\nRapsodi kullanıldığı esnada Rondo becerisi de kullanılabilir. Rapsodi bir rakibe her isabet ettiğinde, Rondo'nun bekleme süresi 0.5 saniye azalır.\n\nEnerji Yenileme: Sv.1 15% · Sv.2 17% · Sv.3 19% · Sv.4 21% · Sv.5 23% · Sv.6 25%",
+                icon = "file:///android_asset/skills/granger_w.png"
+            ),
+            HeroAbility(
+                slot = "Ulti",
+                name = "Ölüm Sonatı",
+                tags = "Ani Hasar · Yavaşlatma",
+                cooldown = "BS: 0.6 · Enerji Tüketimi: 250",
+                description = "Granger, Topuyla hedeflenen yöne ateş ederek tutturduğu ilk rakip kahramana ve patlama yarıçapındaki diğer hedeflere 150 (+110% Fiziksel Saldırı) Fiziksel Hasar verir. Vurulan hedefler kısa bir süreliğine yavaşlar. Granger her atış sonrasında Joystick yönüne doğru yuvarlanabilir.\n\nRapsodi ateşlenirken Ölüm Sonatı kullanılabilir. Ölüm Sonatı'nın kısa bir bekleme süresi vardır ve her atış 250 Top Enerjisi tüketir.\n\nTaban Hasar: Sv.1 150 · Sv.2 200 · Sv.3 250",
+                icon = "file:///android_asset/skills/granger_ult.png"
+            )
+        )
+    )
+
     private fun hero(name: String, role: HeroRole, lanes: List<String>) =
-        Hero(name, role, lanes, imageUrl = heroImage(name), build = heroBuilds[name])
+        Hero(
+            name, role, lanes,
+            imageUrl = heroImage(name),
+            build = heroBuilds[name],
+            abilities = heroAbilities[name].orEmpty()
+        )
 
     val heroes: List<Hero> = listOf(
         hero("Aamon", HeroRole.ASSASSIN, listOf("Orman")),

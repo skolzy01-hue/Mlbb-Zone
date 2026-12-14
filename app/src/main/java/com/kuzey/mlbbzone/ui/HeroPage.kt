@@ -3,6 +3,7 @@ package com.kuzey.mlbbzone.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.kuzey.mlbbzone.data.GameData
+import com.kuzey.mlbbzone.data.HeroAbility
 import com.kuzey.mlbbzone.data.Hero
 import com.kuzey.mlbbzone.ui.theme.roleColor
 
@@ -108,8 +113,13 @@ fun HeroPage(hero: Hero, modifier: Modifier = Modifier, onBack: () -> Unit) {
                 }
             }
 
-            SectionCard(title = "Pasif Özellik", body = hero.passive)
-            SectionCard(title = "Yetenekler", body = hero.skills)
+            if (hero.abilities.isNotEmpty()) {
+                SectionTitle("Pasif ve Yetenekler")
+                AbilityPicker(hero.abilities)
+            } else {
+                SectionCard(title = "Pasif Özellik", body = hero.passive)
+                SectionCard(title = "Yetenekler", body = hero.skills)
+            }
 
             hero.build?.let { build ->
                 SectionTitle("Önerilen Build")
@@ -150,6 +160,53 @@ fun HeroPage(hero: Hero, modifier: Modifier = Modifier, onBack: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun AbilityPicker(abilities: List<HeroAbility>) {
+    var selected by remember(abilities) { mutableStateOf(0) }
+    val current = abilities[selected.coerceIn(0, abilities.lastIndex)]
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        abilities.forEachIndexed { index, ability ->
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.clickable { selected = index }
+            ) {
+                AsyncImage(
+                    model = ability.icon,
+                    contentDescription = ability.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(CircleShape)
+                        .border(
+                            width = if (index == selected) 2.5.dp else 1.dp,
+                            color = if (index == selected) BuildGold else Color.White.copy(alpha = 0.25f),
+                            shape = CircleShape
+                        )
+                )
+                Text(
+                    ability.slot,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (index == selected) BuildGold else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+
+    val header = buildString {
+        append(current.name)
+        if (current.cooldown != null) append("  ·  ").append(current.cooldown)
+    }
+    SectionCard(
+        title = "${current.slot}: $header",
+        body = "${current.tags}\n\n${current.description}"
+    )
 }
 
 @Composable
