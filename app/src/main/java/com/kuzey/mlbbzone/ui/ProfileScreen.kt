@@ -35,6 +35,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -85,7 +86,8 @@ fun ProfileScreen(
     onModeChange: (ThemeMode) -> Unit,
     onPresetChange: (String) -> Unit,
     onAccentChange: (String) -> Unit,
-    heroes: List<Hero>
+    heroes: List<Hero>,
+    onSignOut: () -> Unit
 ) {
     val context = LocalContext.current
     var profile by remember { mutableStateOf(ProfileStore.load(context)) }
@@ -534,6 +536,13 @@ private fun ThemePickerContent(
             }
         }
 
+        OutlinedButton(
+            onClick = onSignOut,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp)
+        ) { Text("Çıkış yap", color = MaterialTheme.colorScheme.error) }
     }
 }
 

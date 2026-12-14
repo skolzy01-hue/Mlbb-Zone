@@ -46,7 +46,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import kotlinx.coroutines.delay
+import com.kuzey.mlbbzone.ui.SplashScreen
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -101,6 +104,7 @@ private fun App() {
 
     var tab by remember { mutableStateOf(Tab.HOME) }
     var signedIn by remember { mutableStateOf(FirebaseAuth.getInstance().currentUser != null) }
+    var splashDone by remember { mutableStateOf(false) }
     val content by produceState(DataRepository.fallback) { value = DataRepository.load() }
 
     val dark = when (mode) {
@@ -114,6 +118,14 @@ private fun App() {
         preset = presetById(presetId),
         accent = accentById(accentId).color
     ) {
+        LaunchedEffect(Unit) {
+            delay(3000)
+            splashDone = true
+        }
+        if (!splashDone) {
+            SplashScreen()
+            return@MlbbTheme
+        }
         if (!signedIn) {
             LoginScreen(onSignedIn = { signedIn = true })
             return@MlbbTheme
@@ -189,7 +201,11 @@ private fun App() {
                     onModeChange = { mode = it; persist() },
                     onPresetChange = { presetId = it; persist() },
                     onAccentChange = { accentId = it; persist() },
-                    heroes = content.heroes
+                    heroes = content.heroes,
+                    onSignOut = {
+                        FirebaseAuth.getInstance().signOut()
+                        signedIn = false
+                    }
                 )
             }
         }
