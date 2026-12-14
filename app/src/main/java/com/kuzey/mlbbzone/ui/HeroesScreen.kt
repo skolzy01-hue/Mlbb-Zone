@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -42,12 +44,26 @@ import com.kuzey.mlbbzone.ui.theme.roleColor
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HeroesScreen(modifier: Modifier = Modifier, allHeroes: List<Hero>, lanes: List<String>) {
+    // Filtreler ve kaydırma konumu burada tutulur ki karakter sayfasından dönünce korunsun.
     var openHero by remember { mutableStateOf<Hero?>(null) }
+    var selectedRole by remember { mutableStateOf<HeroRole?>(null) }
+    var selectedLane by remember { mutableStateOf<String?>(null) }
+    val gridState = rememberLazyGridState()
     val open = openHero
     if (open != null) {
         HeroPage(hero = open, modifier = modifier, onBack = { openHero = null })
     } else {
-        HeroList(modifier = modifier, allHeroes = allHeroes, lanes = lanes, onOpen = { openHero = it })
+        HeroList(
+            modifier = modifier,
+            allHeroes = allHeroes,
+            lanes = lanes,
+            selectedRole = selectedRole,
+            onRoleChange = { selectedRole = it },
+            selectedLane = selectedLane,
+            onLaneChange = { selectedLane = it },
+            gridState = gridState,
+            onOpen = { openHero = it }
+        )
     }
 }
 
@@ -57,11 +73,13 @@ private fun HeroList(
     modifier: Modifier,
     allHeroes: List<Hero>,
     lanes: List<String>,
+    selectedRole: HeroRole?,
+    onRoleChange: (HeroRole?) -> Unit,
+    selectedLane: String?,
+    onLaneChange: (String?) -> Unit,
+    gridState: LazyGridState,
     onOpen: (Hero) -> Unit
 ) {
-    var selectedRole by remember { mutableStateOf<HeroRole?>(null) }
-    var selectedLane by remember { mutableStateOf<String?>(null) }
-
     val heroes = remember(allHeroes, selectedRole, selectedLane) {
         allHeroes.filter { hero ->
             (selectedRole == null || hero.role == selectedRole) &&
@@ -71,6 +89,7 @@ private fun HeroList(
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(4),
+        state = gridState,
         modifier = modifier,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp + LocalBottomBarInset.current),
         verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -91,14 +110,14 @@ private fun HeroList(
                         PillChip(
                             label = "Tümü",
                             selected = selectedRole == null,
-                            onClick = { selectedRole = null }
+                            onClick = { onRoleChange(null) }
                         )
                     }
                     items(HeroRole.entries) { role ->
                         PillChip(
                             label = role.label,
                             selected = selectedRole == role,
-                            onClick = { selectedRole = if (selectedRole == role) null else role }
+                            onClick = { onRoleChange(if (selectedRole == role) null else role) }
                         )
                     }
                 }
@@ -110,7 +129,7 @@ private fun HeroList(
                         PillChip(
                             label = lane,
                             selected = selectedLane == lane,
-                            onClick = { selectedLane = if (selectedLane == lane) null else lane }
+                            onClick = { onLaneChange(if (selectedLane == lane) null else lane) }
                         )
                     }
                 }
