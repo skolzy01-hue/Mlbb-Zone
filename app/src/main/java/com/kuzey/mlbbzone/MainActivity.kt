@@ -41,6 +41,7 @@ import com.kuzey.mlbbzone.data.DataRepository
 import com.kuzey.mlbbzone.data.ThemeChoice
 import com.kuzey.mlbbzone.data.ThemeStore
 import com.kuzey.mlbbzone.ui.ChatScreen
+import androidx.compose.ui.unit.sp
 import com.kuzey.mlbbzone.ui.HeroesScreen
 import com.kuzey.mlbbzone.ui.HomeScreen
 import com.kuzey.mlbbzone.ui.ItemsScreen
@@ -118,7 +119,14 @@ private fun App() {
                                     contentDescription = t.title
                                 )
                             },
-                            label = { Text(t.title) }
+                            label = {
+                                Text(
+                                    t.title,
+                                    fontSize = 9.5.sp,
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
                         )
                     }
                 }
