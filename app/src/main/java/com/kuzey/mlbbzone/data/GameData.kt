@@ -20,7 +20,7 @@ object GameData {
             items = listOf(
                 "Avcı Darbesi",
                 "Gök Kıran",
-                "Lanetli Miğfer",
+                "Sihirli Bot",
                 "Korkunç Silah",
                 "Umutsuzluk Kılıcı",
                 "Atlantis Kargısı"
