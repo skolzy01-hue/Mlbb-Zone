@@ -29,7 +29,7 @@ object GameData {
             battleSpell = "Işınlan"
         ),
         "Alice" to HeroBuild(
-            items = listOf("Sihirli Bot", "Vahşi Güç Zırhı", "Kâhin", "Konsantre Enerji", "Azapdar Omuzluğu", "Kalkan"),
+            items = listOf("Sihirli Bot", "Vahşi Güç Zırhı", "Kâhin", "Konsantre Enerji", "Azapdar Omuzluğu", "Kader Saati"),
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Pençe"
         ),
@@ -44,7 +44,7 @@ object GameData {
             battleSpell = "Taşlaştır"
         ),
         "Franco" to HeroBuild(
-            items = listOf("Sürat Botu", "Zonya", "Fâni Zaman", "Ayaz", "Valkür'ün Kalkanı", "Ölümsüzlük"),
+            items = listOf("Sürat Botu", "Kış Tacı", "Fâni Zaman", "Ayaz", "Valkür'ün Kalkanı", "Ölümsüzlük"),
             emblem = "Amblem seti henüz adlandırılmadı",
             battleSpell = "Işınlan"
         )
