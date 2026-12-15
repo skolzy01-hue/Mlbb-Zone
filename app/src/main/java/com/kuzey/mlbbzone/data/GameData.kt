@@ -52,6 +52,176 @@ object GameData {
 
     /** Yetenekler: sıra pasif, Q (1. beceri), W (2. beceri), ulti. Granger ekran görüntülerinden. */
     private val heroAbilities: Map<String, List<HeroAbility>> = mapOf(
+        "Minotaur" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Öfkenin Tezahürü",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Minotaur bir beceri kullandıktan sonra Motivasyon edinir ve 3 saniye boyunca rakip kahramanlardan aldığı hasarın 5 (+1*Kahraman Seviyesi)% kadarı Can yeniler.\n\nÖfkeli Durum: Motivasyon'dan edinilen Can Yenilemesi 200% olur.",
+                icon = "file:///android_asset/skills/minotaur_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Umutsuzluk Vuruşu",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "12.0",
+                description = "Minotaur hedeflenen noktaya atlar ve oradaki rakiplere 325 (+60% Fiziksel Saldırı) Fiziksel Hasar verip onları kısa süreliğine havaya savurur. Yakalanan rakipler aynı zamanda %40 yavaşlar ve Minotaur da 2 saniye boyunca Temel Saldırılarını geliştirir. (Gelişmiş Temel Saldırılar ekstra 25 (+5% Can) Fiziksel Hasar verir.)\n\nÖfkeli Durum: Minotaur'un atlaması daha geniş bir alana etki eder ve fazladan 25 (+5% Can) Fiziksel Hasar verir.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.5 · Sv.3 11.0 · Sv.4 10.5 · Sv.5 10.0 · Sv.6 9.5\nTaban Hasar: 325 · 360 · 395 · 430 · 465 · 500",
+                icon = "file:///android_asset/skills/minotaur_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Motivasyon Kükreyişi",
+                tags = "İyileştirme · Güçlendirme",
+                cooldown = "10.0",
+                description = "Minotaur kendisini ve yakınındaki en düşük Cana sahip dost kahramanı iyileştirerek ikisi için de 220 (+60% Büyü Gücü) Can yeniler. Ayrıca Kaybettiği Canın değerinin %8 kadarını ek olarak yeniler.\n\nÖfkeli Durum: Minotaur kendisini ve yakınındaki tüm dost kahramanları iyileştirir.\n\nBekleme Süresi: Sv.1 10.0 · Sv.2 9.5 · Sv.3 9.0 · Sv.4 8.5 · Sv.5 8.0 · Sv.6 7.5\nCan Yenileme: 220 · 240 · 260 · 280 · 300 · 320",
+                icon = "file:///android_asset/skills/minotaur_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Minoslu Öfkesi",
+                tags = "Kontrol",
+                cooldown = "60.0",
+                description = "Öfke bana yıkım gücü veriyor!\n\nMinotaur, Öfkeli Duruma girerek yere 3 ağır darbe indirir. İlk 2 darbe yakındaki rakiplere 180 (+85% Fiziksel Saldırı) Fiziksel Hasar verip onları %60 yavaşlatırken, son darbe ise 200 (+85% Fiziksel Saldırı) Gerçek Hasar verip onları 0.8 saniyeliğine havaya savurur. Minotaur yere darbeler indirdiği esnada Kontrol Bağışıklığı kazanır.\n\nÖfkeli Durum 12 saniye sürer ve bu süreçte Minotaur'un diğer becerileri gelişir.\n\nBekleme Süresi: Sv.1 60.0 · Sv.2 55.0 · Sv.3 50.0\nTaban Hasar: 180 · 240 · 300\nGerçek Hasar: 200 · 250 · 300",
+                icon = "file:///android_asset/skills/minotaur_ult.png"
+            )
+        ),
+        "Johnson" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Elektronik Hava Yastığı",
+                tags = "Kalkan",
+                cooldown = null,
+                description = "Johnson'ın canı %30 altına düştüğünde 10 saniyeliğine 300 (+700% Büyü Gücü) hasar emebilen bir kalkan kazanır. Bu etkinin 100 saniye bekleme süresi vardır.",
+                icon = "file:///android_asset/skills/johnson_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Darbeli Anahtar",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "8.0",
+                description = "Johnson, hedeflenen noktaya İngiliz anahtarı fırlatarak oradaki rakiplere 120 (+220% Büyü Gücü) Büyü Hasarı verir ve onları 0.8 saniyeliğine sersemletir.\n\nTaban Hasar: Sv.1 120 · Sv.2 140 · Sv.3 160 · Sv.4 180 · Sv.5 200 · Sv.6 220",
+                icon = "file:///android_asset/skills/johnson_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Elektromanyetik Dalgalar",
+                tags = "Alan Hasarı · Yavaşlatma",
+                cooldown = "10.0",
+                description = "Johnson kalkanını kaldırarak hedeflenen yönde yelpaze şeklindeki bir alanda bulunan rakiplere sürekli olarak 120 (+60% Büyü Gücü) Büyü Hasarı verir ve 2 saniyeliğine Hareket Hızlarını ve Savunma değerlerini %10 azaltır (3 yükle sınırlıdır).\n\nJohnson bu süreçte Temel Saldırı atabilir ve diğer becerilerini kullanabilir.\n\nBekleme Süresi: Sv.1 10.0 · Sv.2 9.6 · Sv.3 9.2 · Sv.4 8.8 · Sv.5 8.4 · Sv.6 8.0\nTaban Hasar: 120 · 140 · 160 · 180 · 200 · 220",
+                icon = "file:///android_asset/skills/johnson_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Kökle Gazı",
+                tags = "Değişim · Kontrol",
+                cooldown = "36.0",
+                description = "Pasif: Johnson'ın Büyü Gücü değeri %10 artar.\n\nAktif: Johnson bir arabaya dönüşür. Yakınındaki dost kahramanlar Arabaya Atla butonunu kullanarak onunla seyahat edebilir (aynı anda sadece 1 kişi binebilir). Araba bir rakip kahramana çarptığında patlar ve yakındaki rakiplere 300 (+240% Büyü Gücü) - 450 (+360% Büyü Gücü) Büyü Hasarı vererek onları 0.5-1 saniyeliğine sersemletir (sürüş süresiyle orantılıdır). Ayrıca çarpma konumunda elektrikli bir alan oluşturarak içerisindeki rakiplere sürekli olarak 60 (+20% Büyü Gücü) Büyü Hasarı verir ve onları yavaşlatır.\nJohnson bu beceriyi kullandığında konumu 3 saniye boyunca rakiplere görünür hâle gelir.\n\nBekleme Süresi: Sv.1 36.0 · Sv.2 33.0 · Sv.3 30.0\nSavunma Bonusu: %10 · %20 · %30\nMinimum Hasar: 300 · 350 · 400",
+                icon = "file:///android_asset/skills/johnson_ult.png"
+            )
+        ),
+        "Gatotkaca" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Çelik Kemikler",
+                tags = "Güçlendirme · İyileştirme",
+                cooldown = null,
+                description = "Gatotkaca kendi kaybettiği Canının %2 kadarı Kalkan kazanır (200 ile sınırlıdır). Aldığı her 300 hasar başına (hasar azaltmadan önce hesaplanır) 5 Öfke kazanır (100 ile sınırlıdır).\n\n25 Öfkeye ulaştığında Gatotkaca'nın bir sonraki Temel Saldırısı gelişir ve tüm Öfkesini tüketerek (100% Fiziksel Saldırı) (+200% Büyü Gücü) (+ 8.2-11 * Tüketilen Öfke) Büyü Hasarı verir (kahraman seviyesiyle orantılıdır) ve (8 * Tüketilen Öfke) Can yeniler.",
+                icon = "file:///android_asset/skills/gatotkaca_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Demir Yumruk Patlaması",
+                tags = "Alan Hasarı · Yavaşlatma",
+                cooldown = "8.0",
+                description = "Gatotkaca yere vurarak hedeflenen doğrultuda parçalanmış bir bölge oluşturur ve oradaki rakiplere 200 (+150% Büyü Gücü) Büyü Hasarı verir. Parçalanmış bölgedeki rakipler her saniye 100 (+20% Büyü Gücü) Büyü Hasarı alır ve %30 yavaşlar.\n\nBekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\nTaban Hasar: 200 · 220 · 240 · 260 · 280 · 300\nSürekli Hasar: 100 · 110 · 120 · 130 · 140 · 150",
+                icon = "file:///android_asset/skills/gatotkaca_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Kırılmaz",
+                tags = "Kontrol · Sıçrama",
+                cooldown = "12.0",
+                description = "Gatotkaca odaklanmaya başlar ve ardından bir savaş narasıyla hedeflenen yöne atılır. Ayrıca yolu üzerindeki rakipleri kışkırtarak kendisine saldırmaya zorlar ve onlara 0.9 - 1.5 saniye boyunca 200 (+100% Büyü Gücü) Büyü Hasarı verir. Kışkırtma süresi ve atılma mesafesi, odaklanma süresiyle orantılıdır. Bu beceriyi atılma hamlesinden önce iptal etmek kalan bekleme süresinin %50 kadarını iade eder.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.6 · Sv.3 11.2 · Sv.4 10.8 · Sv.5 10.4 · Sv.6 10.0\nTaban Hasar: 200 · 220 · 240 · 260 · 280 · 300",
+                icon = "file:///android_asset/skills/gatotkaca_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Koruyucu Avatar",
+                tags = "Kontrol · Sıçrama",
+                cooldown = "54.0",
+                description = "Bir adım dünyayı korku içinde bırakır.\n\nGatotkaca hedeflenen noktaya atlar ve yakaladığı rakiplere 500 (+300% Büyü Gücü) Büyü Hasarı verip onları 1 saniyeliğine havaya savurur. Alanın merkezine yakın olan rakipler daha uzun süre havaya savrulurken alanın kenarındaki rakipler ise becerinin merkezine çekilir.\n\nKamera, beceri göstergesiyle birlikte hareket eder ancak fazladan görüş sağlamaz.\n\nBekleme Süresi: Sv.1 54.0 · Sv.2 50.0 · Sv.3 46.0\nTaban Hasar: 500 · 750 · 1000",
+                icon = "file:///android_asset/skills/gatotkaca_ult.png"
+            )
+        ),
+        "Grock" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Taştan Tabya",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Grock can değerinin %14 kadarı kalkan kazanır ve bir sonraki Temel Saldırısını hedefin can değerinin %4 (+2% Kalkan Gücü) kadarı Fiziksel Hasar verecek şekilde güçlendirir (kahraman olmayan birimlere karşı en fazla 300 (+20*Kahraman Seviyesi)). Bekleme Süresi: 18 - 12 saniye (seviyeyle azalır). Bir duvarın dibindeyken bu bekleme süresi %200 azalır.\n\nGrock'un becerileri kesintiye uğratılamaz ve kalkan etkinken ekstra %30 (+6*Kahraman Seviyesi) Kalkan kazanır.",
+                icon = "file:///android_asset/skills/grock_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Heybetli Savuruş",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "8.0",
+                description = "Grock heybetli bir savurma hamlesi yapar ve vurduğu rakiplere 240 (+100% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Arkasında duvar bulunan rakipler bu saldırıya yakalanınca duvara çarpıp havaya savrulur ve Can değerinin %4 (+2% Kalkan Gücü) kadarı ekstra Fiziksel Hasar alır (kahraman olmayan birimlere karşı en fazla 300 (+20*Kahraman Seviyesi)). Arkasında duvar bulunmayan rakipler ise sadece hafifçe geriye savrulur.\n\nBekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\nTaban Hasar: 240 · 280 · 320 · 360 · 400 · 440",
+                icon = "file:///android_asset/skills/grock_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Kaya Seddi",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "14.0",
+                description = "Grock kısa bir odaklanmanın ardından hedeflenen alanda taştan bir duvar oluşturarak 100 (+60% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir ve rakipleri kendine doğru çeker.\n\nTekrar Kullan: Duvar erkenden kaldırılır.\n\nBekleme Süresi: Sv.1 14.0 · Sv.2 13.2 · Sv.3 12.4 · Sv.4 11.6 · Sv.5 10.8 · Sv.6 10.0\nTaban Hasar: 100 · 120 · 140 · 160 · 180 · 200",
+                icon = "file:///android_asset/skills/grock_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Tektonik Yıkım",
+                tags = "Sıçrama · Alan Hasarı",
+                cooldown = "55.0",
+                description = "Cesur insan hiçbir şeyden korkmaz.\n\nGrock ileri doğru fırlayarak Kontrol Bağışıklığı kazanır ve yolu üzerindeki rakiplere 100 (+50% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Bir duvara çarptığında ise anında durur ve devasa bir patlama yaratarak yakındaki rakipleri 1 saniyeliğine havaya savurur ve onlara 650 (+300% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Eğer bu beceri bir duvara çarpmazsa bekleme süresinin %50 kadarı iade edilir.\n\nBekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\nTaban Hasar: 100 · 100 · 100\nPatlama Hasarı: 650 · 850 · 1050",
+                icon = "file:///android_asset/skills/grock_ult.png"
+            )
+        ),
+        "Hylos" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Kan Çıkmazı",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Hylos kazandığı her 2.5 Ekstra Can başına ekstra 1 Maksimum Mana kazanır.\nManası tükendiğinde Can tüketerek becerilerini kullanmaya devam edebilir.",
+                icon = "file:///android_asset/skills/hylos_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Kanun ve Düzen",
+                tags = "Kontrol · Hasar",
+                cooldown = "12.0",
+                description = "Hylos 3 saniyeliğine %50 Hareket Hızı kazanır ve bu süreçte bir sonraki Temel Saldırısını geliştirir. Gelişmiş Temel Saldırı 300 (+80% Büyü Gücü) Büyü Hasarı verip hedefi geriye savurur ve onu 1 saniye boyunca sersemletir.\n\nEkstra Hareket Hızı bu süre boyunca hızla azalır ve Gelişmiş Temel Saldırı kullanıldıktan sonra kaybolur.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.2 · Sv.3 10.4 · Sv.4 9.6 · Sv.5 8.8 · Sv.6 8.0\nBeceri Maliyeti: 80 · 90 · 100 · 110 · 120 · 130\nTaban Hasar: 300 · 350 · 400 · 450 · 500 · 550",
+                icon = "file:///android_asset/skills/hylos_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Gazap Çemberi",
+                tags = "Alan Hasarı · Zayıflatma",
+                cooldown = "1.0",
+                description = "Hylos, Gazap Çemberi'ni açığa çıkararak çevresindeki rakiplere her saniye 100 (+20% Büyü Gücü) Büyü Hasarı verir, onları %4 yavaşlatır ve Saldırı Hızlarını 2.5 saniyeliğine %7.5 azaltır (8 yükle sınırlıdır). Her yük aynı zamanda rakibin Gazap Çemberi'nden alacağı hasarı %5 arttırır. Gazap Çemberi açık olduğu sürece her saniye 30 Mana tüketir.\n\nTekrar Kullan: Hylos, Gazap Çemberi'ni kapatır.\n\nBeceri Maliyeti: 30 · 40 · 50 · 60 · 70 · 80\nSaniye Başına Hasar: 100 · 130 · 160 · 190 · 220 · 250\nHareket Hızı Azaltma: %4 · %4 · %5 · %5 · %6 · %6\nSaldırı Hızı Azaltma: %7.5 · %9 · %10.5 · %12 · %13.5 · %15\nHasar Bonusu: %5 · %8 · %11 · %14 · %17 · %20",
+                icon = "file:///android_asset/skills/hylos_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Görkemli Yol",
+                tags = "Hız Artışı · İyileştirme",
+                cooldown = "40.0",
+                description = "Hylos hedeflenen yöne 6 saniye süren devasa bir patika oluşturur ve bu patikanın üzerindeki rakiplerin Hareket Hızı 1 saniyeliğine %75 azalır.\nHylos patikanın üzerindeyken Yavaşlatma Bağışıklığı kazanır ve her saniye Can değerinin %3 kadarını yeniler. Patika üzerindeki dost kahramanlar ekstra %60 Hareket Hızı kazanırken rakip kahramanlar ise %25 yavaşlar.\n\nBekleme Süresi: Sv.1 40.0 · Sv.2 36.0 · Sv.3 32.0\nBeceri Maliyeti: 150 · 300 · 450\nCan Yenileme: %3 · %4 · %5\nHareket Hızı Bonusu: %60 · %65 · %70\nYavaşlatma Etkisi: %25 · %35 · %45",
+                icon = "file:///android_asset/skills/hylos_ult.png"
+            )
+        ),
         "Granger" to listOf(
             HeroAbility(
                 slot = "Pasif",
