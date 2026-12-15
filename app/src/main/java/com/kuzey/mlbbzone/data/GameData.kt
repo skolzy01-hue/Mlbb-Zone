@@ -66,7 +66,7 @@ object GameData {
                 name = "Kadim Tohum",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "8.0",
-                description = "Belerick hedeflenen alana Kadim Tohum fırlatır. Minyonlara %80 fazla hasar verir.\n\nBekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\nBeceri Maliyeti: 60 · 66 · 72 · 78 · 84 · 90 Mana\nTaban Hasar: 200 · 220 · 240 · 260 · 280 · 300\nEkstra Hasar: 200 · 220 · 240 · 260 · 280 · 300",
+                description = "Belerick hedeflenen alana Kadim Tohum fırlatır. Minyonlara %80 fazla hasar verir.\n\n· Bekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\n· Beceri Maliyeti: 60 · 66 · 72 · 78 · 84 · 90 Mana\n· Taban Hasar: 200 · 220 · 240 · 260 · 280 · 300\n· Ekstra Hasar: 200 · 220 · 240 · 260 · 280 · 300",
                 icon = "file:///android_asset/skills/belerick_q.png"
             ),
             ab(
@@ -74,7 +74,7 @@ object GameData {
                 name = "Doğa Darbesi",
                 tags = "Hız Artışı · İyileştirme",
                 cooldown = "14.0",
-                description = "Belerick doğa darbesi ile hasar verir ve Can yeniler.\n\nBekleme Süresi: Sv.1 14.0 · Sv.2 13.4 · Sv.3 12.8 · Sv.4 12.2 · Sv.5 11.6 · Sv.6 11.0\nBeceri Maliyeti: 60 · 70 · 80 · 90 · 100 · 110 Mana\nTaban Hasar: 300 · 330 · 360 · 390 · 420 · 450\nCan Yenileme: 240 · 288 · 336 · 384 · 432 · 480",
+                description = "Belerick doğa darbesi ile hasar verir ve Can yeniler.\n\n· Bekleme Süresi: Sv.1 14.0 · Sv.2 13.4 · Sv.3 12.8 · Sv.4 12.2 · Sv.5 11.6 · Sv.6 11.0\n· Beceri Maliyeti: 60 · 70 · 80 · 90 · 100 · 110 Mana\n· Taban Hasar: 300 · 330 · 360 · 390 · 420 · 450\n· Can Yenileme: 240 · 288 · 336 · 384 · 432 · 480",
                 icon = "file:///android_asset/skills/belerick_w.png"
             ),
             ab(
@@ -82,7 +82,7 @@ object GameData {
                 name = "Tabiatın Hiddeti",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "50.0",
-                description = "Belerick alan hasarı verip rakipleri kontrol eder.\n\nBekleme Süresi: Sv.1 50.0 · Sv.2 46.0 · Sv.3 42.0\nBeceri Maliyeti: 150 Mana\nTaban Hasar: 100 · 150 · 200",
+                description = "Belerick alan hasarı verip rakipleri kontrol eder.\n\n· Bekleme Süresi: Sv.1 50.0 · Sv.2 46.0 · Sv.3 42.0\n· Beceri Maliyeti: 150 Mana\n· Taban Hasar: 100 · 150 · 200",
                 icon = "file:///android_asset/skills/belerick_ult.png"
             ),
         ),
@@ -100,7 +100,7 @@ object GameData {
                 name = "Tiranın İntikamı",
                 tags = "Sıçrama · Kontrol",
                 cooldown = "15.0",
-                description = "Khufra hedef yöne sıçrar ve yolundaki rakiplere hasar verip onları havaya savurur.\n\nBekleme Süresi: Sv.1 15.0 · Sv.2 14.0 · Sv.3 13.0 · Sv.4 12.0 · Sv.5 11.0 · Sv.6 10.0\nBeceri Maliyeti: 80 · 85 · 90 · 95 · 100 · 105 Mana\nYol Hasarı: 50 · 60 · 70 · 80 · 90 · 100\nHavaya Savurma Hasarı: 50 · 60 · 70 · 80 · 90 · 100",
+                description = "Khufra hedef yöne sıçrar ve yolundaki rakiplere hasar verip onları havaya savurur.\n\n· Bekleme Süresi: Sv.1 15.0 · Sv.2 14.0 · Sv.3 13.0 · Sv.4 12.0 · Sv.5 11.0 · Sv.6 10.0\n· Beceri Maliyeti: 80 · 85 · 90 · 95 · 100 · 105 Mana\n· Yol Hasarı: 50 · 60 · 70 · 80 · 90 · 100\n· Havaya Savurma Hasarı: 50 · 60 · 70 · 80 · 90 · 100",
                 icon = "file:///android_asset/skills/khufra_q.png"
             ),
             ab(
@@ -108,7 +108,7 @@ object GameData {
                 name = "Zıplayan Top",
                 tags = "Yavaşlatma · Güçlendirme",
                 cooldown = "10.0",
-                description = "Khufra zıplayan bir top yaratır ve savunmasını artırır.\n\nBekleme Süresi: Sv.1 10.0 · Sv.2 9.5 · Sv.3 9.0 · Sv.4 8.5 · Sv.5 8.0 · Sv.6 7.5\nBeceri Maliyeti: 70 · 75 · 80 · 85 · 90 · 95 Mana\nSavunma Artışı: %30 · %44 · %58 · %72 · %86 · %100\nTaban Hasar: 50 · 60 · 70 · 80 · 90 · 100",
+                description = "Khufra zıplayan bir top yaratır ve savunmasını artırır.\n\n· Bekleme Süresi: Sv.1 10.0 · Sv.2 9.5 · Sv.3 9.0 · Sv.4 8.5 · Sv.5 8.0 · Sv.6 7.5\n· Beceri Maliyeti: 70 · 75 · 80 · 85 · 90 · 95 Mana\n· Savunma Artışı: %30 · %44 · %58 · %72 · %86 · %100\n· Taban Hasar: 50 · 60 · 70 · 80 · 90 · 100",
                 icon = "file:///android_asset/skills/khufra_w.png"
             ),
             ab(
@@ -116,7 +116,7 @@ object GameData {
                 name = "Tiranın Öfkesi",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "50.0",
-                description = "Khufra alan hasarı verir ve rakipleri yavaşlatır.\n\nBekleme Süresi: Sv.1 50 · Sv.2 45 · Sv.3 40\nBeceri Maliyeti: 150 · 200 · 250 Mana\nTaban Hasar: 300 · 450 · 600\nYavaşlatma Süresi: 1.25 · 1.5 · 1.75 saniye",
+                description = "Khufra alan hasarı verir ve rakipleri yavaşlatır.\n\n· Bekleme Süresi: Sv.1 50 · Sv.2 45 · Sv.3 40\n· Beceri Maliyeti: 150 · 200 · 250 Mana\n· Taban Hasar: 300 · 450 · 600\n· Yavaşlatma Süresi: 1.25 · 1.5 · 1.75 saniye",
                 icon = "file:///android_asset/skills/khufra_ult.png"
             ),
         ),
@@ -134,7 +134,7 @@ object GameData {
                 name = "Buzul Ay Kalkanı",
                 tags = "Kalkan · Güçlendirme",
                 cooldown = "8.0",
-                description = "Esmeralda kendisine bir kalkan oluşturur.\n\nBeceri Maliyeti: 40 · 48 · 56 · 64 · 72 · 80 Mana\nTemel Kalkan: 500 · 600 · 700 · 800 · 900 · 1000",
+                description = "Esmeralda kendisine bir kalkan oluşturur.\n\n· Beceri Maliyeti: 40 · 48 · 56 · 64 · 72 · 80 Mana\n· Temel Kalkan: 500 · 600 · 700 · 800 · 900 · 1000",
                 icon = "file:///android_asset/skills/esmeralda_q.png"
             ),
             ab(
@@ -142,7 +142,7 @@ object GameData {
                 name = "Yıldız Tozu Dansı",
                 tags = "Alan Hasarı · Güçlendirme",
                 cooldown = "4.5",
-                description = "Esmeralda yıldız tozu dansı ile alan hasarı verir.\n\nBekleme Süresi: Sv.1 4.5 · Sv.2 4.3 · Sv.3 4.1 · Sv.4 3.9 · Sv.5 3.7 · Sv.6 3.5\nBeceri Maliyeti: 35 · 42 · 49 · 56 · 63 · 70 Mana\nTaban Hasar: 240 · 280 · 320 · 360 · 400 · 440\nEkstra Hasar: 300 · 350 · 400 · 450 · 500 · 550",
+                description = "Esmeralda yıldız tozu dansı ile alan hasarı verir.\n\n· Bekleme Süresi: Sv.1 4.5 · Sv.2 4.3 · Sv.3 4.1 · Sv.4 3.9 · Sv.5 3.7 · Sv.6 3.5\n· Beceri Maliyeti: 35 · 42 · 49 · 56 · 63 · 70 Mana\n· Taban Hasar: 240 · 280 · 320 · 360 · 400 · 440\n· Ekstra Hasar: 300 · 350 · 400 · 450 · 500 · 550",
                 icon = "file:///android_asset/skills/esmeralda_w.png"
             ),
             ab(
@@ -150,7 +150,7 @@ object GameData {
                 name = "Ay Düşüşü",
                 tags = "Ani Hasar · Sıçrama",
                 cooldown = "30.0",
-                description = "Esmeralda ayı üzerine düşürerek hasar verir.\n\nBekleme Süresi: Sv.1 30 · Sv.2 25 · Sv.3 20\nBeceri Maliyeti: 100 · 150 · 200 Mana\nTaban Hasar: 350 · 500 · 650\nEkstra Hasar: 350 · 500 · 650",
+                description = "Esmeralda ayı üzerine düşürerek hasar verir.\n\n· Bekleme Süresi: Sv.1 30 · Sv.2 25 · Sv.3 20\n· Beceri Maliyeti: 100 · 150 · 200 Mana\n· Taban Hasar: 350 · 500 · 650\n· Ekstra Hasar: 350 · 500 · 650",
                 icon = "file:///android_asset/skills/esmeralda_ult.png"
             ),
         ),
@@ -168,7 +168,7 @@ object GameData {
                 name = "İntikam Saldırısı",
                 tags = "Alan Hasarı · Hız Artışı",
                 cooldown = "8.5",
-                description = "Terizla intikam saldırısı ile alan hasarı verir ve hareket hızı kazanır.\n\nYarma Hasarı: 300 · 330 · 360 · 390 · 420 · 450\nHareket Hızı Bonusu: %15 - %40\nPatlama Hasarı: 300 · 330 · 360 · 390 · 420 · 450",
+                description = "Terizla intikam saldırısı ile alan hasarı verir ve hareket hızı kazanır.\n\n· Yarma Hasarı: 300 · 330 · 360 · 390 · 420 · 450\n· Hareket Hızı Bonusu: %15 - %40\n· Patlama Hasarı: 300 · 330 · 360 · 390 · 420 · 450",
                 icon = "file:///android_asset/skills/terizla_q.png"
             ),
             ab(
@@ -176,7 +176,7 @@ object GameData {
                 name = "İnfaz Saldırısı",
                 tags = "Ani Hasar · Yavaşlatma",
                 cooldown = "9.0",
-                description = "Terizla infaz saldırısı ile hasar verir ve rakipleri yavaşlatır.\n\nBekleme Süresi: Sv.1 9.0 · Sv.2 8.0 · Sv.3 7.0 · Sv.4 6.0 · Sv.5 5.0 · Sv.6 4.0\nTaban Hasar: 90 · 135 · 180 · 225 · 270 · 315\nYüksek Hasar: 225 · 270 · 315 · 360 · 405 · 450\nMinyon Hasar Oranı: %80 - %100",
+                description = "Terizla infaz saldırısı ile hasar verir ve rakipleri yavaşlatır.\n\n· Bekleme Süresi: Sv.1 9.0 · Sv.2 8.0 · Sv.3 7.0 · Sv.4 6.0 · Sv.5 5.0 · Sv.6 4.0\n· Taban Hasar: 90 · 135 · 180 · 225 · 270 · 315\n· Yüksek Hasar: 225 · 270 · 315 · 360 · 405 · 450\n· Minyon Hasar Oranı: %80 - %100",
                 icon = "file:///android_asset/skills/terizla_w.png"
             ),
             ab(
@@ -184,7 +184,7 @@ object GameData {
                 name = "Ceza Noktası",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "50.0",
-                description = "Terizla alana ceza noktası koyar, rakipleri çeker ve hasar verir.\n\nBekleme Süresi: Sv.1 50 · Sv.2 43 · Sv.3 36\nDarbe Hasarı: 300 · 450 · 600\nYavaşlatma: %25 · %35 · %45\nÇekme Hasarı: 150 · 200 · 250",
+                description = "Terizla alana ceza noktası koyar, rakipleri çeker ve hasar verir.\n\n· Bekleme Süresi: Sv.1 50 · Sv.2 43 · Sv.3 36\n· Darbe Hasarı: 300 · 450 · 600\n· Yavaşlatma: %25 · %35 · %45\n· Çekme Hasarı: 150 · 200 · 250",
                 icon = "file:///android_asset/skills/terizla_ult.png"
             ),
         ),
@@ -202,7 +202,7 @@ object GameData {
                 name = "Baxia-Kalkan Birliği",
                 tags = "Hız Artışı · Kontrol",
                 cooldown = "18.0",
-                description = "Baxia ve müttefikleri kalkan birliği oluşturur.\n\nBekleme Süresi: Sv.1 18.0 · Sv.2 17.4 · Sv.3 16.8 · Sv.4 16.2 · Sv.5 15.6 · Sv.6 15.0\nBeceri Maliyeti: 100 · 110 · 120 · 130 · 140 · 150 Mana\nTaban Hasar: 300 · 320 · 340 · 360 · 380 · 400",
+                description = "Baxia ve müttefikleri kalkan birliği oluşturur.\n\n· Bekleme Süresi: Sv.1 18.0 · Sv.2 17.4 · Sv.3 16.8 · Sv.4 16.2 · Sv.5 15.6 · Sv.6 15.0\n· Beceri Maliyeti: 100 · 110 · 120 · 130 · 140 · 150 Mana\n· Taban Hasar: 300 · 320 · 340 · 360 · 380 · 400",
                 icon = "file:///android_asset/skills/baxia_q.png"
             ),
             ab(
@@ -210,7 +210,7 @@ object GameData {
                 name = "Kalkan Ruhu",
                 tags = "Hasar · Yavaşlatma",
                 cooldown = "7.0",
-                description = "Baxia kalkan ruhu ile hasar verir ve rakipleri yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.6 · Sv.3 6.2 · Sv.4 5.8 · Sv.5 5.4 · Sv.6 5.0\nBeceri Maliyeti: 20 · 24 · 28 · 32 · 36 · 40 Mana\nTaban Hasar: 120 · 140 · 160 · 180 · 200 · 220",
+                description = "Baxia kalkan ruhu ile hasar verir ve rakipleri yavaşlatır.\n\n· Bekleme Süresi: Sv.1 7.0 · Sv.2 6.6 · Sv.3 6.2 · Sv.4 5.8 · Sv.5 5.4 · Sv.6 5.0\n· Beceri Maliyeti: 20 · 24 · 28 · 32 · 36 · 40 Mana\n· Taban Hasar: 120 · 140 · 160 · 180 · 200 · 220",
                 icon = "file:///android_asset/skills/baxia_w.png"
             ),
             ab(
@@ -218,7 +218,7 @@ object GameData {
                 name = "Kaplumbağa'nın Kudreti",
                 tags = "Hız Artışı · Alan Hasarı",
                 cooldown = "40.0",
-                description = "Baxia kaplumbağa kudretini kullanarak hız kazanır ve alan hasarı verir.\n\nBekleme Süresi: Sv.1 40 · Sv.2 35 · Sv.3 30\nBeceri Maliyeti: 150 · 175 · 200 Mana\nSüre: 10 · 12 · 14 saniye\nTaban Hasar: 40 · 45 · 50\nHasar Azaltma Artışı: %200 · %230 · %260",
+                description = "Baxia kaplumbağa kudretini kullanarak hız kazanır ve alan hasarı verir.\n\n· Bekleme Süresi: Sv.1 40 · Sv.2 35 · Sv.3 30\n· Beceri Maliyeti: 150 · 175 · 200 Mana\n· Süre: 10 · 12 · 14 saniye\n· Taban Hasar: 40 · 45 · 50\n· Hasar Azaltma Artışı: %200 · %230 · %260",
                 icon = "file:///android_asset/skills/baxia_ult.png"
             ),
         ),
@@ -228,7 +228,7 @@ object GameData {
                 name = "Öfkenin Tezahürü",
                 tags = "Güçlendirme",
                 cooldown = null,
-                description = "Minotaur bir beceri kullandıktan sonra Motivasyon edinir ve 3 saniye boyunca rakip kahramanlardan aldığı hasarın 5 (+1*Kahraman Seviyesi)% kadarı Can yeniler.\n\nÖfkeli Durum: Motivasyon'dan edinilen Can Yenilemesi 200% olur.",
+                description = "Minotaur bir beceri kullandıktan sonra Motivasyon edinir ve 3 saniye boyunca rakip kahramanlardan aldığı hasarın 5 (+1*Kahraman Seviyesi)% kadarı Can yeniler.\n\n· Öfkeli Durum: Motivasyon'dan edinilen Can Yenilemesi 200% olur.",
                 icon = "file:///android_asset/skills/minotaur_pasif.png"
             ),
             ab(
@@ -236,7 +236,7 @@ object GameData {
                 name = "Umutsuzluk Vuruşu",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "12.0",
-                description = "Minotaur hedeflenen noktaya atlar ve oradaki rakiplere 325 (+60% Fiziksel Saldırı) Fiziksel Hasar verip onları kısa süreliğine havaya savurur. Yakalanan rakipler aynı zamanda %40 yavaşlar ve Minotaur da 2 saniye boyunca Temel Saldırılarını geliştirir. (Gelişmiş Temel Saldırılar ekstra 25 (+5% Can) Fiziksel Hasar verir.)\n\nÖfkeli Durum: Minotaur'un atlaması daha geniş bir alana etki eder ve fazladan 25 (+5% Can) Fiziksel Hasar verir.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.5 · Sv.3 11.0 · Sv.4 10.5 · Sv.5 10.0 · Sv.6 9.5\nTaban Hasar: 325 · 360 · 395 · 430 · 465 · 500",
+                description = "Minotaur hedeflenen noktaya atlar ve oradaki rakiplere 325 (+60% Fiziksel Saldırı) Fiziksel Hasar verip onları kısa süreliğine havaya savurur. Yakalanan rakipler aynı zamanda %40 yavaşlar ve Minotaur da 2 saniye boyunca Temel Saldırılarını geliştirir. (Gelişmiş Temel Saldırılar ekstra 25 (+5% Can) Fiziksel Hasar verir.)\n\n· Öfkeli Durum: Minotaur'un atlaması daha geniş bir alana etki eder ve fazladan 25 (+5% Can) Fiziksel Hasar verir.\n\n· Bekleme Süresi: Sv.1 12.0 · Sv.2 11.5 · Sv.3 11.0 · Sv.4 10.5 · Sv.5 10.0 · Sv.6 9.5\n· Taban Hasar: 325 · 360 · 395 · 430 · 465 · 500",
                 icon = "file:///android_asset/skills/minotaur_q.png"
             ),
             ab(
@@ -244,7 +244,7 @@ object GameData {
                 name = "Motivasyon Kükreyişi",
                 tags = "İyileştirme · Güçlendirme",
                 cooldown = "10.0",
-                description = "Minotaur kendisini ve yakınındaki en düşük Cana sahip dost kahramanı iyileştirerek ikisi için de 220 (+60% Büyü Gücü) Can yeniler. Ayrıca Kaybettiği Canın değerinin %8 kadarını ek olarak yeniler.\n\nÖfkeli Durum: Minotaur kendisini ve yakınındaki tüm dost kahramanları iyileştirir.\n\nBekleme Süresi: Sv.1 10.0 · Sv.2 9.5 · Sv.3 9.0 · Sv.4 8.5 · Sv.5 8.0 · Sv.6 7.5\nCan Yenileme: 220 · 240 · 260 · 280 · 300 · 320",
+                description = "Minotaur kendisini ve yakınındaki en düşük Cana sahip dost kahramanı iyileştirerek ikisi için de 220 (+60% Büyü Gücü) Can yeniler. Ayrıca Kaybettiği Canın değerinin %8 kadarını ek olarak yeniler.\n\n· Öfkeli Durum: Minotaur kendisini ve yakınındaki tüm dost kahramanları iyileştirir.\n\n· Bekleme Süresi: Sv.1 10.0 · Sv.2 9.5 · Sv.3 9.0 · Sv.4 8.5 · Sv.5 8.0 · Sv.6 7.5\n· Can Yenileme: 220 · 240 · 260 · 280 · 300 · 320",
                 icon = "file:///android_asset/skills/minotaur_w.png"
             ),
             ab(
@@ -252,7 +252,7 @@ object GameData {
                 name = "Minoslu Öfkesi",
                 tags = "Kontrol",
                 cooldown = "60.0",
-                description = "Öfke bana yıkım gücü veriyor!\n\nMinotaur, Öfkeli Duruma girerek yere 3 ağır darbe indirir. İlk 2 darbe yakındaki rakiplere 180 (+85% Fiziksel Saldırı) Fiziksel Hasar verip onları %60 yavaşlatırken, son darbe ise 200 (+85% Fiziksel Saldırı) Gerçek Hasar verip onları 0.8 saniyeliğine havaya savurur. Minotaur yere darbeler indirdiği esnada Kontrol Bağışıklığı kazanır.\n\nÖfkeli Durum 12 saniye sürer ve bu süreçte Minotaur'un diğer becerileri gelişir.\n\nBekleme Süresi: Sv.1 60.0 · Sv.2 55.0 · Sv.3 50.0\nTaban Hasar: 180 · 240 · 300\nGerçek Hasar: 200 · 250 · 300",
+                description = "Öfke bana yıkım gücü veriyor!\n\nMinotaur, Öfkeli Duruma girerek yere 3 ağır darbe indirir. İlk 2 darbe yakındaki rakiplere 180 (+85% Fiziksel Saldırı) Fiziksel Hasar verip onları %60 yavaşlatırken, son darbe ise 200 (+85% Fiziksel Saldırı) Gerçek Hasar verip onları 0.8 saniyeliğine havaya savurur. Minotaur yere darbeler indirdiği esnada Kontrol Bağışıklığı kazanır.\n\nÖfkeli Durum 12 saniye sürer ve bu süreçte Minotaur'un diğer becerileri gelişir.\n\n· Bekleme Süresi: Sv.1 60.0 · Sv.2 55.0 · Sv.3 50.0\n· Taban Hasar: 180 · 240 · 300\n· Gerçek Hasar: 200 · 250 · 300",
                 icon = "file:///android_asset/skills/minotaur_ult.png"
             )
         ),
@@ -270,7 +270,7 @@ object GameData {
                 name = "Darbeli Anahtar",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "8.0",
-                description = "Johnson, hedeflenen noktaya İngiliz anahtarı fırlatarak oradaki rakiplere 120 (+220% Büyü Gücü) Büyü Hasarı verir ve onları 0.8 saniyeliğine sersemletir.\n\nTaban Hasar: Sv.1 120 · Sv.2 140 · Sv.3 160 · Sv.4 180 · Sv.5 200 · Sv.6 220",
+                description = "Johnson, hedeflenen noktaya İngiliz anahtarı fırlatarak oradaki rakiplere 120 (+220% Büyü Gücü) Büyü Hasarı verir ve onları 0.8 saniyeliğine sersemletir.\n\n· Taban Hasar: Sv.1 120 · Sv.2 140 · Sv.3 160 · Sv.4 180 · Sv.5 200 · Sv.6 220",
                 icon = "file:///android_asset/skills/johnson_q.png"
             ),
             ab(
@@ -278,7 +278,7 @@ object GameData {
                 name = "Elektromanyetik Dalgalar",
                 tags = "Alan Hasarı · Yavaşlatma",
                 cooldown = "10.0",
-                description = "Johnson kalkanını kaldırarak hedeflenen yönde yelpaze şeklindeki bir alanda bulunan rakiplere sürekli olarak 120 (+60% Büyü Gücü) Büyü Hasarı verir ve 2 saniyeliğine Hareket Hızlarını ve Savunma değerlerini %10 azaltır (3 yükle sınırlıdır).\n\nJohnson bu süreçte Temel Saldırı atabilir ve diğer becerilerini kullanabilir.\n\nBekleme Süresi: Sv.1 10.0 · Sv.2 9.6 · Sv.3 9.2 · Sv.4 8.8 · Sv.5 8.4 · Sv.6 8.0\nTaban Hasar: 120 · 140 · 160 · 180 · 200 · 220",
+                description = "Johnson kalkanını kaldırarak hedeflenen yönde yelpaze şeklindeki bir alanda bulunan rakiplere sürekli olarak 120 (+60% Büyü Gücü) Büyü Hasarı verir ve 2 saniyeliğine Hareket Hızlarını ve Savunma değerlerini %10 azaltır (3 yükle sınırlıdır).\n\nJohnson bu süreçte Temel Saldırı atabilir ve diğer becerilerini kullanabilir.\n\n· Bekleme Süresi: Sv.1 10.0 · Sv.2 9.6 · Sv.3 9.2 · Sv.4 8.8 · Sv.5 8.4 · Sv.6 8.0\n· Taban Hasar: 120 · 140 · 160 · 180 · 200 · 220",
                 icon = "file:///android_asset/skills/johnson_w.png"
             ),
             ab(
@@ -286,7 +286,7 @@ object GameData {
                 name = "Kökle Gazı",
                 tags = "Değişim · Kontrol",
                 cooldown = "36.0",
-                description = "Pasif: Johnson'ın Büyü Gücü değeri %10 artar.\n\nAktif: Johnson bir arabaya dönüşür. Yakınındaki dost kahramanlar Arabaya Atla butonunu kullanarak onunla seyahat edebilir (aynı anda sadece 1 kişi binebilir). Araba bir rakip kahramana çarptığında patlar ve yakındaki rakiplere 300 (+240% Büyü Gücü) - 450 (+360% Büyü Gücü) Büyü Hasarı vererek onları 0.5-1 saniyeliğine sersemletir (sürüş süresiyle orantılıdır). Ayrıca çarpma konumunda elektrikli bir alan oluşturarak içerisindeki rakiplere sürekli olarak 60 (+20% Büyü Gücü) Büyü Hasarı verir ve onları yavaşlatır.\nJohnson bu beceriyi kullandığında konumu 3 saniye boyunca rakiplere görünür hâle gelir.\n\nBekleme Süresi: Sv.1 36.0 · Sv.2 33.0 · Sv.3 30.0\nSavunma Bonusu: %10 · %20 · %30\nMinimum Hasar: 300 · 350 · 400",
+                description = "Pasif: Johnson'ın Büyü Gücü değeri %10 artar.\n\n· Aktif: Johnson bir arabaya dönüşür. Yakınındaki dost kahramanlar Arabaya Atla butonunu kullanarak onunla seyahat edebilir (aynı anda sadece 1 kişi binebilir). Araba bir rakip kahramana çarptığında patlar ve yakındaki rakiplere 300 (+240% Büyü Gücü) - 450 (+360% Büyü Gücü) Büyü Hasarı vererek onları 0.5-1 saniyeliğine sersemletir (sürüş süresiyle orantılıdır). Ayrıca çarpma konumunda elektrikli bir alan oluşturarak içerisindeki rakiplere sürekli olarak 60 (+20% Büyü Gücü) Büyü Hasarı verir ve onları yavaşlatır.\nJohnson bu beceriyi kullandığında konumu 3 saniye boyunca rakiplere görünür hâle gelir.\n\n· Bekleme Süresi: Sv.1 36.0 · Sv.2 33.0 · Sv.3 30.0\n· Savunma Bonusu: %10 · %20 · %30\n· Minimum Hasar: 300 · 350 · 400",
                 icon = "file:///android_asset/skills/johnson_ult.png"
             )
         ),
@@ -304,7 +304,7 @@ object GameData {
                 name = "Demir Yumruk Patlaması",
                 tags = "Alan Hasarı · Yavaşlatma",
                 cooldown = "8.0",
-                description = "Gatotkaca yere vurarak hedeflenen doğrultuda parçalanmış bir bölge oluşturur ve oradaki rakiplere 200 (+150% Büyü Gücü) Büyü Hasarı verir. Parçalanmış bölgedeki rakipler her saniye 100 (+20% Büyü Gücü) Büyü Hasarı alır ve %30 yavaşlar.\n\nBekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\nTaban Hasar: 200 · 220 · 240 · 260 · 280 · 300\nSürekli Hasar: 100 · 110 · 120 · 130 · 140 · 150",
+                description = "Gatotkaca yere vurarak hedeflenen doğrultuda parçalanmış bir bölge oluşturur ve oradaki rakiplere 200 (+150% Büyü Gücü) Büyü Hasarı verir. Parçalanmış bölgedeki rakipler her saniye 100 (+20% Büyü Gücü) Büyü Hasarı alır ve %30 yavaşlar.\n\n· Bekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\n· Taban Hasar: 200 · 220 · 240 · 260 · 280 · 300\n· Sürekli Hasar: 100 · 110 · 120 · 130 · 140 · 150",
                 icon = "file:///android_asset/skills/gatotkaca_q.png"
             ),
             ab(
@@ -312,7 +312,7 @@ object GameData {
                 name = "Kırılmaz",
                 tags = "Kontrol · Sıçrama",
                 cooldown = "12.0",
-                description = "Gatotkaca odaklanmaya başlar ve ardından bir savaş narasıyla hedeflenen yöne atılır. Ayrıca yolu üzerindeki rakipleri kışkırtarak kendisine saldırmaya zorlar ve onlara 0.9 - 1.5 saniye boyunca 200 (+100% Büyü Gücü) Büyü Hasarı verir. Kışkırtma süresi ve atılma mesafesi, odaklanma süresiyle orantılıdır. Bu beceriyi atılma hamlesinden önce iptal etmek kalan bekleme süresinin %50 kadarını iade eder.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.6 · Sv.3 11.2 · Sv.4 10.8 · Sv.5 10.4 · Sv.6 10.0\nTaban Hasar: 200 · 220 · 240 · 260 · 280 · 300",
+                description = "Gatotkaca odaklanmaya başlar ve ardından bir savaş narasıyla hedeflenen yöne atılır. Ayrıca yolu üzerindeki rakipleri kışkırtarak kendisine saldırmaya zorlar ve onlara 0.9 - 1.5 saniye boyunca 200 (+100% Büyü Gücü) Büyü Hasarı verir. Kışkırtma süresi ve atılma mesafesi, odaklanma süresiyle orantılıdır. Bu beceriyi atılma hamlesinden önce iptal etmek kalan bekleme süresinin %50 kadarını iade eder.\n\n· Bekleme Süresi: Sv.1 12.0 · Sv.2 11.6 · Sv.3 11.2 · Sv.4 10.8 · Sv.5 10.4 · Sv.6 10.0\n· Taban Hasar: 200 · 220 · 240 · 260 · 280 · 300",
                 icon = "file:///android_asset/skills/gatotkaca_w.png"
             ),
             ab(
@@ -320,7 +320,7 @@ object GameData {
                 name = "Koruyucu Avatar",
                 tags = "Kontrol · Sıçrama",
                 cooldown = "54.0",
-                description = "Bir adım dünyayı korku içinde bırakır.\n\nGatotkaca hedeflenen noktaya atlar ve yakaladığı rakiplere 500 (+300% Büyü Gücü) Büyü Hasarı verip onları 1 saniyeliğine havaya savurur. Alanın merkezine yakın olan rakipler daha uzun süre havaya savrulurken alanın kenarındaki rakipler ise becerinin merkezine çekilir.\n\nKamera, beceri göstergesiyle birlikte hareket eder ancak fazladan görüş sağlamaz.\n\nBekleme Süresi: Sv.1 54.0 · Sv.2 50.0 · Sv.3 46.0\nTaban Hasar: 500 · 750 · 1000",
+                description = "Bir adım dünyayı korku içinde bırakır.\n\nGatotkaca hedeflenen noktaya atlar ve yakaladığı rakiplere 500 (+300% Büyü Gücü) Büyü Hasarı verip onları 1 saniyeliğine havaya savurur. Alanın merkezine yakın olan rakipler daha uzun süre havaya savrulurken alanın kenarındaki rakipler ise becerinin merkezine çekilir.\n\nKamera, beceri göstergesiyle birlikte hareket eder ancak fazladan görüş sağlamaz.\n\n· Bekleme Süresi: Sv.1 54.0 · Sv.2 50.0 · Sv.3 46.0\n· Taban Hasar: 500 · 750 · 1000",
                 icon = "file:///android_asset/skills/gatotkaca_ult.png"
             )
         ),
@@ -338,7 +338,7 @@ object GameData {
                 name = "Heybetli Savuruş",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "8.0",
-                description = "Grock heybetli bir savurma hamlesi yapar ve vurduğu rakiplere 240 (+100% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Arkasında duvar bulunan rakipler bu saldırıya yakalanınca duvara çarpıp havaya savrulur ve Can değerinin %4 (+2% Kalkan Gücü) kadarı ekstra Fiziksel Hasar alır (kahraman olmayan birimlere karşı en fazla 300 (+20*Kahraman Seviyesi)). Arkasında duvar bulunmayan rakipler ise sadece hafifçe geriye savrulur.\n\nBekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\nTaban Hasar: 240 · 280 · 320 · 360 · 400 · 440",
+                description = "Grock heybetli bir savurma hamlesi yapar ve vurduğu rakiplere 240 (+100% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Arkasında duvar bulunan rakipler bu saldırıya yakalanınca duvara çarpıp havaya savrulur ve Can değerinin %4 (+2% Kalkan Gücü) kadarı ekstra Fiziksel Hasar alır (kahraman olmayan birimlere karşı en fazla 300 (+20*Kahraman Seviyesi)). Arkasında duvar bulunmayan rakipler ise sadece hafifçe geriye savrulur.\n\n· Bekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\n· Taban Hasar: 240 · 280 · 320 · 360 · 400 · 440",
                 icon = "file:///android_asset/skills/grock_q.png"
             ),
             ab(
@@ -346,7 +346,7 @@ object GameData {
                 name = "Kaya Seddi",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "14.0",
-                description = "Grock kısa bir odaklanmanın ardından hedeflenen alanda taştan bir duvar oluşturarak 100 (+60% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir ve rakipleri kendine doğru çeker.\n\nTekrar Kullan: Duvar erkenden kaldırılır.\n\nBekleme Süresi: Sv.1 14.0 · Sv.2 13.2 · Sv.3 12.4 · Sv.4 11.6 · Sv.5 10.8 · Sv.6 10.0\nTaban Hasar: 100 · 120 · 140 · 160 · 180 · 200",
+                description = "Grock kısa bir odaklanmanın ardından hedeflenen alanda taştan bir duvar oluşturarak 100 (+60% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir ve rakipleri kendine doğru çeker.\n\n· Tekrar Kullan: Duvar erkenden kaldırılır.\n\n· Bekleme Süresi: Sv.1 14.0 · Sv.2 13.2 · Sv.3 12.4 · Sv.4 11.6 · Sv.5 10.8 · Sv.6 10.0\n· Taban Hasar: 100 · 120 · 140 · 160 · 180 · 200",
                 icon = "file:///android_asset/skills/grock_w.png"
             ),
             ab(
@@ -354,7 +354,7 @@ object GameData {
                 name = "Tektonik Yıkım",
                 tags = "Sıçrama · Alan Hasarı",
                 cooldown = "55.0",
-                description = "Cesur insan hiçbir şeyden korkmaz.\n\nGrock ileri doğru fırlayarak Kontrol Bağışıklığı kazanır ve yolu üzerindeki rakiplere 100 (+50% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Bir duvara çarptığında ise anında durur ve devasa bir patlama yaratarak yakındaki rakipleri 1 saniyeliğine havaya savurur ve onlara 650 (+300% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Eğer bu beceri bir duvara çarpmazsa bekleme süresinin %50 kadarı iade edilir.\n\nBekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\nTaban Hasar: 100 · 100 · 100\nPatlama Hasarı: 650 · 850 · 1050",
+                description = "Cesur insan hiçbir şeyden korkmaz.\n\nGrock ileri doğru fırlayarak Kontrol Bağışıklığı kazanır ve yolu üzerindeki rakiplere 100 (+50% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Bir duvara çarptığında ise anında durur ve devasa bir patlama yaratarak yakındaki rakipleri 1 saniyeliğine havaya savurur ve onlara 650 (+300% Ekstra Fiziksel Saldırı) Fiziksel Hasar verir. Eğer bu beceri bir duvara çarpmazsa bekleme süresinin %50 kadarı iade edilir.\n\n· Bekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\n· Taban Hasar: 100 · 100 · 100\n· Patlama Hasarı: 650 · 850 · 1050",
                 icon = "file:///android_asset/skills/grock_ult.png"
             )
         ),
@@ -372,7 +372,7 @@ object GameData {
                 name = "Kanun ve Düzen",
                 tags = "Kontrol · Hasar",
                 cooldown = "12.0",
-                description = "Hylos 3 saniyeliğine %50 Hareket Hızı kazanır ve bu süreçte bir sonraki Temel Saldırısını geliştirir. Gelişmiş Temel Saldırı 300 (+80% Büyü Gücü) Büyü Hasarı verip hedefi geriye savurur ve onu 1 saniye boyunca sersemletir.\n\nEkstra Hareket Hızı bu süre boyunca hızla azalır ve Gelişmiş Temel Saldırı kullanıldıktan sonra kaybolur.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.2 · Sv.3 10.4 · Sv.4 9.6 · Sv.5 8.8 · Sv.6 8.0\nBeceri Maliyeti: 80 · 90 · 100 · 110 · 120 · 130\nTaban Hasar: 300 · 350 · 400 · 450 · 500 · 550",
+                description = "Hylos 3 saniyeliğine %50 Hareket Hızı kazanır ve bu süreçte bir sonraki Temel Saldırısını geliştirir. Gelişmiş Temel Saldırı 300 (+80% Büyü Gücü) Büyü Hasarı verip hedefi geriye savurur ve onu 1 saniye boyunca sersemletir.\n\nEkstra Hareket Hızı bu süre boyunca hızla azalır ve Gelişmiş Temel Saldırı kullanıldıktan sonra kaybolur.\n\n· Bekleme Süresi: Sv.1 12.0 · Sv.2 11.2 · Sv.3 10.4 · Sv.4 9.6 · Sv.5 8.8 · Sv.6 8.0\n· Beceri Maliyeti: 80 · 90 · 100 · 110 · 120 · 130\n· Taban Hasar: 300 · 350 · 400 · 450 · 500 · 550",
                 icon = "file:///android_asset/skills/hylos_q.png"
             ),
             ab(
@@ -380,7 +380,7 @@ object GameData {
                 name = "Gazap Çemberi",
                 tags = "Alan Hasarı · Zayıflatma",
                 cooldown = "1.0",
-                description = "Hylos, Gazap Çemberi'ni açığa çıkararak çevresindeki rakiplere her saniye 100 (+20% Büyü Gücü) Büyü Hasarı verir, onları %4 yavaşlatır ve Saldırı Hızlarını 2.5 saniyeliğine %7.5 azaltır (8 yükle sınırlıdır). Her yük aynı zamanda rakibin Gazap Çemberi'nden alacağı hasarı %5 arttırır. Gazap Çemberi açık olduğu sürece her saniye 30 Mana tüketir.\n\nTekrar Kullan: Hylos, Gazap Çemberi'ni kapatır.\n\nBeceri Maliyeti: 30 · 40 · 50 · 60 · 70 · 80\nSaniye Başına Hasar: 100 · 130 · 160 · 190 · 220 · 250\nHareket Hızı Azaltma: %4 · %4 · %5 · %5 · %6 · %6\nSaldırı Hızı Azaltma: %7.5 · %9 · %10.5 · %12 · %13.5 · %15\nHasar Bonusu: %5 · %8 · %11 · %14 · %17 · %20",
+                description = "Hylos, Gazap Çemberi'ni açığa çıkararak çevresindeki rakiplere her saniye 100 (+20% Büyü Gücü) Büyü Hasarı verir, onları %4 yavaşlatır ve Saldırı Hızlarını 2.5 saniyeliğine %7.5 azaltır (8 yükle sınırlıdır). Her yük aynı zamanda rakibin Gazap Çemberi'nden alacağı hasarı %5 arttırır. Gazap Çemberi açık olduğu sürece her saniye 30 Mana tüketir.\n\n· Tekrar Kullan: Hylos, Gazap Çemberi'ni kapatır.\n\n· Beceri Maliyeti: 30 · 40 · 50 · 60 · 70 · 80\n· Saniye Başına Hasar: 100 · 130 · 160 · 190 · 220 · 250\n· Hareket Hızı Azaltma: %4 · %4 · %5 · %5 · %6 · %6\n· Saldırı Hızı Azaltma: %7.5 · %9 · %10.5 · %12 · %13.5 · %15\n· Hasar Bonusu: %5 · %8 · %11 · %14 · %17 · %20",
                 icon = "file:///android_asset/skills/hylos_w.png"
             ),
             ab(
@@ -388,7 +388,7 @@ object GameData {
                 name = "Görkemli Yol",
                 tags = "Hız Artışı · İyileştirme",
                 cooldown = "40.0",
-                description = "Hylos hedeflenen yöne 6 saniye süren devasa bir patika oluşturur ve bu patikanın üzerindeki rakiplerin Hareket Hızı 1 saniyeliğine %75 azalır.\nHylos patikanın üzerindeyken Yavaşlatma Bağışıklığı kazanır ve her saniye Can değerinin %3 kadarını yeniler. Patika üzerindeki dost kahramanlar ekstra %60 Hareket Hızı kazanırken rakip kahramanlar ise %25 yavaşlar.\n\nBekleme Süresi: Sv.1 40.0 · Sv.2 36.0 · Sv.3 32.0\nBeceri Maliyeti: 150 · 300 · 450\nCan Yenileme: %3 · %4 · %5\nHareket Hızı Bonusu: %60 · %65 · %70\nYavaşlatma Etkisi: %25 · %35 · %45",
+                description = "Hylos hedeflenen yöne 6 saniye süren devasa bir patika oluşturur ve bu patikanın üzerindeki rakiplerin Hareket Hızı 1 saniyeliğine %75 azalır.\nHylos patikanın üzerindeyken Yavaşlatma Bağışıklığı kazanır ve her saniye Can değerinin %3 kadarını yeniler. Patika üzerindeki dost kahramanlar ekstra %60 Hareket Hızı kazanırken rakip kahramanlar ise %25 yavaşlar.\n\n· Bekleme Süresi: Sv.1 40.0 · Sv.2 36.0 · Sv.3 32.0\n· Beceri Maliyeti: 150 · 300 · 450\n· Can Yenileme: %3 · %4 · %5\n· Hareket Hızı Bonusu: %60 · %65 · %70\n· Yavaşlatma Etkisi: %25 · %35 · %45",
                 icon = "file:///android_asset/skills/hylos_ult.png"
             )
         ),
@@ -406,7 +406,7 @@ object GameData {
                 name = "Rapsodi",
                 tags = "Ani Hasar",
                 cooldown = "BS: 0.3",
-                description = "Granger, Tabancasıyla 6 seri atış gerçekleştirir ve her atış 60 (+45% Fiziksel Saldırı) Fiziksel Hasar verip 70 Tabanca Enerjisi tüketir. Son atış kesin olarak kritik vurur. Ateş ederken Granger'ın Hareket Hızı 10% artar.\n\nEnerji bittiğinde veya beceri tekrar kullanıldığında Granger ateş etmeyi durdurur. Rapsodi'nin bekleme süresi yoktur ancak en az 420 Tabanca Enerjisi olduğunda kullanılabilir.\n\nTaban Hasar: Sv.1 60 · Sv.2 68 · Sv.3 76 · Sv.4 84 · Sv.5 92 · Sv.6 100",
+                description = "Granger, Tabancasıyla 6 seri atış gerçekleştirir ve her atış 60 (+45% Fiziksel Saldırı) Fiziksel Hasar verip 70 Tabanca Enerjisi tüketir. Son atış kesin olarak kritik vurur. Ateş ederken Granger'ın Hareket Hızı 10% artar.\n\nEnerji bittiğinde veya beceri tekrar kullanıldığında Granger ateş etmeyi durdurur. Rapsodi'nin bekleme süresi yoktur ancak en az 420 Tabanca Enerjisi olduğunda kullanılabilir.\n\n· Taban Hasar: Sv.1 60 · Sv.2 68 · Sv.3 76 · Sv.4 84 · Sv.5 92 · Sv.6 100",
                 icon = "file:///android_asset/skills/granger_q.png"
             ),
             HeroAbility(
@@ -414,7 +414,7 @@ object GameData {
                 name = "Rondo",
                 tags = "Sıçrama · Güçlendirme",
                 cooldown = "BS: 12.0",
-                description = "Granger, İblis Avcısı atışını kullanarak hedeflenen yöne atılır ve Tabancasına anında 15% Enerji yükler.\n\nRapsodi kullanıldığı esnada Rondo becerisi de kullanılabilir. Rapsodi bir rakibe her isabet ettiğinde, Rondo'nun bekleme süresi 0.5 saniye azalır.\n\nEnerji Yenileme: Sv.1 15% · Sv.2 17% · Sv.3 19% · Sv.4 21% · Sv.5 23% · Sv.6 25%",
+                description = "Granger, İblis Avcısı atışını kullanarak hedeflenen yöne atılır ve Tabancasına anında 15% Enerji yükler.\n\nRapsodi kullanıldığı esnada Rondo becerisi de kullanılabilir. Rapsodi bir rakibe her isabet ettiğinde, Rondo'nun bekleme süresi 0.5 saniye azalır.\n\n· Enerji Yenileme: Sv.1 15% · Sv.2 17% · Sv.3 19% · Sv.4 21% · Sv.5 23% · Sv.6 25%",
                 icon = "file:///android_asset/skills/granger_w.png"
             ),
             HeroAbility(
@@ -422,7 +422,7 @@ object GameData {
                 name = "Ölüm Sonatı",
                 tags = "Ani Hasar · Yavaşlatma",
                 cooldown = "BS: 0.6 · Enerji Tüketimi: 250",
-                description = "Granger, Topuyla hedeflenen yöne ateş ederek tutturduğu ilk rakip kahramana ve patlama yarıçapındaki diğer hedeflere 150 (+110% Fiziksel Saldırı) Fiziksel Hasar verir. Vurulan hedefler kısa bir süreliğine yavaşlar. Granger her atış sonrasında Joystick yönüne doğru yuvarlanabilir.\n\nRapsodi ateşlenirken Ölüm Sonatı kullanılabilir. Ölüm Sonatı'nın kısa bir bekleme süresi vardır ve her atış 250 Top Enerjisi tüketir.\n\nTaban Hasar: Sv.1 150 · Sv.2 200 · Sv.3 250",
+                description = "Granger, Topuyla hedeflenen yöne ateş ederek tutturduğu ilk rakip kahramana ve patlama yarıçapındaki diğer hedeflere 150 (+110% Fiziksel Saldırı) Fiziksel Hasar verir. Vurulan hedefler kısa bir süreliğine yavaşlar. Granger her atış sonrasında Joystick yönüne doğru yuvarlanabilir.\n\nRapsodi ateşlenirken Ölüm Sonatı kullanılabilir. Ölüm Sonatı'nın kısa bir bekleme süresi vardır ve her atış 250 Top Enerjisi tüketir.\n\n· Taban Hasar: Sv.1 150 · Sv.2 200 · Sv.3 250",
                 icon = "file:///android_asset/skills/granger_ult.png"
             )
         ),
@@ -433,7 +433,7 @@ object GameData {
                 name = "Kızıl Katliam Şöleni",
                 tags = "Alan Hasarı · İyileştirme",
                 cooldown = null,
-                description = "Alice bir becerisiyle bir rakibe her vurduğunda 4 saniyeliğine 1 Kızıl yükü kazanır (2 yükle sınırlıdır). Maksimum yükte Katliam Şöleni aktifleşir.\n\nKatliam Şöleni: Alice her 0.5 saniyede bir çevresindeki rakiplere 25 (+30% Büyü Gücü) (+ seviyeye bağlı olarak hedefin can değerinin 0.5% - 2.5% kadarı) Büyü Hasarı verir. Ayrıca 10 (+3% Ekstra Can) Can yeniler ve 8% Hareket Hızı kazanır. Becerileri bir rakip kahramana isabet ettiğinde süresi yenilenir.\n\nOrman canavarlarına verilen hasar 70 (+10*Kahraman Seviyesi) Büyü Hasarı ile sınırlıdır."
+                description = "Alice bir becerisiyle bir rakibe her vurduğunda 4 saniyeliğine 1 Kızıl yükü kazanır (2 yükle sınırlıdır). Maksimum yükte Katliam Şöleni aktifleşir.\n\n· Katliam Şöleni: Alice her 0.5 saniyede bir çevresindeki rakiplere 25 (+30% Büyü Gücü) (+ seviyeye bağlı olarak hedefin can değerinin 0.5% - 2.5% kadarı) Büyü Hasarı verir. Ayrıca 10 (+3% Ekstra Can) Can yeniler ve 8% Hareket Hızı kazanır. Becerileri bir rakip kahramana isabet ettiğinde süresi yenilenir.\n\nOrman canavarlarına verilen hasar 70 (+10*Kahraman Seviyesi) Büyü Hasarı ile sınırlıdır."
             ),
             ab(
                 slot = "Q",
@@ -441,7 +441,7 @@ object GameData {
                 name = "Kızıl Hüzme",
                 tags = "Sıçrama · Alan Hasarı",
                 cooldown = "BS: 12.0 · Beceri Can Çalması Oranı: 50%",
-                description = "Alice ileriye Kan Enerjisi fırlatarak rakiplere 100 (+50% Büyü Gücü) Büyü Hasarı verir.\n\nTekrar Kullan: Alice, Kan Enerjisi dağılmadan önce bu beceriyi Kanın Zuhuru olarak tekrar kullanarak enerjinin bulunduğu yere ışınlanabilir.\n\nBekleme Süresi: Sv.1 12.0 · Sv.2 11.2 · Sv.3 10.4 · Sv.4 9.6 · Sv.5 8.8 · Sv.6 8.0\nTaban Hasar: Sv.1 100 · Sv.2 120 · Sv.3 140 · Sv.4 160 · Sv.5 180 · Sv.6 200"
+                description = "Alice ileriye Kan Enerjisi fırlatarak rakiplere 100 (+50% Büyü Gücü) Büyü Hasarı verir.\n\n· Tekrar Kullan: Alice, Kan Enerjisi dağılmadan önce bu beceriyi Kanın Zuhuru olarak tekrar kullanarak enerjinin bulunduğu yere ışınlanabilir.\n\n· Bekleme Süresi: Sv.1 12.0 · Sv.2 11.2 · Sv.3 10.4 · Sv.4 9.6 · Sv.5 8.8 · Sv.6 8.0\n· Taban Hasar: Sv.1 100 · Sv.2 120 · Sv.3 140 · Sv.4 160 · Sv.5 180 · Sv.6 200"
             ),
             ab(
                 slot = "W",
@@ -449,7 +449,7 @@ object GameData {
                 name = "Ölüm Valsi",
                 tags = "Yavaşlatma · Alan Hasarı",
                 cooldown = "BS: 4.0 · Beceri Can Çalması Oranı: 50%",
-                description = "Alice ölümcül bir dans gerçekleştirerek yakınındaki rakiplere 350 (+130% Büyü Gücü) Büyü Hasarı verir ve onları 1 saniyeliğine 70% yavaşlatır.\n\nEğer Katliam Şöleni aktifse bu beceri ayrıca rakipleri tutuşturarak Katliam Şöleni hasarının 300% kadarı hasar verir ve aynı miktarda Can yeniler.\n\nTaban Hasar: Sv.1 350 · Sv.2 390 · Sv.3 430 · Sv.4 470 · Sv.5 510 · Sv.6 550"
+                description = "Alice ölümcül bir dans gerçekleştirerek yakınındaki rakiplere 350 (+130% Büyü Gücü) Büyü Hasarı verir ve onları 1 saniyeliğine 70% yavaşlatır.\n\nEğer Katliam Şöleni aktifse bu beceri ayrıca rakipleri tutuşturarak Katliam Şöleni hasarının 300% kadarı hasar verir ve aynı miktarda Can yeniler.\n\n· Taban Hasar: Sv.1 350 · Sv.2 390 · Sv.3 430 · Sv.4 470 · Sv.5 510 · Sv.6 550"
             ),
             ab(
                 slot = "Ulti",
@@ -457,7 +457,7 @@ object GameData {
                 name = "Tahribat Tahtı",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "BS: 60.0 · Beceri Can Çalması Oranı: 50%",
-                description = "Alice kendisini kanla sararak Kontrol Bağışıklığı ile 50% Hasar Azaltma kazanır ve kendisini 50% yavaşlatır.\n\nAradan 1.5 saniye geçtikten sonra yukarıdan inerek menzildeki tüm rakiplere 500 (+200% Büyü Gücü) (+20% Ekstra Can) Büyü Hasarı verir ve onları 1 saniyeliğine sabitler.\n\nAlice, Ultisinin odaklanma sürecinde Kanın Zuhuru haricinde hiçbir kahraman becerisi kullanamaz.\n\nBekleme Süresi: Sv.1 60.0 · Sv.2 55.0 · Sv.3 50.0\nTaban Hasar: Sv.1 500 · Sv.2 600 · Sv.3 700"
+                description = "Alice kendisini kanla sararak Kontrol Bağışıklığı ile 50% Hasar Azaltma kazanır ve kendisini 50% yavaşlatır.\n\nAradan 1.5 saniye geçtikten sonra yukarıdan inerek menzildeki tüm rakiplere 500 (+200% Büyü Gücü) (+20% Ekstra Can) Büyü Hasarı verir ve onları 1 saniyeliğine sabitler.\n\nAlice, Ultisinin odaklanma sürecinde Kanın Zuhuru haricinde hiçbir kahraman becerisi kullanamaz.\n\n· Bekleme Süresi: Sv.1 60.0 · Sv.2 55.0 · Sv.3 50.0\n· Taban Hasar: Sv.1 500 · Sv.2 600 · Sv.3 700"
             )
         ),
         "Tigreal" to listOf(
@@ -475,7 +475,7 @@ object GameData {
                 name = "Saldırı Dalgası",
                 tags = "Alan Hasarı · Yavaşlatma",
                 cooldown = "BS: 7.0 · Mana Tüketimi: 45",
-                description = "Tigreal çekiciyle yeri parçalayarak yelpaze şeklindeki bir alanda 3 kez patlayan bir şok dalgası gönderir. Her patlama isabet alan rakiplere 270 (+70% Fiziksel Saldırı) Fiziksel Hasar verir ve onları 1.5 saniyeliğine 20% / 40% / 60% yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.4 · Sv.3 5.8 · Sv.4 5.2 · Sv.5 4.6 · Sv.6 4.0\nTaban Hasar: Sv.1 270 · Sv.2 320 · Sv.3 370 · Sv.4 420 · Sv.5 470 · Sv.6 520"
+                description = "Tigreal çekiciyle yeri parçalayarak yelpaze şeklindeki bir alanda 3 kez patlayan bir şok dalgası gönderir. Her patlama isabet alan rakiplere 270 (+70% Fiziksel Saldırı) Fiziksel Hasar verir ve onları 1.5 saniyeliğine 20% / 40% / 60% yavaşlatır.\n\n· Bekleme Süresi: Sv.1 7.0 · Sv.2 6.4 · Sv.3 5.8 · Sv.4 5.2 · Sv.5 4.6 · Sv.6 4.0\n· Taban Hasar: Sv.1 270 · Sv.2 320 · Sv.3 370 · Sv.4 420 · Sv.5 470 · Sv.6 520"
             ),
             ab(
                 slot = "W",
@@ -483,7 +483,7 @@ object GameData {
                 name = "Kutsal Çekiç",
                 tags = "Hücum · Kontrol",
                 cooldown = "BS: 16.0 · Mana Tüketimi: 70",
-                description = "Tigreal, kalkanıyla birlikte hedeflenen yöne hücum ederek önündeki rakipleri kendisiyle birlikte sürükler ve onlara (100% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nTekrar Kullan: Tigreal, bu beceriyi 4 saniye içerisinde tekrar kullanabilir. Kullandığında önündeki rakiplere 280 (+60% Fiziksel Saldırı) Fiziksel Hasar verir ve onları 0.6 saniyeliğine havaya savurur.\n\nBekleme Süresi: Sv.1 16.0 · Sv.2 15.4 · Sv.3 14.8 · Sv.4 14.2 · Sv.5 13.6 · Sv.6 13.0\nHavaya Savurma Hasarı: Sv.1 280 · Sv.2 300 · Sv.3 320 · Sv.4 340 · Sv.5 360 · Sv.6 380"
+                description = "Tigreal, kalkanıyla birlikte hedeflenen yöne hücum ederek önündeki rakipleri kendisiyle birlikte sürükler ve onlara (100% Fiziksel Saldırı) Fiziksel Hasar verir.\n\n· Tekrar Kullan: Tigreal, bu beceriyi 4 saniye içerisinde tekrar kullanabilir. Kullandığında önündeki rakiplere 280 (+60% Fiziksel Saldırı) Fiziksel Hasar verir ve onları 0.6 saniyeliğine havaya savurur.\n\n· Bekleme Süresi: Sv.1 16.0 · Sv.2 15.4 · Sv.3 14.8 · Sv.4 14.2 · Sv.5 13.6 · Sv.6 13.0\n· Havaya Savurma Hasarı: Sv.1 280 · Sv.2 300 · Sv.3 320 · Sv.4 340 · Sv.5 360 · Sv.6 380"
             ),
             ab(
                 slot = "Ulti",
@@ -491,7 +491,7 @@ object GameData {
                 name = "İç Patlama",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "BS: 55.0 · Mana Tüketimi: 120",
-                description = "Tigreal çekicinin gücüyle çevresindeki rakipleri kendi etrafında toplayarak onlara 600 (+130% Fiziksel Saldırı) Fiziksel Hasar verir ve 1.8 saniyeliğine sersemletir.\n\nOdaklanma sürecinin ilk yarısı kontrol etkileriyle bozulabilirken ikinci yarısı yalnızca Baskılama etkisiyle bozulabilir.\n\nBekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\nBeceri Maliyeti: Sv.1 120 · Sv.2 140 · Sv.3 160\nTaban Hasar: Sv.1 600 · Sv.2 800 · Sv.3 1000"
+                description = "Tigreal çekicinin gücüyle çevresindeki rakipleri kendi etrafında toplayarak onlara 600 (+130% Fiziksel Saldırı) Fiziksel Hasar verir ve 1.8 saniyeliğine sersemletir.\n\nOdaklanma sürecinin ilk yarısı kontrol etkileriyle bozulabilirken ikinci yarısı yalnızca Baskılama etkisiyle bozulabilir.\n\n· Bekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\n· Beceri Maliyeti: Sv.1 120 · Sv.2 140 · Sv.3 160\n· Taban Hasar: Sv.1 600 · Sv.2 800 · Sv.3 1000"
             )
         ),
         "Akai" to listOf(
@@ -509,7 +509,7 @@ object GameData {
                 name = "Kafalama Dalış",
                 tags = "Sıçrama · Kontrol",
                 cooldown = "BS: 11.0 · Mana Tüketimi: 50",
-                description = "Akai hedeflenen yöne atılarak yolu üzerindeki rakiplere 300 (+50% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nBir rakip kahramana çarptığında onu 0.5 saniyeliğine havaya savurur ve joystick yönünde bir kez yuvarlanabilir.\n\nAkai, Panda Kasırgası esnasında Kafalama Dalış becerisini kullanarak konumunu hızla değiştirebilir.\n\nBekleme Süresi: Sv.1 11.0 · Sv.2 10.5 · Sv.3 10.0 · Sv.4 9.5 · Sv.5 9.0 · Sv.6 8.5\nBeceri Maliyeti: Sv.1 50 · Sv.2 60 · Sv.3 70 · Sv.4 80 · Sv.5 90 · Sv.6 100\nTaban Hasar: Sv.1 300 · Sv.2 320 · Sv.3 340 · Sv.4 360 · Sv.5 380 · Sv.6 400"
+                description = "Akai hedeflenen yöne atılarak yolu üzerindeki rakiplere 300 (+50% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nBir rakip kahramana çarptığında onu 0.5 saniyeliğine havaya savurur ve joystick yönünde bir kez yuvarlanabilir.\n\nAkai, Panda Kasırgası esnasında Kafalama Dalış becerisini kullanarak konumunu hızla değiştirebilir.\n\n· Bekleme Süresi: Sv.1 11.0 · Sv.2 10.5 · Sv.3 10.0 · Sv.4 9.5 · Sv.5 9.0 · Sv.6 8.5\n· Beceri Maliyeti: Sv.1 50 · Sv.2 60 · Sv.3 70 · Sv.4 80 · Sv.5 90 · Sv.6 100\n· Taban Hasar: Sv.1 300 · Sv.2 320 · Sv.3 340 · Sv.4 360 · Sv.5 380 · Sv.6 400"
             ),
             ab(
                 slot = "W",
@@ -517,7 +517,7 @@ object GameData {
                 name = "Göbüş Darbesi",
                 tags = "Alan Hasarı",
                 cooldown = "BS: 7.0 · Mana Tüketimi: 50",
-                description = "Akai göbeğini yere çarparak çevresindeki rakiplere 270 (+6% Can) Fiziksel Hasar verir ve onları 2 saniyeliğine 45% yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.5 · Sv.3 6.0 · Sv.4 5.5 · Sv.5 5.0 · Sv.6 4.5\nBeceri Maliyeti: Sv.1 50 · Sv.2 55 · Sv.3 60 · Sv.4 65 · Sv.5 70 · Sv.6 75\nTaban Hasar: Sv.1 270 · Sv.2 300 · Sv.3 330 · Sv.4 360 · Sv.5 390 · Sv.6 420"
+                description = "Akai göbeğini yere çarparak çevresindeki rakiplere 270 (+6% Can) Fiziksel Hasar verir ve onları 2 saniyeliğine 45% yavaşlatır.\n\n· Bekleme Süresi: Sv.1 7.0 · Sv.2 6.5 · Sv.3 6.0 · Sv.4 5.5 · Sv.5 5.0 · Sv.6 4.5\n· Beceri Maliyeti: Sv.1 50 · Sv.2 55 · Sv.3 60 · Sv.4 65 · Sv.5 70 · Sv.6 75\n· Taban Hasar: Sv.1 270 · Sv.2 300 · Sv.3 330 · Sv.4 360 · Sv.5 390 · Sv.6 420"
             ),
             ab(
                 slot = "Ulti",
@@ -525,7 +525,7 @@ object GameData {
                 name = "Panda Kasırgası",
                 tags = "Kontrol · Alan Hasarı",
                 cooldown = "BS: 55.0 · Mana Tüketimi: 120",
-                description = "Akai 4 saniye boyunca dönerek çevresindeki rakiplere sürekli olarak 100 (+50% Fiziksel Saldırı) Fiziksel Hasar verir ve onları geriye savurur. Geriye savrulan rakip kahramanlar, çarpıştıkları diğer rakip kahramanları da geriye savurur.\n\nAkai bu beceriyi kullandığında üzerindeki tüm zayıflatmaları kaldırır ve yavaşlatma bağışıklığı kazanır. Dönerken Hareket Hızı kademeli olarak 70% değerine çıkar.\n\nBu beceri yalnızca Baskılama etkileriyle bozulabilir.\n\nBekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\nBeceri Maliyeti: Sv.1 120 · Sv.2 140 · Sv.3 160\nVuruş Başına Hasar: Sv.1 100 · Sv.2 150 · Sv.3 200"
+                description = "Akai 4 saniye boyunca dönerek çevresindeki rakiplere sürekli olarak 100 (+50% Fiziksel Saldırı) Fiziksel Hasar verir ve onları geriye savurur. Geriye savrulan rakip kahramanlar, çarpıştıkları diğer rakip kahramanları da geriye savurur.\n\nAkai bu beceriyi kullandığında üzerindeki tüm zayıflatmaları kaldırır ve yavaşlatma bağışıklığı kazanır. Dönerken Hareket Hızı kademeli olarak 70% değerine çıkar.\n\nBu beceri yalnızca Baskılama etkileriyle bozulabilir.\n\n· Bekleme Süresi: Sv.1 55.0 · Sv.2 50.0 · Sv.3 45.0\n· Beceri Maliyeti: Sv.1 120 · Sv.2 140 · Sv.3 160\n· Vuruş Başına Hasar: Sv.1 100 · Sv.2 150 · Sv.3 200"
             )
         ),
         "Franco" to listOf(
@@ -543,7 +543,7 @@ object GameData {
                 name = "Demir Kanca",
                 tags = "Kontrol · Hasar",
                 cooldown = "BS: 14.0 · Mana Tüketimi: 95",
-                description = "Franco hedeflenen yöne bir Demir Kanca fırlatır ve kancaya yakalanan ilk rakip birimini kendisine doğru çekerek 400 (+100% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nBekleme Süresi: Sv.1 14.0 · Sv.2 13.2 · Sv.3 12.4 · Sv.4 11.6 · Sv.5 10.8 · Sv.6 10.0\nBeceri Maliyeti: Sv.1 95 · Sv.2 105 · Sv.3 115 · Sv.4 125 · Sv.5 135 · Sv.6 145\nTaban Hasar: Sv.1 400 · Sv.2 450 · Sv.3 500 · Sv.4 550 · Sv.5 600 · Sv.6 650"
+                description = "Franco hedeflenen yöne bir Demir Kanca fırlatır ve kancaya yakalanan ilk rakip birimini kendisine doğru çekerek 400 (+100% Fiziksel Saldırı) Fiziksel Hasar verir.\n\n· Bekleme Süresi: Sv.1 14.0 · Sv.2 13.2 · Sv.3 12.4 · Sv.4 11.6 · Sv.5 10.8 · Sv.6 10.0\n· Beceri Maliyeti: Sv.1 95 · Sv.2 105 · Sv.3 115 · Sv.4 125 · Sv.5 135 · Sv.6 145\n· Taban Hasar: Sv.1 400 · Sv.2 450 · Sv.3 500 · Sv.4 550 · Sv.5 600 · Sv.6 650"
             ),
             ab(
                 slot = "W",
@@ -551,7 +551,7 @@ object GameData {
                 name = "Öfke Sarsıntısı",
                 tags = "Yavaşlatma",
                 cooldown = "BS: 7.0 · Mana Tüketimi: 40",
-                description = "Franco yere darbe indirerek yakındaki rakiplere 300 (+ kendi can değerinin 4% kadarı) Fiziksel Hasar verir ve onları 1.5 saniyeliğine 70% yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.5 · Sv.3 6.0 · Sv.4 5.5 · Sv.5 5.0 · Sv.6 4.5\nBeceri Maliyeti: Sv.1 40 · Sv.2 45 · Sv.3 50 · Sv.4 55 · Sv.5 60 · Sv.6 65\nTaban Hasar: Sv.1 300 · Sv.2 330 · Sv.3 360 · Sv.4 390 · Sv.5 420 · Sv.6 450"
+                description = "Franco yere darbe indirerek yakındaki rakiplere 300 (+ kendi can değerinin 4% kadarı) Fiziksel Hasar verir ve onları 1.5 saniyeliğine 70% yavaşlatır.\n\n· Bekleme Süresi: Sv.1 7.0 · Sv.2 6.5 · Sv.3 6.0 · Sv.4 5.5 · Sv.5 5.0 · Sv.6 4.5\n· Beceri Maliyeti: Sv.1 40 · Sv.2 45 · Sv.3 50 · Sv.4 55 · Sv.5 60 · Sv.6 65\n· Taban Hasar: Sv.1 300 · Sv.2 330 · Sv.3 360 · Sv.4 390 · Sv.5 420 · Sv.6 450"
             ),
             ab(
                 slot = "Ulti",
@@ -559,7 +559,7 @@ object GameData {
                 name = "Kanlı Av",
                 tags = "Ani Hasar · Kontrol",
                 cooldown = "BS: 62.0 · Mana Tüketimi: 110",
-                description = "Franco, hedeflenen rakip kahramanı 1.8 saniyeliğine baskılayıp süre boyunca 6 darbe indirir ve bu darbelerin her biri 50 (+70% Fiziksel Saldırı) Fiziksel Hasar verir.\n\nBekleme Süresi: Sv.1 62.0 · Sv.2 55.0 · Sv.3 48.0\nBeceri Maliyeti: Sv.1 110 · Sv.2 125 · Sv.3 140\nVuruş Başına Hasar: Sv.1 50 · Sv.2 60 · Sv.3 70"
+                description = "Franco, hedeflenen rakip kahramanı 1.8 saniyeliğine baskılayıp süre boyunca 6 darbe indirir ve bu darbelerin her biri 50 (+70% Fiziksel Saldırı) Fiziksel Hasar verir.\n\n· Bekleme Süresi: Sv.1 62.0 · Sv.2 55.0 · Sv.3 48.0\n· Beceri Maliyeti: Sv.1 110 · Sv.2 125 · Sv.3 140\n· Vuruş Başına Hasar: Sv.1 50 · Sv.2 60 · Sv.3 70"
             )
         )
     )
