@@ -52,6 +52,176 @@ object GameData {
 
     /** Yetenekler: sıra pasif, Q (1. beceri), W (2. beceri), ulti. Granger ekran görüntülerinden. */
     private val heroAbilities: Map<String, List<HeroAbility>> = mapOf(
+        "Belerick" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Ölümcül Dikenler",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Belerick'in ekipmanlardan ve amblemlerden elde ettiği Can %30 artar.\n\nBeceri Can Çalması %25.\n55 (+5*Kahraman Seviyesi) (+ kendi canının %1.8'i) Büyü Hasarı; 0.4 saniyede bir tetiklenebilir.",
+                icon = "file:///android_asset/skills/belerick_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Kadim Tohum",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "8.0",
+                description = "Belerick hedeflenen alana Kadim Tohum fırlatır. Minyonlara %80 fazla hasar verir.\n\nBekleme Süresi: Sv.1 8.0 · Sv.2 7.6 · Sv.3 7.2 · Sv.4 6.8 · Sv.5 6.4 · Sv.6 6.0\nBeceri Maliyeti: 60 · 66 · 72 · 78 · 84 · 90 Mana\nTaban Hasar: 200 · 220 · 240 · 260 · 280 · 300\nEkstra Hasar: 200 · 220 · 240 · 260 · 280 · 300",
+                icon = "file:///android_asset/skills/belerick_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Doğa Darbesi",
+                tags = "Hız Artışı · İyileştirme",
+                cooldown = "14.0",
+                description = "Belerick doğa darbesi ile hasar verir ve Can yeniler.\n\nBekleme Süresi: Sv.1 14.0 · Sv.2 13.4 · Sv.3 12.8 · Sv.4 12.2 · Sv.5 11.6 · Sv.6 11.0\nBeceri Maliyeti: 60 · 70 · 80 · 90 · 100 · 110 Mana\nTaban Hasar: 300 · 330 · 360 · 390 · 420 · 450\nCan Yenileme: 240 · 288 · 336 · 384 · 432 · 480",
+                icon = "file:///android_asset/skills/belerick_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Tabiatın Hiddeti",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "50.0",
+                description = "Belerick alan hasarı verip rakipleri kontrol eder.\n\nBekleme Süresi: Sv.1 50.0 · Sv.2 46.0 · Sv.3 42.0\nBeceri Maliyeti: 150 Mana\nTaban Hasar: 100 · 150 · 200",
+                icon = "file:///android_asset/skills/belerick_ult.png"
+            ),
+        ),
+        "Khufra" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Büyü Laneti",
+                tags = "İyileştirme · Hasar",
+                cooldown = null,
+                description = "Khufra'nın büyü laneti ile ilgili pasif yeteneği.",
+                icon = "file:///android_asset/skills/khufra_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Tiranın İntikamı",
+                tags = "Sıçrama · Kontrol",
+                cooldown = "15.0",
+                description = "Khufra hedef yöne sıçrar ve yolundaki rakiplere hasar verip onları havaya savurur.\n\nBekleme Süresi: Sv.1 15.0 · Sv.2 14.0 · Sv.3 13.0 · Sv.4 12.0 · Sv.5 11.0 · Sv.6 10.0\nBeceri Maliyeti: 80 · 85 · 90 · 95 · 100 · 105 Mana\nYol Hasarı: 50 · 60 · 70 · 80 · 90 · 100\nHavaya Savurma Hasarı: 50 · 60 · 70 · 80 · 90 · 100",
+                icon = "file:///android_asset/skills/khufra_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Zıplayan Top",
+                tags = "Yavaşlatma · Güçlendirme",
+                cooldown = "10.0",
+                description = "Khufra zıplayan bir top yaratır ve savunmasını artırır.\n\nBekleme Süresi: Sv.1 10.0 · Sv.2 9.5 · Sv.3 9.0 · Sv.4 8.5 · Sv.5 8.0 · Sv.6 7.5\nBeceri Maliyeti: 70 · 75 · 80 · 85 · 90 · 95 Mana\nSavunma Artışı: %30 · %44 · %58 · %72 · %86 · %100\nTaban Hasar: 50 · 60 · 70 · 80 · 90 · 100",
+                icon = "file:///android_asset/skills/khufra_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Tiranın Öfkesi",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "50.0",
+                description = "Khufra alan hasarı verir ve rakipleri yavaşlatır.\n\nBekleme Süresi: Sv.1 50 · Sv.2 45 · Sv.3 40\nBeceri Maliyeti: 150 · 200 · 250 Mana\nTaban Hasar: 300 · 450 · 600\nYavaşlatma Süresi: 1.25 · 1.5 · 1.75 saniye",
+                icon = "file:///android_asset/skills/khufra_ult.png"
+            ),
+        ),
+        "Esmeralda" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Ay-Yıldız Sandığı",
+                tags = "Güçlendirme · Kalkan",
+                cooldown = null,
+                description = "Esmeralda'nın ay-yıldız sandığı ile ilgili pasif yeteneği.",
+                icon = "file:///android_asset/skills/esmeralda_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Buzul Ay Kalkanı",
+                tags = "Kalkan · Güçlendirme",
+                cooldown = "8.0",
+                description = "Esmeralda kendisine bir kalkan oluşturur.\n\nBeceri Maliyeti: 40 · 48 · 56 · 64 · 72 · 80 Mana\nTemel Kalkan: 500 · 600 · 700 · 800 · 900 · 1000",
+                icon = "file:///android_asset/skills/esmeralda_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Yıldız Tozu Dansı",
+                tags = "Alan Hasarı · Güçlendirme",
+                cooldown = "4.5",
+                description = "Esmeralda yıldız tozu dansı ile alan hasarı verir.\n\nBekleme Süresi: Sv.1 4.5 · Sv.2 4.3 · Sv.3 4.1 · Sv.4 3.9 · Sv.5 3.7 · Sv.6 3.5\nBeceri Maliyeti: 35 · 42 · 49 · 56 · 63 · 70 Mana\nTaban Hasar: 240 · 280 · 320 · 360 · 400 · 440\nEkstra Hasar: 300 · 350 · 400 · 450 · 500 · 550",
+                icon = "file:///android_asset/skills/esmeralda_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Ay Düşüşü",
+                tags = "Ani Hasar · Sıçrama",
+                cooldown = "30.0",
+                description = "Esmeralda ayı üzerine düşürerek hasar verir.\n\nBekleme Süresi: Sv.1 30 · Sv.2 25 · Sv.3 20\nBeceri Maliyeti: 100 · 150 · 200 Mana\nTaban Hasar: 350 · 500 · 650\nEkstra Hasar: 350 · 500 · 650",
+                icon = "file:///android_asset/skills/esmeralda_ult.png"
+            ),
+        ),
+        "Terizla" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Demirci Vücudu",
+                tags = "Güçlendirme",
+                cooldown = null,
+                description = "Terizla'nın demirci vücudu ile ilgili pasif yeteneği.",
+                icon = "file:///android_asset/skills/terizla_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "İntikam Saldırısı",
+                tags = "Alan Hasarı · Hız Artışı",
+                cooldown = "8.5",
+                description = "Terizla intikam saldırısı ile alan hasarı verir ve hareket hızı kazanır.\n\nYarma Hasarı: 300 · 330 · 360 · 390 · 420 · 450\nHareket Hızı Bonusu: %15 - %40\nPatlama Hasarı: 300 · 330 · 360 · 390 · 420 · 450",
+                icon = "file:///android_asset/skills/terizla_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "İnfaz Saldırısı",
+                tags = "Ani Hasar · Yavaşlatma",
+                cooldown = "9.0",
+                description = "Terizla infaz saldırısı ile hasar verir ve rakipleri yavaşlatır.\n\nBekleme Süresi: Sv.1 9.0 · Sv.2 8.0 · Sv.3 7.0 · Sv.4 6.0 · Sv.5 5.0 · Sv.6 4.0\nTaban Hasar: 90 · 135 · 180 · 225 · 270 · 315\nYüksek Hasar: 225 · 270 · 315 · 360 · 405 · 450\nMinyon Hasar Oranı: %80 - %100",
+                icon = "file:///android_asset/skills/terizla_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Ceza Noktası",
+                tags = "Kontrol · Alan Hasarı",
+                cooldown = "50.0",
+                description = "Terizla alana ceza noktası koyar, rakipleri çeker ve hasar verir.\n\nBekleme Süresi: Sv.1 50 · Sv.2 43 · Sv.3 36\nDarbe Hasarı: 300 · 450 · 600\nYavaşlatma: %25 · %35 · %45\nÇekme Hasarı: 150 · 200 · 250",
+                icon = "file:///android_asset/skills/terizla_ult.png"
+            ),
+        ),
+        "Baxia" to listOf(
+            ab(
+                slot = "Pasif",
+                name = "Baxia İşareti",
+                tags = "Güçlendirme · Zayıflatma",
+                cooldown = null,
+                description = "Baxia'nın işareti ile ilgili pasif yeteneği.",
+                icon = "file:///android_asset/skills/baxia_pasif.png"
+            ),
+            ab(
+                slot = "Q",
+                name = "Baxia-Kalkan Birliği",
+                tags = "Hız Artışı · Kontrol",
+                cooldown = "18.0",
+                description = "Baxia ve müttefikleri kalkan birliği oluşturur.\n\nBekleme Süresi: Sv.1 18.0 · Sv.2 17.4 · Sv.3 16.8 · Sv.4 16.2 · Sv.5 15.6 · Sv.6 15.0\nBeceri Maliyeti: 100 · 110 · 120 · 130 · 140 · 150 Mana\nTaban Hasar: 300 · 320 · 340 · 360 · 380 · 400",
+                icon = "file:///android_asset/skills/baxia_q.png"
+            ),
+            ab(
+                slot = "W",
+                name = "Kalkan Ruhu",
+                tags = "Hasar · Yavaşlatma",
+                cooldown = "7.0",
+                description = "Baxia kalkan ruhu ile hasar verir ve rakipleri yavaşlatır.\n\nBekleme Süresi: Sv.1 7.0 · Sv.2 6.6 · Sv.3 6.2 · Sv.4 5.8 · Sv.5 5.4 · Sv.6 5.0\nBeceri Maliyeti: 20 · 24 · 28 · 32 · 36 · 40 Mana\nTaban Hasar: 120 · 140 · 160 · 180 · 200 · 220",
+                icon = "file:///android_asset/skills/baxia_w.png"
+            ),
+            ab(
+                slot = "Ulti",
+                name = "Kaplumbağa'nın Kudreti",
+                tags = "Hız Artışı · Alan Hasarı",
+                cooldown = "40.0",
+                description = "Baxia kaplumbağa kudretini kullanarak hız kazanır ve alan hasarı verir.\n\nBekleme Süresi: Sv.1 40 · Sv.2 35 · Sv.3 30\nBeceri Maliyeti: 150 · 175 · 200 Mana\nSüre: 10 · 12 · 14 saniye\nTaban Hasar: 40 · 45 · 50\nHasar Azaltma Artışı: %200 · %230 · %260",
+                icon = "file:///android_asset/skills/baxia_ult.png"
+            ),
+        ),
         "Minotaur" to listOf(
             ab(
                 slot = "Pasif",
